@@ -49,7 +49,7 @@
   <text x="342" y="611" class="tag yes">Yes</text>
   <rect x="30" y="632" width="542" height="76" rx="12" class="card"/>
   <text x="301" y="663" class="heading">Explain the result and check permission</text>
-  <text x="301" y="688" class="small">Wait if approval is missing or the revision changed.</text>
+  <text x="301" y="688" class="small">Recheck changed revisions. Wait for missing approval.</text>
   <path class="route" d="M301 708V738"/>
   <rect x="30" y="741" width="542" height="46" rx="23" fill="#142e3e"/>
   <text x="301" y="770" class="tag" style="fill:white">When authorized, merge and verify the release</text>

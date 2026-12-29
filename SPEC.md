@@ -60,7 +60,7 @@ Persist the issue or request, owner, target, revision, policy version, required 
 
 These are acceptance scenarios for the proposed workflow.
 
-**A one-line documentation fix.** An agent calls a corrected link trivial and explains why. The check opens the target. A different agent finds that the page loads but the named section is absent. The run returns to the author. Once the section is reachable and independently accepted, show the result and wait for permission if required. Editing a release script in the same change forces a fresh risk decision.
+**A one-line documentation fix.** The setup link opens a guide but misses the reset section. The author reproduces the failure and classifies the edit as trivial because only the fragment changes. The first submission shows a page load. The evidence reviewer sends it back because the page loaded before the fix too. An independent verifier follows the link on both revisions and confirms that only the new one lands on the reset heading. With that evidence accepted, explain the change and wait for permission if required. Editing a release script in the same change forces a fresh risk decision.
 
 **A retry creates a second invoice.** A synthetic service times out after saving. An HTTP success on retry leaves the stored result unknown. A verifier repeats the report with isolated data on both revisions. The evidence reviewer should demand both observations below.
 
