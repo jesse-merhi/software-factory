@@ -4,7 +4,7 @@ A maintainer asks for a change, leaves for two hours and comes back to a decisio
 
 The factory must answer those questions for its own repository and for an unrelated project on a clean machine. This document defines the intended behavior. [The tracker](https://github.com/jesse-merhi/software-factory/issues/1) records what has actually been built.
 
-[Browse the diagrams by scenario](FLOWS.md) or [follow an issue through release](FLOWS.md#handle-an-issue-autonomously).
+[See the whole factory](README.md#how-the-factory-works) · [Browse by scenario](FLOWS.md) · [Follow an issue through release](FLOWS.md#handle-an-issue-autonomously)
 
 ## The contract
 
@@ -17,7 +17,7 @@ A person, a coding assistant and a personal orchestration agent can submit the s
 ## Set up a repository
 
 1. **Learn what matters.** Ask who uses the product, which journeys must work and what failure would cost. Inspect the repository, its instructions, checks, tools, tracker, delivery process and available providers. Resolve conflicts with the maintainer. Record decisions where future contributors can find them.
-2. **Measure the starting point.** Time setup, reset and feedback. Run a representative journey. Identify slow, missing or misleading checks. Recommend current alternatives for the project's stack with evidence and migration cost. Respect deliberate choices. Starting a migration requires separate approval.
+2. **Measure the starting point.** Time setup, reset and feedback. Run a representative journey. Look for [application evals](#application-evals) that show how well it works. Where a useful comparison is missing, suggest a small eval. Identify slow, missing or misleading checks. Recommend current alternatives for the project's stack with evidence and migration cost. Respect deliberate choices. Starting a migration requires separate approval.
 3. **Separate shared facts from access.** Version safe commands, expected outcomes, standards and review requirements. Keep credentials, personal overrides, private endpoints, permissions and sensitive evidence within their authorized environment. Installing in a new organization starts with no inherited access. Explain missing capabilities and their consequences.
 4. **Prove isolation.** From a fresh checkout, start the project, seed synthetic data, exercise the journey, reset and repeat. Concurrent runs must leave each other's data intact. Clean up owned resources on success, cancellation and recovery. Prefer local execution. For deployed products, identify an authorized development or staging target and report gaps.
 5. **Prove visibility.** Trigger a controlled failure outside production and confirm it arrives where an operator would look. Check local emission when adding behavior, repair missing signals found during fixes and recheck delivery after infrastructure changes or suspected loss. Production access is limited to authorized normal application use and approved read-only observations. No direct production database access or experiments.
@@ -37,11 +37,11 @@ A maintainer can describe an outcome in conversation. Check the existing product
 | Step | What people or agents decide | What the workflow enforces |
 | --- | --- | --- |
 | 1. Assign | One owner states the expected outcome, preserved behavior, initial risk and rationale. | Find overlapping work. Link nontrivial work to an issue. Escalate conflicting requirements. Uncertainty or a policy veto takes the full review path. |
-| 2. Investigate | Search existing code, dependencies and analogous interfaces for something to reuse. Choose the smallest credible proof. | Record the reuse decision. Every bug needs a reproduction on the original revision before editing. An unconfirmed report stays in investigation. |
+| 2. Investigate | Search existing code, dependencies and analogous interfaces for something to reuse. Choose the smallest credible proof. For a claimed improvement, agree on what “better” means before editing. | Record the reuse decision. Every bug needs a reproduction on the original revision before editing. An unconfirmed report stays in investigation. |
 | 3. Implement | Divide independent work, simplify touched code and keep related interfaces consistent. | Combine all contributions under one owner. Run required checks. Reject new warnings, errors and silent suppressions. Recheck overlap before opening a PR. |
 | 4. Reassess | Explain any incidental fixes, deferrals and changes in scope. | Apply the highest applicable risk to the whole diff, including delegated work. Escalate newly discovered risk. Recompute requirements after every revision. |
 | 5. Verify | An independent verifier replays every bug. An independent code reviewer examines nontrivial changes for correctness and simplification. | Require all applicable results. Route findings to their owner. A trivial bug still needs independent replay. |
-| 6. Judge the evidence | A separate agent compares the actual evidence with every claim, the request and the final diff. It names any missing observation. | Require an explicit independent acceptance on **both** routes. Block self-approval, missing checks, contradictory results and stale evidence. |
+| 6. Judge the evidence | A separate agent compares the actual evidence with every claim, the request and the final diff. It names any missing observation. | Require an explicit independent acceptance on **both** routes. Block self-approval, missing checks, contradictory results and stale evidence. Require comparable results for improvement claims. |
 | 7. Explain | A fresh reader checks that the explanation supports a decision without prior context. | Deliver the current explanation in the conversation and PR when present. Recheck the revision, target, policy, approvals and authority immediately before acting. |
 | 8. Deliver | The authorized person or policy decides whether to merge. | Without authority, wait with an owner and a precise request. After merge, follow the exact change to its release target. Keep failures open through authorized recovery or escalation. |
 
@@ -56,6 +56,20 @@ For each bug, give the verifier the report, any reporter steps and both revision
 Match the proof to the claim. Use comparable images for visible changes, a recording for motion or navigation, and inputs, outputs and persisted state for backend behavior. A screenshot of a passing command cannot establish what a database stored. Inspect and redact material before sharing it. If the intended reviewer cannot access necessary evidence, leave that claim unverified.
 
 The final explanation covers the original request, actual result, how it works, work by other agents, incidental changes, evidence per claim, deferrals, risks and the remaining decision. Refresh it after fixes. A reader should be able to challenge a claim directly from its evidence.
+
+### Application evals
+
+An **application eval** compares how well two versions of a product serve users on the same tasks. A test can confirm that invoice search returns a list. An eval can tell us how often the right invoice appears first. The feature can use ordinary code with no AI.
+
+During setup and when planning an improvement, look for existing examples, benchmarks or reports that answer the question. Reuse them. If they leave a meaningful gap, explain what could go unnoticed and propose the smallest repeatable comparison. Respect a decision to defer it. A recommendation alone creates no new merge requirement. Keep all required tests and checks.
+
+1. **Define success before editing.** Pick representative synthetic cases, including difficult inputs and behavior to preserve. Derive expected results from the product requirements independently of either implementation. Agree on a measure, a meaningful gain and any unacceptable losses.
+2. **Run both revisions.** Use the same application entry point, data, conditions and scoring rule. Prefer deterministic scoring where possible. Repeat noisy measurements and report their spread. If the cases or scoring change, rerun both versions.
+3. **Show the differences.** Record both revisions, the versioned cases, scoring rule and rerun command. Report wins, losses and unchanged cases alongside the total. Give the independent reviewer enough evidence to check the claim. Keep sensitive inputs and outputs private.
+
+A required outcome stays open if the comparison is missing, inconclusive or violates an agreed constraint. If an optional benefit is unproven, withdraw the claim and judge the remaining work on its own requirements. Routine changes need no invented score.
+
+[Walk through an invoice search eval](FLOWS.md#evaluate-an-application-change). [Experiments on the factory itself](#improve-the-factory) answer a separate question about how well the development process works.
 
 ### When work stops or changes
 
@@ -95,4 +109,4 @@ The second case catches a fix that discards valid orders. A reviewer can now see
 
 ## Build order
 
-Start with [one real change in this repository](https://github.com/jesse-merhi/software-factory/issues/2). A rejected submission must make it impossible to advance until a different agent accepts corrected evidence. Stop before merge. Then prove [bug verification](https://github.com/jesse-merhi/software-factory/issues/3), [portability](https://github.com/jesse-merhi/software-factory/issues/4) and [delivery after interruptions](https://github.com/jesse-merhi/software-factory/issues/5). Use those same paths for [maintenance sweeps](https://github.com/jesse-merhi/software-factory/issues/6) and [experiments](https://github.com/jesse-merhi/software-factory/issues/7).
+Start with [one real change in this repository](https://github.com/jesse-merhi/software-factory/issues/2). A rejected submission must make it impossible to advance until a different agent accepts corrected evidence. Stop before merge. Then prove [bug verification](https://github.com/jesse-merhi/software-factory/issues/3), [portability](https://github.com/jesse-merhi/software-factory/issues/4) and [delivery after interruptions](https://github.com/jesse-merhi/software-factory/issues/5). Use the second project to demonstrate [application evals](https://github.com/jesse-merhi/software-factory/issues/9). Use those same paths for [maintenance sweeps](https://github.com/jesse-merhi/software-factory/issues/6) and [experiments](https://github.com/jesse-merhi/software-factory/issues/7).

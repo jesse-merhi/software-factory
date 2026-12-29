@@ -8,17 +8,18 @@ A portable way to take a request from an issue to a verified release. A reader w
 - [Start with the first working increment](https://github.com/jesse-merhi/software-factory/issues/2). Even a one-line change needs an independent check of its evidence.
 - [Follow the work](https://github.com/jesse-merhi/software-factory/issues). Use synthetic examples in public reports. Keep private code, credentials, logs and customer data out of issues and attachments.
 
+## How the factory works
+
+![Set up the project. Requests, existing issues and verified findings share one delivery process. Independent checks can return work for correction. Verify the release and feed approved improvements back into the project.](factory.svg)
+
 ## Where do I start?
 
 - **New repository** · [Set up the project](FLOWS.md#onboard-a-repository)
 - **An idea in my own words** · [Turn requirements into issues](FLOWS.md#turn-a-request-into-issues)
 - **An open issue** · [Let an agent take it through release](FLOWS.md#handle-an-issue-autonomously)
+- **A request to improve a feature** · [Compare the old and new behavior with an application eval](FLOWS.md#evaluate-an-application-change)
 - **A change awaiting review** · [Check the evidence](FLOWS.md#decide-whether-the-proof-is-enough)
 - **A run that stopped** · [Recover without duplicating work](FLOWS.md#resume-interrupted-work)
 - **Ongoing improvement** · [Find defects](FLOWS.md#find-problems-proactively), [prevent repeat mistakes](FLOWS.md#turn-feedback-into-a-standard) or [test a new idea](FLOWS.md#test-an-idea-from-research)
 
 [Browse all workflow diagrams](FLOWS.md)
-
-## From issue to release
-
-![An agent claims eligible work, makes the change and gets independent checks. Rejected work goes back for correction. Merging requires permission.](diagrams/autonomous.svg)

@@ -1,9 +1,9 @@
 # How the factory handles work
 
-These diagrams describe the [proposed workflows](SPEC.md). Start with the situation you are in. Each question has a path forward and a way to stop or correct the work.
+These diagrams describe the [proposed workflows](SPEC.md). Start with [the whole factory](README.md#how-the-factory-works) or pick a situation below. Each question has a path forward and a way to stop or correct the work.
 
 - **Set up** · [Onboard a repository](#onboard-a-repository)
-- **Plan work** · [Turn a request into issues](#turn-a-request-into-issues) · [File or reuse an issue](#file-or-reuse-an-issue)
+- **Plan work** · [Turn a request into issues](#turn-a-request-into-issues) · [File or reuse an issue](#file-or-reuse-an-issue) · [Evaluate an application change](#evaluate-an-application-change)
 - **Deliver** · [Handle an issue autonomously](#handle-an-issue-autonomously) · [Check whether an agent can start](#check-whether-an-agent-can-start) · [Implement a change](#implement-a-change) · [Verify a bug fix](#verify-a-bug-fix)
 - **Review** · [Decide whether the proof is enough](#decide-whether-the-proof-is-enough) · [Respond to a rejected change](#respond-to-a-rejected-change) · [Explain, merge and verify release](#explain-merge-and-verify-release)
 - **Recover** · [Resume interrupted work](#resume-interrupted-work) · [Check a release](#check-a-release)
@@ -23,7 +23,7 @@ Follow the details from [claiming the issue](#check-whether-an-agent-can-start) 
 
 ![Learn the product. Inspect the project. Can the project run safely? Yes — Save safe settings. Keep access local. Missing a step — Name the gap. Block affected work.](diagrams/setup.svg)
 
-Two checkouts should run the same journey with separate sample data. Trigger a controlled failure outside production and confirm it reaches the operator. Repeat setup without overwriting personal choices. Ask before switching tools or creating a tracker.
+Two checkouts should run the same journey with separate sample data. Trigger a controlled failure outside production and confirm it reaches the operator. Repeat setup without overwriting personal choices. Ask before switching tools or creating a tracker. If a key journey has no useful way to measure quality, [suggest a small eval](#evaluate-an-application-change).
 
 Next, [describe the first request](#turn-a-request-into-issues) or [pick up an existing issue](#check-whether-an-agent-can-start). [All scenarios](#how-the-factory-handles-work)
 
@@ -57,13 +57,31 @@ If another agent owns an export fix, coordinate with that owner. If the issue de
 
 Next, [implement a change](#implement-a-change) or [investigate a bug](#verify-a-bug-fix). [All scenarios](#how-the-factory-handles-work)
 
+## Evaluate an application change
+
+**How would we know if invoice search got better?**
+
+![Find a useful comparison or suggest one. Run the same cases on both versions. If the goal is met and protected cases still pass, show the evidence. Otherwise report the gap.](diagrams/evals.svg)
+
+Suppose the app uses a simple text search. The agent finds a test for an empty query but nothing that measures relevance. It suggests ten synthetic searches with known answers. The goal is at least two more correct first results, with every exact invoice number still working.
+
+| Illustrative result | Original | Proposed |
+| --- | --- | --- |
+| Exact numbers | 4 of 4 | 3 of 4 |
+| Names and partial queries | 2 of 6 | 5 of 6 |
+| **Right invoice first** | **6 of 10** | **8 of 10** |
+
+In this example, three searches improved, one exact lookup broke and six outcomes stayed the same. The total reached the target, but the broken lookup rules out accepting this change. Fix it and repeat the same comparison.
+
+[How to run an application eval](SPEC.md#application-evals) · [Review the evidence](#decide-whether-the-proof-is-enough) · [All scenarios](#how-the-factory-handles-work)
+
 ## Implement a change
 
 **What should the agent do before opening a PR?**
 
 ![Agree on the proof. Reuse what fits and make the change. Do the checks pass on the whole change? Yes — Recheck overlap and assess final risk. No — Fix the failure. Run the checks again.](diagrams/build.svg)
 
-Use an existing export service if it fits. Give helpers independent tasks and keep one accountable owner. Check the combined change for new warnings and conflicts before opening a PR. If the task grew, reassess the risk. Track unrelated findings separately. For a bug, complete independent replay before accepting the proof.
+For an improvement, [capture the baseline](#evaluate-an-application-change) before editing. Use an existing export service if it fits. Give helpers independent tasks and keep one accountable owner. Check the combined change for new warnings and conflicts before opening a PR. If the task grew, reassess the risk. Track unrelated findings separately. For a bug, complete independent replay before accepting the proof.
 
 Next, [review the evidence](#decide-whether-the-proof-is-enough). [All scenarios](#how-the-factory-handles-work)
 
