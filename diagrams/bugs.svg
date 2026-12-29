@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="448" viewBox="0 0 520 448" role="img" aria-labelledby="title desc">
   <title id="title">Did the fix solve the reported problem?</title>
-  <desc id="desc">Start from the original report. Have a verifier try both versions. Does the fix hold up? Confirmed — Send both results for evidence review. Disputed — Compare steps. Block until resolved.</desc>
+  <desc id="desc">Start from the original report. Have a verifier try both versions. Does the fix hold up? Confirmed — Send both results for evidence review. Failed or disputed — Return failed fixes. Resolve disputes.</desc>
   <rect width="520" height="448" rx="16" fill="#f3f7fa"/>
   <g fill="#496374">
     <path d="M259 90h2v14h5l-6 8-6-8h5z M259 189h2v14h5l-6 8-6-8h5z"/>
@@ -22,8 +22,8 @@
   <text x="133" y="389">Send both results</text>
   <text x="133" y="414">for evidence review.</text>
   <rect x="270" y="331" width="234" height="101" rx="12" fill="#ffebdc"/>
-  <text x="387" y="360" font-weight="700" fill="#983b13">Disputed</text>
-  <text x="387" y="389">Compare steps.</text>
-  <text x="387" y="414">Block until resolved.</text>
+  <text x="387" y="360" font-weight="700" fill="#983b13">Failed or disputed</text>
+  <text x="387" y="389">Return failed fixes.</text>
+  <text x="387" y="414">Resolve disputes.</text>
   </g>
 </svg>
