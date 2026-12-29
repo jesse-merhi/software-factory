@@ -10,7 +10,7 @@ A portable way to take a request from an issue to a verified release. A reader w
 
 ## How the factory works
 
-![Set up the project. Requests, existing issues and verified findings share one delivery process. Independent checks can return work for correction. Verify the release and feed approved improvements back into the project.](factory.svg)
+![Set up the project. Requests, existing issues and verified findings share one delivery process. Agents suggest evals for improvements. Independent checks can return work for correction. Explain the result and merge only with permission. Verify the release and feed approved improvements back into the project.](factory.svg)
 
 ## Where do I start?
 

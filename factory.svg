@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="728" height="948" viewBox="0 0 728 948" role="img" aria-labelledby="title desc">
   <title id="title">Software Factory from setup to continuous improvement</title>
-  <desc id="desc">Set up the project. A request, existing issue or verified finding leads to one owner. Compare the original and changed behavior. Independent checks can send work back. Explain the result and wait for permission before merging. Verify release. Feed confirmed problems back into the tracker and approved improvements back into the project.</desc>
+  <desc id="desc">Set up the project. A request, existing issue or verified finding leads to one owner. Suggest application evals to compare the original and changed behavior. Independent checks can send work back. Explain the result and wait for permission before merging. Verify release. Feed confirmed problems back into the tracker and approved improvements back into the project.</desc>
   <defs>
     <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#496374"/></marker>
     <marker id="retry" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#983b13"/></marker>
