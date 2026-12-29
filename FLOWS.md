@@ -3,7 +3,7 @@
 These diagrams describe the [proposed workflows](SPEC.md). Start with [the whole factory](README.md#how-the-factory-works) or pick a situation below. Each question has a path forward and a way to stop or correct the work.
 
 - **Set up** · [Onboard a repository](#onboard-a-repository)
-- **Plan work** · [Turn a request into issues](#turn-a-request-into-issues) · [File or reuse an issue](#file-or-reuse-an-issue) · [Evaluate an application change](#evaluate-an-application-change)
+- **Plan work** · [Handle external inputs](#handle-external-inputs) · [Turn a request into issues](#turn-a-request-into-issues) · [File or reuse an issue](#file-or-reuse-an-issue) · [Evaluate an application change](#evaluate-an-application-change)
 - **Deliver** · [Handle an issue autonomously](#handle-an-issue-autonomously) · [Check whether an agent can start](#check-whether-an-agent-can-start) · [Implement a change](#implement-a-change) · [Verify a bug fix](#verify-a-bug-fix)
 - **Review** · [Decide whether the proof is enough](#decide-whether-the-proof-is-enough) · [Respond to a rejected change](#respond-to-a-rejected-change) · [Explain, merge and verify release](#explain-merge-and-verify-release)
 - **Recover** · [Resume interrupted work](#resume-interrupted-work) · [Check a release](#check-a-release)
@@ -23,9 +23,21 @@ Follow the details from [claiming the issue](#check-whether-an-agent-can-start) 
 
 ![Learn the product. Inspect the project. Can the project run safely? Yes — Save safe settings. Keep access local. Missing a step — Name the gap. Block affected work.](diagrams/setup.svg)
 
-Two checkouts should run the same journey with separate sample data. Trigger a controlled failure outside production and confirm it reaches the operator. Repeat setup without overwriting personal choices. Ask before switching tools or creating a tracker. If a key journey has no useful way to measure quality, [suggest a small eval](#evaluate-an-application-change).
+Set up each repository once. Reuse its settings and recheck affected capabilities when they change. Two checkouts should run the same journey with separate sample data. Trigger a controlled failure outside production and confirm it reaches the operator. Repeat setup without overwriting personal choices. Ask before switching tools or creating a tracker. If a key journey has no useful way to measure quality, [suggest a small eval](#evaluate-an-application-change).
 
 Next, [describe the first request](#turn-a-request-into-issues) or [pick up an existing issue](#check-whether-an-agent-can-start). [All scenarios](#how-the-factory-handles-work)
+
+## Handle external inputs
+
+**What happens when a customer report and an alert describe the same problem?**
+
+![Check source and relevance, ignore repeats and keep private details local. Send updates to the current owner. Investigate new leads before proposing work.](diagrams/inputs.svg)
+
+A customer reports two invoices after a retry. Monitoring flags the same retry. The agent checks for a matching issue and links the observations privately. If a fix is underway, the owner gets the new evidence. Otherwise the agent tries to reproduce the failure with synthetic data before filing one issue. A repeat notification creates no new work.
+
+A failing check belongs to its revision. A technique found on X goes to [an experiment](#test-an-idea-from-research). Neither can authorize a merge.
+
+[See how to route each input](SPEC.md#handle-external-inputs) · [File or reuse an issue](#file-or-reuse-an-issue) · [All scenarios](#how-the-factory-handles-work)
 
 ## Turn a request into issues
 

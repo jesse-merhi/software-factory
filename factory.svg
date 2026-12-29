@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="728" height="948" viewBox="0 0 728 948" role="img" aria-labelledby="title desc">
-  <title id="title">Software Factory from setup to continuous improvement</title>
-  <desc id="desc">Set up the project. A request, existing issue or verified finding leads to one owner. Suggest application evals to compare the original and changed behavior. Independent checks can send work back. Explain the result and wait for permission before merging. Verify release. Feed confirmed problems back into the tracker and approved improvements back into the project.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="728" height="1008" viewBox="0 0 728 1008" role="img" aria-labelledby="title desc">
+  <title id="title">Repository setup and day-to-day work</title>
+  <desc id="desc">Onboard each repository once. Reuse the project settings for daily work and check current permissions. Requests, reports, alerts, sweeps and outside ideas are assessed before work starts. Route updates to their owner. Verify new work, suggest application evals and require independent evidence review. Merge only with permission. Follow-up findings return to triage.</desc>
   <defs>
     <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#496374"/></marker>
     <marker id="retry" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#983b13"/></marker>
@@ -16,57 +16,59 @@
     .green { fill: #006756 }
     .orange { fill: #983b13 }
   </style>
-  <rect width="728" height="948" rx="16" fill="#f3f7fa"/>
-  <rect x="98" y="20" width="532" height="76" rx="12" fill="#142e3e"/>
-  <text x="364" y="51" class="heading" style="fill:white">Set up the repository</text>
-  <text x="364" y="77" style="fill:white">Learn the goals, tools, checks and permissions.</text>
-  <path class="join" d="M364 96V118 M161 118H567"/>
-  <path class="line" d="M161 117V139"/>
-  <path class="line" d="M364 117V139"/>
-  <path class="line" d="M567 117V139"/>
-  <rect x="65" y="142" width="192" height="103" rx="12" class="card"/>
-  <text x="161" y="174" class="heading">New request</text>
-  <text x="161" y="203">Clarify the goal.</text>
-  <text x="161" y="226">Draft or reuse issues.</text>
-  <rect x="268" y="142" width="192" height="103" rx="12" class="card"/>
-  <text x="364" y="174" class="heading">Open issue</text>
-  <text x="364" y="203">Check ownership</text>
-  <text x="364" y="226">and dependencies.</text>
-  <rect x="471" y="142" width="192" height="103" rx="12" class="card"/>
-  <text x="567" y="174" class="heading">Routine sweep</text>
-  <text x="567" y="203">Confirm the defect.</text>
-  <text x="567" y="226">Check for duplicates.</text>
-  <path class="join" d="M161 245V266H567V245"/>
-  <path class="line" d="M364 245V285"/>
-  <rect x="98" y="288" width="532" height="78" rx="12" class="card"/>
-  <text x="364" y="320" class="heading">One owner claims authorized work</text>
-  <text x="364" y="346">Agree on the outcome and how to prove it.</text>
-  <path class="line" d="M364 366V401"/>
-  <rect x="98" y="404" width="532" height="96" rx="12" class="card"/>
-  <text x="364" y="433" class="heading">Measure, change and test</text>
-  <text x="364" y="460">Reproduce bugs first. Run required checks.</text>
-  <text x="364" y="484">Suggest evals to measure improvements.</text>
-  <path class="line" d="M364 500V535"/>
-  <rect x="98" y="538" width="532" height="78" rx="12" fill="#e5edff" stroke="#9cb8f3"/>
-  <text x="364" y="569" class="heading">Do reviews and evidence support the change?</text>
-  <text x="364" y="595">Another agent checks the proof, even for a trivial fix.</text>
-  <path d="M630 577H683V545 M683 502V452H633" stroke="#983b13" stroke-width="2.2" fill="none" marker-end="url(#retry)"/>
-  <text x="683" y="529" class="label orange">No</text>
-  <path class="line" d="M364 616V658"/>
-  <text x="400" y="642" class="label green">Yes</text>
-  <rect x="98" y="661" width="532" height="78" rx="12" class="card"/>
-  <text x="364" y="692" class="heading">Explain the result and check permission</text>
-  <text x="364" y="718">Wait for any missing approval before merging.</text>
-  <path class="line" d="M364 739V774"/>
-  <rect x="98" y="777" width="532" height="62" rx="12" fill="#d8f4ec" stroke="#4fae9e"/>
-  <text x="364" y="804" class="heading">Merge and verify the release</text>
-  <text x="364" y="827">Keep failures assigned through recovery.</text>
-  <path class="line" d="M364 839V868"/>
-  <rect x="98" y="871" width="532" height="60" rx="12" fill="#d8f4ec" stroke="#4fae9e"/>
-  <text x="364" y="896" class="heading">Learn from feedback and research</text>
-  <text x="364" y="919">Test ideas. Adopt only approved improvements.</text>
-  <path d="M630 808H710V429 M710 234V193H666" stroke="#006756" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#learn)"/>
-  <text transform="translate(716 332) rotate(-90)" class="label green">Recheck after release</text>
-  <path d="M98 901H31V614 M31 344V58H95" fill="none" stroke="#006756" stroke-width="2" marker-end="url(#learn)"/>
-  <text transform="translate(37 479) rotate(-90)" class="label green">Update project standards</text>
+  <rect width="728" height="108" rx="16" fill="#142e3e"/>
+  <text x="26" y="34" class="heading" style="fill:white;text-anchor:start">Repository setup</text>
+  <text x="26" y="65" style="fill:white;text-anchor:start">Agree on goals, tools, checks and allowed sources.</text>
+  <text x="26" y="89" style="fill:white;text-anchor:start">Save the settings. Recheck affected parts when they change.</text>
+  <rect x="532" y="13" width="178" height="31" rx="15" fill="#d8f4ec"/>
+  <text x="621" y="35" class="label green">Once per repo</text>
+
+  <rect y="124" width="728" height="884" rx="16" fill="#f3f7fa"/>
+  <text x="364" y="161" class="heading">Day-to-day work</text>
+  <text x="364" y="188">Use the project settings and check current permissions.</text>
+
+  <rect x="18" y="211" width="222" height="103" rx="12" class="card"/>
+  <text x="129" y="243" class="heading">Requests</text>
+  <text x="129" y="272">People, their agents</text>
+  <text x="129" y="295">and open issues</text>
+  <rect x="253" y="211" width="222" height="103" rx="12" class="card"/>
+  <text x="364" y="243" class="heading">Problems</text>
+  <text x="364" y="272">Support reports, alerts</text>
+  <text x="364" y="295">and routine sweeps</text>
+  <rect x="488" y="211" width="222" height="103" rx="12" class="card"/>
+  <text x="599" y="243" class="heading">Ideas</text>
+  <text x="599" y="272">Reviews, public posts</text>
+  <text x="599" y="295">and upstream releases</text>
+
+  <path class="join" d="M129 314V335H599V314"/>
+  <path class="line" d="M364 314V354"/>
+  <rect x="96" y="357" width="536" height="102" rx="12" fill="#e5edff" stroke="#9cb8f3"/>
+  <text x="364" y="387" class="heading">What deserves action?</text>
+  <text x="364" y="414">Clarify requests, verify reports and test ideas.</text>
+  <text x="364" y="438">Route updates to their owner. Set aside weak leads.</text>
+
+  <path class="line" d="M364 459V493"/>
+  <rect x="96" y="496" width="536" height="76" rx="12" class="card"/>
+  <text x="364" y="526" class="heading">One owner takes authorized work</text>
+  <text x="364" y="552">Agree on the outcome and how to prove it.</text>
+  <path class="line" d="M364 572V606"/>
+  <rect x="96" y="609" width="536" height="98" rx="12" class="card"/>
+  <text x="364" y="639" class="heading">Measure, change and test</text>
+  <text x="364" y="665">Reproduce bugs first. Run required checks.</text>
+  <text x="364" y="689">Suggest evals to measure improvements.</text>
+  <path class="line" d="M364 707V741"/>
+  <rect x="96" y="744" width="536" height="78" rx="12" fill="#e5edff" stroke="#9cb8f3"/>
+  <text x="364" y="775" class="heading">Do reviews and evidence support the change?</text>
+  <text x="364" y="801">Another agent checks the proof, even for a trivial fix.</text>
+  <path d="M632 783H680V742 M680 700V658H635" stroke="#983b13" stroke-width="2.2" fill="none" marker-end="url(#retry)"/>
+  <text x="680" y="727" class="label orange">No</text>
+  <path class="line" d="M364 822V861"/>
+  <text x="401" y="848" class="label green">Yes</text>
+  <rect x="96" y="864" width="536" height="120" rx="12" fill="#d8f4ec" stroke="#4fae9e"/>
+  <text x="364" y="894" class="heading">Explain, get permission and deliver</text>
+  <text x="364" y="920">Merge only when authorized. Verify the release.</text>
+  <text x="364" y="944">Keep failures assigned through recovery.</text>
+  <text x="364" y="968">Adopt proven improvements with approval.</text>
+  <path d="M96 924H46V807 M46 525V408H93" fill="none" stroke="#006756" stroke-width="2" marker-end="url(#learn)"/>
+  <text transform="translate(52 666) rotate(-90)" class="label green">Feedback and new findings</text>
 </svg>

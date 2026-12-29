@@ -10,12 +10,15 @@ A portable way to take a request from an issue to a verified release. A reader w
 
 ## How the factory works
 
-![Set up the project. Requests, existing issues and verified findings share one delivery process. Agents suggest evals for improvements. Independent checks can return work for correction. Explain the result and merge only with permission. Verify the release and feed approved improvements back into the project.](factory.svg)
+[Onboard a repository](FLOWS.md#onboard-a-repository) once. Daily work uses the saved settings and checks current permissions. [External inputs](FLOWS.md#handle-external-inputs) can update existing work or suggest something to investigate.
+
+![Repository setup stands apart from daily work. Requests, alerts and ideas go through triage. One owner takes authorized work, suggests evals and obtains independent checks. Explain the result, merge only with permission and verify release. New findings return to triage.](factory.svg)
 
 ## Where do I start?
 
 - **New repository** · [Set up the project](FLOWS.md#onboard-a-repository)
 - **An idea in my own words** · [Turn requirements into issues](FLOWS.md#turn-a-request-into-issues)
+- **A report, alert or outside idea** · [Decide what needs attention](FLOWS.md#handle-external-inputs)
 - **An open issue** · [Let an agent take it through release](FLOWS.md#handle-an-issue-autonomously)
 - **A request to improve a feature** · [Compare the old and new behavior with an application eval](FLOWS.md#evaluate-an-application-change)
 - **A change awaiting review** · [Check the evidence](FLOWS.md#decide-whether-the-proof-is-enough)
