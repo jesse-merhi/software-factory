@@ -35,11 +35,11 @@ Check the source, project and relevance before routing an input. Ignore repeated
 | Input | Next action |
 | --- | --- |
 | A request from a person or personal agent | Clarify the outcome and check for an existing issue. Verify the caller’s authority separately. |
-| A support report, monitoring alert or sweep finding | Check for an active issue or incident. Verify the signal and reproduce a suspected defect safely before filing a new bug. |
+| A support report, monitoring alert or sweep finding | Check for matching issues and incidents, including unassigned ones. Verify the signal and reproduce a suspected defect safely before filing a new bug. |
 | A PR comment, failed check or deployment event | Match the exact change or release and notify its owner. A stale result cannot satisfy or invalidate a newer revision’s checks. |
 | A public post, dependency release or research finding | [Test the idea](#improve-the-factory) against a baseline. Policy changes require explicit approval. |
 
-An update belongs with its existing owner. New work follows the usual scope, approval and evidence requirements. An input can also end with no action.
+Reuse any matching issue and send updates to its owner if assigned. New work follows the usual scope, approval and evidence requirements. An input can also end with no action.
 
 ## Turn a request into issues
 

@@ -31,9 +31,9 @@ Next, [describe the first request](#turn-a-request-into-issues) or [pick up an e
 
 **What happens when a customer report and an alert describe the same problem?**
 
-![Check source and relevance, ignore repeats and keep private details local. Send updates to the current owner. Investigate new leads before proposing work.](diagrams/inputs.svg)
+![Check source and relevance, ignore repeats and keep private details local. Reuse matching issues even if unassigned. Investigate new leads before proposing work.](diagrams/inputs.svg)
 
-A customer reports two invoices after a retry. Monitoring flags the same retry. The agent checks for a matching issue and links the observations privately. If a fix is underway, the owner gets the new evidence. Otherwise the agent tries to reproduce the failure with synthetic data before filing one issue. A repeat notification creates no new work.
+A customer reports two invoices after a retry. Monitoring flags the same retry. The agent checks for a matching issue and links the observations privately. Reuse a matching issue even if nobody owns it yet. Notify the owner if assigned. Only file a new bug when there is no match, the failure reproduces with synthetic data and the project allows filing. A repeat notification creates no new work.
 
 A failing check belongs to its revision. A technique found on X goes to [an experiment](#test-an-idea-from-research). Neither can authorize a merge.
 
