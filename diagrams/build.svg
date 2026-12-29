@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="448" viewBox="0 0 520 448" role="img" aria-labelledby="title desc">
+  <title id="title">What should the agent do before opening a PR?</title>
+  <desc id="desc">Agree on the proof. Reuse what fits and make the change. Do the checks pass on the whole change? Yes — Recheck overlap and assess final risk. No — Fix the failure. Run the checks again.</desc>
+  <rect width="520" height="448" rx="16" fill="#f3f7fa"/>
+  <g fill="#496374">
+    <path d="M259 90h2v14h5l-6 8-6-8h5z M259 189h2v14h5l-6 8-6-8h5z"/>
+    <path d="M260 288v17 M133 323v-18h254v18" stroke="#496374" stroke-width="2" fill="none"/>
+    <path d="M127 320h12l-6 9z M381 320h12l-6 9z"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="#142e3e">
+  <rect x="16" y="16" width="488" height="74" rx="12" fill="white" stroke="#b3c5ce"/>
+  <text x="260" y="46" font-weight="700">Agree on the proof</text>
+  <text x="260" y="72" font-size="18" fill="#425867">For a bug, reproduce it before editing.</text>
+  <rect x="16" y="115" width="488" height="74" rx="12" fill="white" stroke="#b3c5ce"/>
+  <text x="260" y="145" font-weight="700">Reuse what fits and make the change</text>
+  <text x="260" y="171" font-size="18" fill="#425867">Clean up touched code as you go.</text>
+  <rect x="16" y="214" width="488" height="74" rx="12" fill="#e5edff" stroke="#9cb8f3"/>
+  <text x="260" y="244" font-weight="700">Do the checks pass on the whole change?</text>
+  <text x="260" y="270" font-size="18" fill="#425867">Include delegated work and incidental fixes.</text>
+  <rect x="16" y="331" width="234" height="101" rx="12" fill="#d8f4ec"/>
+  <text x="133" y="360" font-weight="700" fill="#006756">Yes</text>
+  <text x="133" y="389">Recheck overlap</text>
+  <text x="133" y="414">and assess final risk.</text>
+  <rect x="270" y="331" width="234" height="101" rx="12" fill="#ffebdc"/>
+  <text x="387" y="360" font-weight="700" fill="#983b13">No</text>
+  <text x="387" y="389">Fix the failure.</text>
+  <text x="387" y="414">Run the checks again.</text>
+  </g>
+</svg>

@@ -1,0 +1,158 @@
+# How the factory handles work
+
+These diagrams describe the [proposed workflows](SPEC.md). Start with the situation you are in. Each question has a path forward and a way to stop or correct the work.
+
+- **Set up** · [Onboard a repository](#onboard-a-repository)
+- **Plan work** · [Turn a request into issues](#turn-a-request-into-issues) · [File or reuse an issue](#file-or-reuse-an-issue)
+- **Deliver** · [Handle an issue autonomously](#handle-an-issue-autonomously) · [Check whether an agent can start](#check-whether-an-agent-can-start) · [Implement a change](#implement-a-change) · [Verify a bug fix](#verify-a-bug-fix)
+- **Review** · [Decide whether the proof is enough](#decide-whether-the-proof-is-enough) · [Respond to a rejected change](#respond-to-a-rejected-change) · [Explain, merge and verify release](#explain-merge-and-verify-release)
+- **Recover** · [Resume interrupted work](#resume-interrupted-work) · [Check a release](#check-a-release)
+- **Improve** · [Find problems proactively](#find-problems-proactively) · [Turn feedback into a standard](#turn-feedback-into-a-standard) · [Test an idea from research](#test-an-idea-from-research)
+
+## Handle an issue autonomously
+
+When project policy allows it, one owner takes a ready issue through delivery. Every external action needs permission. If the owner cannot publish a PR, they keep the draft local and explain what is missing.
+
+![An agent claims the issue, makes the change and obtains independent checks. A failed check returns the work for correction. A verified change still needs permission to merge.](diagrams/autonomous.svg)
+
+Follow the details from [claiming the issue](#check-whether-an-agent-can-start) through [review](#decide-whether-the-proof-is-enough) and [release](#explain-merge-and-verify-release). The [review diagram](workflow.svg) shows exactly what a trivial change can skip.
+
+## Onboard a repository
+
+**What can the factory safely do here?**
+
+![Learn the product. Inspect the project. Can the project run safely? Yes — Save safe settings. Keep access local. Missing a step — Name the gap. Block affected work.](diagrams/setup.svg)
+
+Two checkouts should run the same journey with separate sample data. Trigger a controlled failure outside production and confirm it reaches the operator. Repeat setup without overwriting personal choices. Ask before switching tools or creating a tracker.
+
+Next, [describe the first request](#turn-a-request-into-issues) or [pick up an existing issue](#check-whether-an-agent-can-start). [All scenarios](#how-the-factory-handles-work)
+
+## Turn a request into issues
+
+**What does “let people export invoices” mean?**
+
+![Start with the request. Describe a result you can check. Is the goal clear enough to write an issue? Clear enough — Draft one issue per usable outcome. Still unclear — Ask one question that changes scope.](diagrams/request.svg)
+
+“Should the export include all invoices or only the filtered results?” changes the work. Once the answer is clear, write a concrete check. For example, selecting March should export March invoices and exclude April. Keep one issue for a single usable outcome. Link separate outcomes in dependency order.
+
+Next, [check for existing issues](#file-or-reuse-an-issue). [All scenarios](#how-the-factory-handles-work)
+
+## File or reuse an issue
+
+**Does this need a new issue?**
+
+![Draft the smallest useful issue. Search open and closed issues. Is the same outcome already tracked? New work — Post only with permission. Already tracked — Reuse the issue. Flag any conflict.](diagrams/file.svg)
+
+An existing “Export filtered invoices” issue can cover March. A separate “Schedule a monthly email” request has its own outcome. Remove private details before posting. Keep drafts local without permission. A closed bug needs confirmed recurrence before reopening. Filing an issue gives no permission to implement it.
+
+Next, [check whether work can begin](#check-whether-an-agent-can-start). [All scenarios](#how-the-factory-handles-work)
+
+## Check whether an agent can start
+
+**Can an agent start without interrupting anyone?**
+
+![An issue becomes available. Check the current project policy. Is it clear, unclaimed and authorized? Yes — Claim it once. Record one owner. No — Leave the owner as is. Explain the blocker.](diagrams/claim.svg)
+
+If another agent owns an export fix, coordinate with that owner. If the issue depends on an unfinished change, wait for it. Ask a maintainer only when a decision is needed. An issue description cannot grant access or override policy.
+
+Next, [implement a change](#implement-a-change) or [investigate a bug](#verify-a-bug-fix). [All scenarios](#how-the-factory-handles-work)
+
+## Implement a change
+
+**What should the agent do before opening a PR?**
+
+![Agree on the proof. Reuse what fits and make the change. Do the checks pass on the whole change? Yes — Recheck overlap and assess final risk. No — Fix the failure. Run the checks again.](diagrams/build.svg)
+
+Use an existing export service if it fits. Give helpers independent tasks and keep one accountable owner. Check the combined change for new warnings and conflicts before opening a PR. If the task grew, reassess the risk. Track unrelated findings separately. For a bug, complete independent replay before accepting the proof.
+
+Next, [review the evidence](#decide-whether-the-proof-is-enough). [All scenarios](#how-the-factory-handles-work)
+
+## Verify a bug fix
+
+**Did the fix solve the reported problem?**
+
+![Start from the original report. Have a verifier try both versions. Does the fix hold up? Confirmed — Send both results for evidence review. Disputed — Compare steps. Block until resolved.](diagrams/bugs.svg)
+
+If nobody can reproduce the original failure, stay in investigation. After the fix, retrying one request should save one invoice. Two distinct requests must still save two. If results differ, repeat with the author’s steps and resolve the discrepancy. This replay applies even to trivial bugs.
+
+Next, [review the evidence](#decide-whether-the-proof-is-enough). [All scenarios](#how-the-factory-handles-work)
+
+## Decide whether the proof is enough
+
+**Can this change go to the maintainer?**
+
+![Reassess risk on the final change. Complete the required reviews. Does the evidence prove each claim? Accepted — Explain the result to a fresh reader. Rejected — Name the missing proof for the author.](diagrams/proof.svg)
+
+Only a trivial change allowed by policy may skip independent code review. A loaded page cannot prove a link reached the right section. Show the destination. Use screenshots for visible differences, video for a sequence, or requests and stored results for a service.
+
+If accepted, [prepare the handoff](#explain-merge-and-verify-release). Otherwise, [return the finding](#respond-to-a-rejected-change). [All scenarios](#how-the-factory-handles-work)
+
+## Respond to a rejected change
+
+**Who gets another attempt?**
+
+![Name the unresolved problem. Give the author up to two attempts. Is the finding resolved? Yes — Review the current revision and proof. Still blocked — A new agent tries once. Escalate if it fails.](diagrams/repair.svg)
+
+Stop on the first successful correction. Escalate only if the fresh attempt also fails. A provider outage leaves the task pending. A changed revision needs a current verdict, even when earlier observations are still relevant.
+
+After a correction, [assess the new evidence](#decide-whether-the-proof-is-enough). [All scenarios](#how-the-factory-handles-work)
+
+## Explain, merge and verify release
+
+**Who decides whether to ship?**
+
+![Explain the change from scratch. Check the exact revision again. Is this merge authorized? Yes — Merge that revision. Verify its release. No — Name the owner. Ask for the decision.](diagrams/release.svg)
+
+A reader who saw no prior messages must be able to judge the change from the PR or conversation. Send required human reviews to an eligible reviewer. Recheck changed work. Follow the merged revision to the intended target. If delivery fails, keep the owner assigned through authorized recovery or escalation.
+
+After merge, [check the release](#check-a-release). If interrupted, [resume from the last confirmed step](#resume-interrupted-work). [All scenarios](#how-the-factory-handles-work)
+
+## Resume interrupted work
+
+**Did the last action already happen?**
+
+![Load the last confirmed step. Check the destination. Can you confirm what happened? Confirmed — Reuse the result or retry if safe and absent. Uncertain — Pause and resolve the mismatch.](diagrams/resume.svg)
+
+After a timeout while creating a PR, look for the matching PR first. If it exists, resume its missing review once. If it definitely does not exist, recheck permission before retrying. If multiple matches exist, seek clarification. Apply the same rule to issues, merges and notifications.
+
+Continue [the existing run](#handle-an-issue-autonomously) with its owner and completed steps intact. [All scenarios](#how-the-factory-handles-work)
+
+## Find problems proactively
+
+**Should a sweep open an issue?**
+
+![Investigate a signal. Try to reproduce the problem. Is there a confirmed defect? Yes — Find a match before filing or reopening. Unconfirmed — Keep investigating. Avoid a false report.](diagrams/sweep.svg)
+
+A quiet error feed might mean that reporting stopped. Verify the signal separately. Confirmed findings from a scheduled or targeted sweep enter normal issue handling. Check the original symptom again after release.
+
+Next, [file or reuse an issue](#file-or-reuse-an-issue). [All scenarios](#how-the-factory-handles-work)
+
+## Turn feedback into a standard
+
+**Can the project prevent a repeat mistake?**
+
+![Find a recurring review comment. Try the simplest prevention. Does it catch only the right cases? Useful — Seek approval. Monitor false alarms. Too noisy — Refine it or keep a focused review.](diagrams/rules.svg)
+
+A check for duplicate invoices should catch a retry that creates a second invoice and allow two distinct orders. Measure the cost and missed cases. Propose retiring checks that no longer help. Keep judgment with a reviewer when a reliable rule is unavailable.
+
+For broader proposals, [compare the alternatives](#test-an-idea-from-research). [All scenarios](#how-the-factory-handles-work)
+
+## Test an idea from research
+
+**Would a new technique actually help?**
+
+![Start with a hypothesis. Compare the same tasks both ways. Do independent results support it? Supported — Propose adoption. Wait for approval. No clear benefit — Keep current policy. Record the limits.](diagrams/research.svg)
+
+An opt-in sweep might find an idea on X or in a repository. Treat posts as leads. Test repeated runs with hidden faults, interruptions and cases that need no changes. A faster model that misses a defect fails the comparison. Keep watchlist and policy changes subject to approval.
+
+For an approved change, [create or reuse an issue](#file-or-reuse-an-issue). [All scenarios](#how-the-factory-handles-work)
+
+## Check a release
+
+**What if the change merged but users still see the problem?**
+
+![Locate the merged revision. Verify the intended outcome. Did the change reach users and work? Verified — Report the result. Close out the work. Failed or unknown — Keep the owner. Recover or escalate.](diagrams/delivery.svg)
+
+A deployment can fail after merge. If the change has not reached its target, keep tracking it. If a customer still gets a duplicate invoice, check for a recurrence. Investigate with approved observations and reproduce outside production. Obtain permission before any recovery action that requires it.
+
+If the symptom returns, [investigate the signal](#find-problems-proactively). [All scenarios](#how-the-factory-handles-work)

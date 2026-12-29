@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="448" viewBox="0 0 520 448" role="img" aria-labelledby="title desc">
+  <title id="title">What does “let people export invoices” mean?</title>
+  <desc id="desc">Start with the request. Describe a result you can check. Is the goal clear enough to write an issue? Clear enough — Draft one issue per usable outcome. Still unclear — Ask one question that changes scope.</desc>
+  <rect width="520" height="448" rx="16" fill="#f3f7fa"/>
+  <g fill="#496374">
+    <path d="M259 90h2v14h5l-6 8-6-8h5z M259 189h2v14h5l-6 8-6-8h5z"/>
+    <path d="M260 288v17 M133 323v-18h254v18" stroke="#496374" stroke-width="2" fill="none"/>
+    <path d="M127 320h12l-6 9z M381 320h12l-6 9z"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="#142e3e">
+  <rect x="16" y="16" width="488" height="74" rx="12" fill="white" stroke="#b3c5ce"/>
+  <text x="260" y="46" font-weight="700">Start with the request</text>
+  <text x="260" y="72" font-size="18" fill="#425867">Who needs the export, and why?</text>
+  <rect x="16" y="115" width="488" height="74" rx="12" fill="white" stroke="#b3c5ce"/>
+  <text x="260" y="145" font-weight="700">Describe a result you can check</text>
+  <text x="260" y="171" font-size="18" fill="#425867">List what changes and what must still work.</text>
+  <rect x="16" y="214" width="488" height="74" rx="12" fill="#e5edff" stroke="#9cb8f3"/>
+  <text x="260" y="244" font-weight="700">Is the goal clear enough to write an issue?</text>
+  <text x="260" y="270" font-size="18" fill="#425867">Check the project for an answer first.</text>
+  <rect x="16" y="331" width="234" height="101" rx="12" fill="#d8f4ec"/>
+  <text x="133" y="360" font-weight="700" fill="#006756">Clear enough</text>
+  <text x="133" y="389">Draft one issue per</text>
+  <text x="133" y="414">usable outcome.</text>
+  <rect x="270" y="331" width="234" height="101" rx="12" fill="#ffebdc"/>
+  <text x="387" y="360" font-weight="700" fill="#983b13">Still unclear</text>
+  <text x="387" y="389">Ask one question</text>
+  <text x="387" y="414">that changes scope.</text>
+  </g>
+</svg>

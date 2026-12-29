@@ -4,6 +4,8 @@ A maintainer asks for a change, leaves for two hours and comes back to a decisio
 
 The factory must answer those questions for its own repository and for an unrelated project on a clean machine. This document defines the intended behavior. [The tracker](https://github.com/jesse-merhi/software-factory/issues/1) records what has actually been built.
 
+[Browse the diagrams by scenario](FLOWS.md) or [follow an issue through release](FLOWS.md#handle-an-issue-autonomously).
+
 ## The contract
 
 **Agents exercise judgment. A durable Effect Workflow controls progress.** An agent can call a change trivial, find a semantic duplicate or decide that an invoice count proves a claim. The workflow records who decided, why, for which revision and with what evidence. It schedules the next required step and refuses to advance if a decision is missing, negative, stale or disputed.
@@ -22,7 +24,15 @@ A person, a coding assistant and a personal orchestration agent can submit the s
 
 A second setup must preserve local choices without duplicating configuration. GitHub Issues is the tracker here. Other projects can keep their tracker. If none exists, recommend one and obtain approval before creating external resources.
 
+## Turn a request into issues
+
+A maintainer can describe an outcome in conversation. Check the existing product and open work first. Ask one question at a time when the answer changes scope or success criteria. Describe who benefits, what must change, what must keep working and how to verify the result. Keep one independently usable outcome per issue and link dependencies.
+
+[Compare the drafts with existing issues](FLOWS.md#file-or-reuse-an-issue). Reuse a match and flag conflicting requirements. Remove sensitive material before posting. Without authority to publish, return the drafts to the requester. Creating an issue and starting work are separate decisions.
+
 ## From request to release
+
+[An agent can pick up an issue](FLOWS.md#check-whether-an-agent-can-start) within project policy when the outcome is clear, prerequisites are met, the work is available and the required access and budget exist. Claim it once. Otherwise explain what blocks it and leave it with its current owner.
 
 | Step | What people or agents decide | What the workflow enforces |
 | --- | --- | --- |
