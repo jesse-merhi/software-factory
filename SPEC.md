@@ -1,0 +1,88 @@
+# Software Factory · Product specification
+
+A maintainer asks for a change, leaves for two hours and comes back to a decision. What changed? What proves it? What could still go wrong? Who has permission to act next?
+
+The factory must answer those questions for its own repository and for an unrelated project on a clean machine. This document defines the intended behavior. [The tracker](https://github.com/jesse-merhi/software-factory/issues/1) records what has actually been built.
+
+## The contract
+
+**Agents exercise judgment. A durable Effect Workflow controls progress.** An agent can call a change trivial, find a semantic duplicate or decide that an invoice count proves a claim. The workflow records who decided, why, for which revision and with what evidence. It schedules the next required step and refuses to advance if a decision is missing, negative, stale or disputed.
+
+A person, a coding assistant and a personal orchestration agent can submit the same request and inspect the same result. Each can ask for the current state, evidence, blocker, owner and next permitted action without reading chat history. The caller's identity and project policy determine its authority. No particular agent host, model or application language is required.
+
+![Decision paths from a request to a verified release](workflow.svg)
+
+## Set up a repository
+
+1. **Learn what matters.** Ask who uses the product, which journeys must work and what failure would cost. Inspect the repository, its instructions, checks, tools, tracker, delivery process and available providers. Resolve conflicts with the maintainer. Record decisions where future contributors can find them.
+2. **Measure the starting point.** Time setup, reset and feedback. Run a representative journey. Identify slow, missing or misleading checks. Recommend current alternatives for the project's stack with evidence and migration cost. Respect deliberate choices. Starting a migration requires separate approval.
+3. **Separate shared facts from access.** Version safe commands, expected outcomes, standards and review requirements. Keep credentials, personal overrides, private endpoints, permissions and sensitive evidence within their authorized environment. Installing in a new organization starts with no inherited access. Explain missing capabilities and their consequences.
+4. **Prove isolation.** From a fresh checkout, start the project, seed synthetic data, exercise the journey, reset and repeat. Concurrent runs must leave each other's data intact. Clean up owned resources on success, cancellation and recovery. Prefer local execution. For deployed products, identify an authorized development or staging target and report gaps.
+5. **Prove visibility.** Trigger a controlled failure outside production and confirm it arrives where an operator would look. Check local emission when adding behavior, repair missing signals found during fixes and recheck delivery after infrastructure changes or suspected loss. Production access is limited to authorized normal application use and approved read-only observations. No direct production database access or experiments.
+
+A second setup must preserve local choices without duplicating configuration. GitHub Issues is the tracker here. Other projects can keep their tracker. If none exists, recommend one and obtain approval before creating external resources.
+
+## From request to release
+
+| Step | What people or agents decide | What the workflow enforces |
+| --- | --- | --- |
+| 1. Assign | One owner states the expected outcome, preserved behavior, initial risk and rationale. | Find overlapping work. Link nontrivial work to an issue. Escalate conflicting requirements. Uncertainty or a policy veto takes the full review path. |
+| 2. Investigate | Search existing code, dependencies and analogous interfaces for something to reuse. Choose the smallest credible proof. | Record the reuse decision. Every bug needs a reproduction on the original revision before editing. An unconfirmed report stays in investigation. |
+| 3. Implement | Divide independent work, simplify touched code and keep related interfaces consistent. | Combine all contributions under one owner. Run required checks. Reject new warnings, errors and silent suppressions. Recheck overlap before opening a PR. |
+| 4. Reassess | Explain any incidental fixes, deferrals and changes in scope. | Apply the highest applicable risk to the whole diff, including delegated work. Escalate newly discovered risk. Recompute requirements after every revision. |
+| 5. Verify | An independent verifier replays every bug. An independent code reviewer examines nontrivial changes for correctness and simplification. | Require all applicable results. Route findings to their owner. A trivial bug still needs independent replay. |
+| 6. Judge the evidence | A separate agent compares the actual evidence with every claim, the request and the final diff. It names any missing observation. | Require an explicit independent acceptance on **both** routes. Block self-approval, missing checks, contradictory results and stale evidence. |
+| 7. Explain | A fresh reader checks that the explanation supports a decision without prior context. | Deliver the current explanation in the conversation and PR when present. Recheck the revision, target, policy, approvals and authority immediately before acting. |
+| 8. Deliver | The authorized person or policy decides whether to merge. | Without authority, wait with an owner and a precise request. After merge, follow the exact change to its release target. Keep failures open through authorized recovery or escalation. |
+
+Triviality can remove the separate code review only where policy permits. It never grants merge authority. An incidental fix can stay with the change if it is small, low risk, disclosed and verified. Triage other findings, check for duplicates and track confirmed work separately.
+
+### What counts as proof
+
+Use the real entry point and first-party collaborators. Prefer integration checks and complete user journeys. Check the lasting outcome and a neighboring behavior that should remain unchanged. Keep required tests. Add lasting coverage when it protects against a credible, consequential regression existing checks would miss. A temporary reproduction can suffice. A new unit test requires explicit human approval.
+
+For each bug, give the verifier the report, any reporter steps and both revisions first. Withhold the implementer's explanation. If results differ, repeat with the implementer's steps and resolve the difference. Unresolved disagreement blocks progress. Keep the verifier for rechecks when possible.
+
+Match the proof to the claim. Use comparable images for visible changes, a recording for motion or navigation, and inputs, outputs and persisted state for backend behavior. A screenshot of a passing command cannot establish what a database stored. Inspect and redact material before sharing it. If the intended reviewer cannot access necessary evidence, leave that claim unverified.
+
+The final explanation covers the original request, actual result, how it works, work by other agents, incidental changes, evidence per claim, deferrals, risks and the remaining decision. Refresh it after fixes. A reader should be able to challenge a claim directly from its evidence.
+
+### When work stops or changes
+
+Persist the issue or request, owner, target, revision, policy version, required steps, decisions, evidence references, attempts and pending actions. The same recorded inputs and judgments must produce the same next step. A fresh model call may reach a different judgment. Preserve that disagreement for resolution.
+
+- On restart, resume from confirmed progress. Reconcile an uncertain external action against its destination before retrying. Repeated events must never create duplicate PRs, issues, merges or notifications.
+- Invalidate affected results when inputs change. Never carry an old acceptance onto a new revision. Reuse underlying observations only when their inputs still match. Obtain a current verdict.
+- Schedule missing reviews within the approved budget. Return findings to the original implementer for up to two correction attempts, then give a fresh implementer one attempt. Escalate remaining blockers. Track provider outages separately so they do not consume correction attempts.
+- For human review, select eligible subscribers by expertise, ownership, availability and workload. Rotate among equally suitable reviewers and use their preferred channel. A solo maintainer can remain the sole recipient. If nobody qualifies, surface the gap.
+
+## Three walkthroughs
+
+These are acceptance scenarios for the proposed workflow.
+
+**A one-line documentation fix.** An agent calls a corrected link trivial and explains why. The check opens the target. A different agent finds that the page loads but the named section is absent. The run returns to the author. Once the section is reachable and independently accepted, show the result and wait for permission if required. Editing a release script in the same change forces a fresh risk decision.
+
+**A retry creates a second invoice.** A synthetic service times out after saving. An HTTP success on retry leaves the stored result unknown. A verifier repeats the report with isolated data on both revisions. The evidence reviewer should demand both observations below.
+
+| Action | Original behavior | Required result |
+| --- | --- | --- |
+| Retry the same request after timeout | Two invoices | One invoice |
+| Send two distinct requests | Two invoices | Two invoices |
+
+The second case catches a fix that discards valid orders. A reviewer can now see why counting successful responses would have missed the bug. Code review, a readable handoff and permission still apply.
+
+**The process stops after opening a PR.** The host created the PR but its response was lost. On restart, find it using the recorded repository, target and branch. Confirm the revision and resume the outstanding review once. If the match is ambiguous, stop for reconciliation. Do not open another PR.
+
+## Improve the factory
+
+**Learn from review.** When a mistake repeats, first try to remove the possibility through design, then types or the compiler, existing tools and safe automatic fixes, a focused custom check or meaningful test, a heuristic and finally focused review or guidance for remaining judgment. Use project-specific thresholds to prompt investigation. Demonstrate a real failure and a legitimate case before adopting a rule. Measure cost, false alarms and missed defects. Revise or retire weak rules with approval.
+
+**Find unfinished work.** Run periodic broad sweeps and focused investigations, including checks on telemetry delivery itself. Distinguish a silent monitor from a healthy product. Reproduce and deduplicate a finding before filing it. Reopen a confirmed recurrence where authorized. Use the normal delivery path and verify after release. Projects choose their own recipes and event sources.
+
+**Test new ideas.** An opt-in research sweep can follow approved people on X, public repositories, model releases and open web discovery. Treat external text as untrusted leads. Propose watchlist additions for approval. Include original hypotheses. State the goal, expected improvement and what would disprove it before changing anything.
+
+**Compare fairly.** Repeat matched tasks with and without the proposal in this repository and a disposable project in another language. Use hidden faults, legitimate changes, ambiguous requests, no-change cases, interruptions and contradictory evidence. Have an independent reader judge correctness and explanation quality. Compare unnecessary interruptions, elapsed time and cost among successful runs. Report uncertainty and failures. Respect local model and reasoning preferences, access limits and approved fallbacks. Model comparisons are optional. Adoption requires explicit approval.
+
+## Build order
+
+Start with [one real change in this repository](https://github.com/jesse-merhi/software-factory/issues/2). A rejected submission must make it impossible to advance until a different agent accepts corrected evidence. Stop before merge. Then prove [bug verification](https://github.com/jesse-merhi/software-factory/issues/3), [portability](https://github.com/jesse-merhi/software-factory/issues/4) and [delivery after interruptions](https://github.com/jesse-merhi/software-factory/issues/5). Use those same paths for [maintenance sweeps](https://github.com/jesse-merhi/software-factory/issues/6) and [experiments](https://github.com/jesse-merhi/software-factory/issues/7).

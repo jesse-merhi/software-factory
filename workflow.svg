@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" height="808" viewBox="0 0 728 808" role="img" aria-labelledby="title desc">
+  <title id="title">Who decides when a change can ship?</title>
+  <desc id="desc">Check the whole change. Only qualifying trivial work can skip separate code review. Every bug needs independent replay. A different agent checks the evidence for every change. Missing proof returns to the author. Permission to merge is checked separately.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #142e3e; font-size: 17px }
+    .heading { font-size: 20px; font-weight: 700 }
+    .small { font-size: 16px; fill: #425867 }
+    .tag { font-size: 16px; font-weight: 600 }
+    .route { fill: none; stroke: #496374; stroke-width: 2; marker-end: url(#arrow) }
+    .card { fill: white; stroke: #b3c5ce; stroke-width: 1.5 }
+    .stop { fill: #a03c16 }
+    .yes { fill: #006756 }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#496374"/></marker>
+    <marker id="back" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#b6471c"/></marker>
+  </defs>
+  <rect width="728" height="808" rx="18" fill="#f3f7fa"/>
+  <rect x="30" y="24" width="542" height="76" rx="12" class="card"/>
+  <text x="301" y="55" class="heading">One owner defines the outcome</text>
+  <text x="301" y="80" class="small">Find existing work. Reproduce bugs before editing.</text>
+  <path class="route" d="M301 100V131"/>
+  <rect x="30" y="134" width="542" height="76" rx="12" class="card"/>
+  <text x="301" y="165" class="heading">Implement and run required checks</text>
+  <text x="301" y="190" class="small">Verify every bug independently on both revisions.</text>
+  <path class="route" d="M301 210V240"/>
+  <rect x="30" y="243" width="542" height="76" rx="12" fill="#e5edff" stroke="#9cb8f3"/>
+  <text x="301" y="274" class="heading">Does the whole change qualify as trivial?</text>
+  <text x="301" y="299" class="small">An agent explains the risk. Project policy can veto.</text>
+  <path class="route" d="M151 319V493"/>
+  <text x="97" y="392" class="tag yes">Yes</text>
+  <text x="89" y="414" class="small">Allowed</text>
+  <text x="89" y="434" class="small">by policy</text>
+  <path class="route" d="M402 319V375"/>
+  <text x="306" y="351" class="tag">No or unsure</text>
+  <rect x="232" y="378" width="340" height="76" rx="12" class="card"/>
+  <text x="402" y="409" class="heading">Independent code review</text>
+  <text x="402" y="434" class="small">Check correctness and simplicity.</text>
+  <path class="route" d="M402 454V493"/>
+  <rect x="30" y="496" width="542" height="88" rx="12" fill="#d8f4ec" stroke="#4fae9e" stroke-width="1.5"/>
+  <text x="301" y="532" class="heading">Does the evidence prove every claim?</text>
+  <text x="301" y="560">A different agent checks the actual results.</text>
+  <path d="M572 540H648V467M648 337V172H575" fill="none" stroke="#b6471c" stroke-width="2.3" marker-end="url(#back)"/>
+  <text x="648" y="366" class="tag stop">No</text>
+  <text x="648" y="393" class="small">Name the</text>
+  <text x="648" y="415" class="small">gap and</text>
+  <text x="648" y="437" class="small">send back</text>
+  <path class="route" d="M301 584V629"/>
+  <text x="342" y="611" class="tag yes">Yes</text>
+  <rect x="30" y="632" width="542" height="76" rx="12" class="card"/>
+  <text x="301" y="663" class="heading">Explain the result and check permission</text>
+  <text x="301" y="688" class="small">Wait if approval is missing or the revision changed.</text>
+  <path class="route" d="M301 708V738"/>
+  <rect x="30" y="741" width="542" height="46" rx="23" fill="#142e3e"/>
+  <text x="301" y="770" class="tag" style="fill:white">When authorized, merge and verify the release</text>
+</svg>
