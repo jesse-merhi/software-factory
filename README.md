@@ -10,9 +10,9 @@ A portable way to take a request from an issue to a verified release. A reader w
 
 ## How the factory works
 
-[Onboard a repository](FLOWS.md#onboard-a-repository) once. Daily work uses the saved settings and checks current permissions. [External inputs](FLOWS.md#handle-external-inputs) can update existing work or suggest something to investigate.
+[Open the full map](factory.svg) and zoom in to follow the numbered path down the middle. The sides show what feeds each step and what happens when work stops. Repository setup runs separately. The green loop brings approved improvements back as new work.
 
-![Repository setup stands apart from daily work. Requests, alerts and ideas go through triage. One owner takes authorized work, suggests evals and obtains independent checks. Explain the result, merge only with permission and verify release. New findings return to triage.](factory.svg)
+![Software Factory map. Requests, events and sweeps enter triage. One owner builds the change and gathers proof. Independent checks can send it back. Approval precedes merge and release verification. Feedback and experiments inform future proposals.](factory.svg)
 
 ## Where do I start?
 
