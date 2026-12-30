@@ -37,8 +37,8 @@
     <path d="M714 213h42" fill="none" stroke="#9cd6e6" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#light)"/>
     <path transform="translate(789 200)" d="M2 7l10-5 10 5v10l-10 5-10-5ZM2 7l10 5 10-5M12 12v10" fill="none" stroke="#a7ede1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="827" y="220" font-size="25" fill="#a7ede1" font-weight="700">Prove it runs</text>
-    <text x="789" y="259" font-size="21" fill="#ffffff">Seed, test and reset safely.</text>
-    <text x="789" y="288" font-size="21" fill="#ffffff">Trace a controlled failure.</text>
+    <text x="789" y="259" font-size="21" fill="#ffffff">Outside production, seed</text>
+    <text x="789" y="288" font-size="21" fill="#ffffff">data, reset and trace a failure.</text>
     <path d="M1065 213h42" fill="none" stroke="#9cd6e6" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#light)"/>
     <path transform="translate(1141 200)" d="M4 10h16v12H4Zm3 0V7a5 5 0 0 1 10 0v3m-5 5v2" fill="none" stroke="#a7ede1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="1179" y="220" font-size="25" fill="#a7ede1" font-weight="700">Save settings</text>
@@ -86,7 +86,7 @@
     <text x="599" y="491" font-size="26" fill="#152e42" font-weight="700">Triage the input</text>
     <text x="540" y="531" font-size="22" fill="#152e42">Check the source and look for a match.</text>
     <text x="540" y="561" font-size="22" fill="#152e42">Reuse a match or draft a new issue.</text>
-    <text x="540" y="591" font-size="22" fill="#152e42">Verify reports before filing bugs.</text>
+    <text x="540" y="591" font-size="22" fill="#152e42">Reproduce bugs before filing.</text>
     <path d="M760 622V676" fill="none" stroke="#2157be" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#flow)"/>
     <text x="780" y="656" font-size="20" fill="#2157be" font-weight="700">Ready to start</text>
     <rect x="518" y="680" width="484" height="174" rx="18" fill="#edf3ff" stroke="#90b1ef" stroke-width="2"/>
@@ -158,9 +158,9 @@
     <text x="1086" y="1364" font-size="21" fill="#355269">make it. Send the current proof</text>
     <text x="1086" y="1394" font-size="21" fill="#355269">to an eligible reviewer.</text>
     <path d="M1086 1420H1431" fill="none" stroke="#bccedb" stroke-width="1.5" stroke-linejoin="round"/>
-    <text x="1086" y="1458" font-size="21" fill="#355269">Once approved, return to step 05.</text>
-    <text x="1086" y="1488" font-size="21" fill="#355269">If the revision changed, repeat</text>
-    <text x="1086" y="1518" font-size="21" fill="#355269">the affected checks first.</text>
+    <text x="1086" y="1458" font-size="21" fill="#355269">Approved? Return to step 05.</text>
+    <text x="1086" y="1488" font-size="21" fill="#355269">New revision? Rerun checks</text>
+    <text x="1086" y="1518" font-size="21" fill="#355269">and repeat review at step 04.</text>
     <path d="M1002 1463H1058" fill="none" stroke="#a44314" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#retry)"/>
     <path d="M760 1535V1586" fill="none" stroke="#2157be" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#flow)"/>
     <text x="780" y="1569" font-size="20" fill="#2157be" font-weight="700">Authorized</text>
