@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1520" height="3120" viewBox="0 0 1520 3120" font-family="Arial, sans-serif" role="img" aria-labelledby="title desc">
   <title id="title">Software Factory · How work moves from a request to a verified release</title>
-  <desc id="desc">Set merge, test deployment, repair and notification rules at setup. Independent reviews are required. Record evidence for every change. Agents may quietly merge low-risk work and deploy to isolated test environments when allowed. Only humans can start production deployments and actions that could reach real users. Stop on uncertainty. A failed build or release returns to one agent for repair under the same rules. Recheck each remaining target before closing the work.</desc>
+  <desc id="desc">Set merge, test deployment, repair and notification rules at setup. Independent reviews are required. Record evidence for every change. Agents may quietly merge low-risk work and deploy to isolated test environments when allowed. Higher-risk isolated work needs specific approval. Only humans can start production deployments and actions that could reach real users. Stop on uncertainty. A failed build or release returns to one agent for repair under the same rules. Recheck each remaining target before closing the work.</desc>
   <defs>
     <marker id="flow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#2157be"/></marker>
     <marker id="learn" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#006d61"/></marker>
@@ -171,11 +171,11 @@
     <path d="M760 1716L1002 1773 760 1830 518 1773Z" fill="#fff" stroke="#608bdd" stroke-width="2"/>
     <text x="760" y="1781" font-size="24" fill="#152e42" font-weight="700" text-anchor="middle">Who can start it?</text>
     <path d="M518 1773H273Q261 1773 261 1785V1886" fill="none" stroke="#a44314" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#retry)"/>
-    <text x="276" y="1756" font-size="21" fill="#a44314" font-weight="700" text-anchor="middle">Production, real users or high risk</text>
+    <text x="276" y="1756" font-size="21" fill="#a44314" font-weight="700" text-anchor="middle">Production or possible user impact</text>
     <path d="M1002 1773H1247Q1259 1773 1259 1785V1886" fill="none" stroke="#a44314" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#retry)"/>
-    <text x="1240" y="1756" font-size="21" fill="#a44314" font-weight="700" text-anchor="middle">Unclear or blocked</text>
+    <text x="1240" y="1756" font-size="21" fill="#a44314" font-weight="700" text-anchor="middle">Risky and unapproved, or unclear</text>
     <path d="M760 1830V1886" fill="none" stroke="#2157be" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#flow)"/>
-    <text x="780" y="1867" font-size="20" fill="#2157be" font-weight="700">Allowed · Low risk · Isolated</text>
+    <text x="780" y="1867" font-size="20" fill="#2157be" font-weight="700">Isolated and authorized</text>
     <rect x="64" y="1890" width="394" height="183" rx="18" fill="#f1ecfb" stroke="#bda6df" stroke-width="2"/>
     <text x="86" y="1930" font-size="25" fill="#63439b" font-weight="700">Only a human can start it</text>
     <text x="86" y="1967" font-size="20" fill="#152e42">Show the version, risks and proof.</text>
@@ -184,15 +184,15 @@
     <text x="86" y="2054" font-size="20" fill="#152e42">If the user declines, stop.</text>
     <rect x="518" y="1890" width="484" height="183" rx="18" fill="#e0f5ef" stroke="#72bcaa" stroke-width="2"/>
     <text x="540" y="1930" font-size="25" fill="#006d61" font-weight="700">Agent merges or deploys</text>
-    <text x="540" y="1967" font-size="21" fill="#152e42">Auto-merge on allowed branches.</text>
+    <text x="540" y="1967" font-size="21" fill="#152e42">Quietly auto-merge low-risk changes.</text>
     <text x="540" y="1996" font-size="21" fill="#152e42">Deploy only to isolated test targets.</text>
-    <text x="540" y="2025" font-size="21" fill="#152e42">Check each permission first.</text>
-    <text x="540" y="2054" font-size="21" fill="#152e42">Log the result. No routine message.</text>
+    <text x="540" y="2025" font-size="21" fill="#152e42">Higher risk needs specific approval.</text>
+    <text x="540" y="2054" font-size="21" fill="#152e42">Recheck before acting. Log the result.</text>
     <rect x="1062" y="1890" width="394" height="183" rx="18" fill="#fff1e6" stroke="#e8b58b" stroke-width="2"/>
     <text x="1084" y="1930" font-size="25" fill="#a44314" font-weight="700">Pause and ask the user</text>
-    <text x="1084" y="1967" font-size="20" fill="#152e42">Explain the impact, evidence and</text>
-    <text x="1084" y="1996" font-size="20" fill="#152e42">decision needed. Stop if the route</text>
-    <text x="1084" y="2025" font-size="20" fill="#152e42">is unclear or permission is missing.</text>
+    <text x="1084" y="1967" font-size="20" fill="#152e42">Show the risks and evidence. Ask</text>
+    <text x="1084" y="1996" font-size="20" fill="#152e42">for this action only. Stop if the</text>
+    <text x="1084" y="2025" font-size="20" fill="#152e42">route or permission is unclear.</text>
     <text x="1084" y="2054" font-size="20" fill="#152e42">Code changed? Restart at step 03.</text>
     <path d="M1456 1977H1468Q1476 1977 1476 1969V1605Q1476 1593 1464 1593H1006" fill="none" stroke="#2157be" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#flow)"/>
     <text x="1232" y="1578" font-size="20" fill="#2157be" font-weight="700" text-anchor="middle">Same code · Recheck permissions</text>

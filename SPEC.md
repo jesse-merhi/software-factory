@@ -39,7 +39,7 @@ Before each action, check the exact revision, current project rules, downstream 
 | --- | --- |
 | Destination or downstream effects unknown, checks missing or evidence stale | Stop. Resolve the gap and repeat the checks. |
 | Production or any path to real users | Give the user the revision, target, evidence and risks. Wait for an authorized human to start that exact action. The agent can observe the result. |
-| Known high risk on an isolated target | Explain the risks. An authorized maintainer starts the action personally or declines it. A decline ends the attempt. |
+| Higher risk on a verified isolated target | Pause for explicit approval of this action, revision and target. If approved and project policy permits, recheck the route and permissions, then let the agent execute once. A decline ends the attempt. Changes invalidate approval. |
 | Uncertain risk or missing permission | Pause and ask for the missing decision. Reassess the same revision. If code changed, repeat implementation checks and review. |
 | Reviewed, low-risk work on an enabled path | The agent can merge immediately or deploy to the named isolated test target, as separately permitted. Record the result without interrupting the user unless they asked for an update. |
 
