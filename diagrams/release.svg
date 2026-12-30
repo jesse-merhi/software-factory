@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="448" viewBox="0 0 520 448" role="img" aria-labelledby="title desc">
   <title id="title">Who decides whether to ship?</title>
-  <desc id="desc">Check the destination first. Only a person can start an action that could reach users. On an authorized isolated branch, the agent merges a low-risk change automatically or merges after a person approves and concerns are resolved.</desc>
+  <desc id="desc">Recheck the target and permissions before merging. Only a person can start an action that could reach users. On an authorized isolated branch, the agent merges a low-risk change automatically or merges after a person approves and concerns are resolved.</desc>
   <rect width="520" height="448" rx="16" fill="#f3f7fa"/>
   <g fill="#496374">
     <path d="M259 90h2v14h5l-6 8-6-8h5z M259 189h2v14h5l-6 8-6-8h5z"/>
@@ -13,12 +13,12 @@
   <rect x="30" y="225" width="86" height="26" rx="6" fill="#2159b7"/>
   <text x="73" y="244" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Rule</text>
   <text x="128" y="245" font-weight="700" text-anchor="start">Check the destination</text>
-  <text x="260" y="271" font-size="18" fill="#425867">Stop if unknown or not permitted.</text>
+  <text x="260" y="271" font-size="18" fill="#425867">Recheck target and permissions before merging.</text>
   </g>
   <rect x="16" y="115" width="488" height="74" rx="12" fill="white" stroke="#b3c5ce"/>
 <g aria-hidden="true" transform="translate(55 126) scale(0.958333)"><circle cx="12" cy="12" r="12" fill="#6944a6"/><path fill="#fff" d="M8 8.2a4 4 0 1 1 8 0 4 4 0 1 1-8 0ZM5 18.6c.4-3.2 3.2-5.1 7-5.1s6.6 1.9 7 5.1a10 10 0 0 1-14 0Z"/></g>
   <text x="277" y="145" font-weight="700">Only you can start a live release</text>
-  <text x="260" y="172" font-size="18">Continue below only for isolated merges.</text>
+  <text x="260" y="172" font-size="18">Continue only for permitted isolated merges.</text>
   <g transform="translate(0 198)">
   <rect x="16" y="16" width="488" height="74" rx="12" fill="#e6f7fc" stroke="#3c91ae"/>
   <rect x="30" y="27" width="106" height="26" rx="6" fill="#006588"/>
@@ -28,12 +28,12 @@
   <text x="260" y="73" font-size="18">Major features always need your approval.</text>
   </g>
   <rect x="16" y="331" width="234" height="101" rx="12" fill="#d8f4ec"/>
-  <text x="133" y="360" font-weight="700" fill="#006756">Low risk</text>
+  <text x="133" y="360" font-weight="700" fill="#006756">Minor and low risk</text>
   <text x="133" y="389">The agent merges</text>
   <text x="133" y="414">automatically.</text>
   <rect x="270" y="331" width="234" height="101" rx="12" fill="#f2edfe"/>
-<g aria-hidden="true" transform="translate(293 341) scale(0.958333)"><circle cx="12" cy="12" r="12" fill="#6944a6"/><path fill="#fff" d="M8 8.2a4 4 0 1 1 8 0 4 4 0 1 1-8 0ZM5 18.6c.4-3.2 3.2-5.1 7-5.1s6.6 1.9 7 5.1a10 10 0 0 1-14 0Z"/></g>
-  <text x="403" y="360" font-weight="700" fill="#644696">Risky or unsure</text>
+<g aria-hidden="true" transform="translate(321 341) scale(0.958333)"><circle cx="12" cy="12" r="12" fill="#6944a6"/><path fill="#fff" d="M8 8.2a4 4 0 1 1 8 0 4 4 0 1 1-8 0ZM5 18.6c.4-3.2 3.2-5.1 7-5.1s6.6 1.9 7 5.1a10 10 0 0 1-14 0Z"/></g>
+  <text x="403" y="360" font-weight="700" fill="#644696">Otherwise</text>
   <text x="387" y="389">You approve, then</text>
   <text x="387" y="414">the agent merges.</text>
   </g>
