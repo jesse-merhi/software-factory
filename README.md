@@ -10,7 +10,7 @@ A portable way to take a request from an issue to a verified release. A reader w
 
 ## How the factory works
 
-[Open the full map](factory.svg) and follow the arrows into the shared issue tracker. A white robot on a blue **AI check** badge means an agent weighs the evidence and explains its judgment. A purple person marks a handoff to a human. At a diamond, the workflow applies a rule to recorded facts. For example, a reviewer judges whether the evidence supports a claim. The workflow checks whether every required reviewer accepted the current revision.
+[Open the full map](factory.svg) and follow the arrows into the shared issue tracker. A white robot on a blue **AI check** badge means an agent weighs the evidence and explains its judgment. A purple person marks a human decision. The agent carries it out. At a diamond, the workflow applies a rule to recorded facts. For example, a reviewer judges whether the evidence supports a claim. The workflow checks whether every required reviewer accepted the current revision.
 
 **Intake** files new work or adds context to a matching ticket. If you open an issue directly, intake uses that same ticket. Without permission to post, the agent keeps a private draft.
 
@@ -25,11 +25,11 @@ During [setup](SPEC.md#delivery-permissions), choose which minor, low-risk chang
 - **Minor and low risk** — The agent merges automatically when project rules allow it.
 - **Major, risky or uncertain** — The agent shows you the risk and evidence. If you approve that revision and the concern is resolved, the delivery agent rechecks the destination and permissions, then merges. If you decline, it stops.
 
-Only a person can start production or any action that could reach real users. This includes a merge that ships hours later and a test site that emails customers. Unknown effects block the action.
+**You decide when to go live. The agent runs the release.** Before any action that could reach production or real users, the agent shows you the version, destination and risks. It waits for your explicit instruction to release that version to that destination. This includes a merge that ships hours later and a test site that emails customers. Unknown effects block the action.
 
 After each action, the agent verifies the outcome. The workflow tracks which targets still need a result.
 
-![Intake handles new requests and direct filings. The triage agent hands ready, permitted work to the delivery agent within the same workflow. After independent review, the agent merges eligible minor, low-risk changes automatically or waits for a person to approve the merge. Live actions require human initiation. Verify results and route failures back to intake.](factory.svg)
+![Intake handles new requests and direct filings. The triage agent hands ready, permitted work to the delivery agent within the same workflow. After independent review, the agent merges eligible minor, low-risk changes automatically or waits for a person to approve the merge. For production or any action that could reach real users, you approve the exact release. The agent rechecks permissions, executes it once and verifies the result. Verify results and route failures back to intake.](factory.svg)
 
 ## Where do I start?
 

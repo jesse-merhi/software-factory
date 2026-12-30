@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="728" height="808" viewBox="0 0 728 808" role="img" aria-labelledby="title desc">
   <title id="title">Who decides when a change can ship?</title>
-  <desc id="desc">Check the whole change. Only qualifying trivial work can skip separate code review. Every bug needs independent replay. A different agent checks the evidence for every change. Failed reviews or missing proof return to the author. Major, risky or uncertain changes need a human decision. Only a human can initiate production or any action that could reach users.</desc>
+  <desc id="desc">Check the whole change. Only qualifying trivial work can skip separate code review. Every bug needs independent replay. A different agent checks the evidence for every change. Failed reviews or missing proof return to the author. Major, risky or uncertain changes need a human decision. For production or any action that could reach real users, you approve the exact release. The agent rechecks permissions, executes it once and verifies the result.</desc>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #142e3e; font-size: 17px }
     .heading { font-size: 20px; font-weight: 700 }
@@ -61,8 +61,8 @@
   <text x="111" y="663" font-size="16" font-weight="700" style="fill:white;font-size:16px" text-anchor="middle">AI check</text>
   <text x="164" y="664" class="heading" style="text-anchor:start">Major change, risky fix or unsure?</text>
 <g aria-hidden="true" transform="translate(66 671) scale(0.958333)"><circle cx="12" cy="12" r="12" fill="#6944a6"/><path fill="#fff" d="M8 8.2a4 4 0 1 1 8 0 4 4 0 1 1-8 0ZM5 18.6c.4-3.2 3.2-5.1 7-5.1s6.6 1.9 7 5.1a10 10 0 0 1-14 0Z"/></g>
-  <text x="319" y="690" class="small">Get approval first. Only people start live actions.</text>
+  <text x="319" y="690" class="small">Ask for approval here and for every live release.</text>
   <path class="route" d="M301 708V738"/>
   <rect x="30" y="741" width="542" height="46" rx="23" fill="#142e3e"/>
-  <text x="301" y="770" class="tag" style="fill:white">Agent merges if permitted, then verifies the result.</text>
+  <text x="301" y="770" class="tag" style="fill:white">Agent merges or deploys, then verifies the result.</text>
 </svg>

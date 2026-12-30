@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2460" height="1900" viewBox="0 0 2460 1900" font-family="Arial, sans-serif" role="img" aria-labelledby="title desc">
 <title id="title">Software Factory · From request to release</title>
-<desc id="desc">Intake enriches direct filings in place. One workflow connects a triage agent and a separate delivery agent. The triage agent verifies the issue and records readiness. When allowed, the workflow hands the same issue and evidence to the delivery agent for implementation and testing. After independent review, the delivery agent checks where a merge could lead and which permissions apply. The workflow enforces actual permissions. The agent merges minor, low-risk changes on authorized isolated paths. Major, risky or uncertain work requires approval and resolution of concerns first. Only a person can initiate production or actions that could reach real users. Verify the result and return failures to intake.</desc>
+<desc id="desc">Intake enriches direct filings in place. One workflow connects a triage agent and a separate delivery agent. The triage agent verifies the issue and records readiness. When allowed, the workflow hands the same issue and evidence to the delivery agent for implementation and testing. After independent review, the delivery agent checks where a merge could lead and which permissions apply. The workflow enforces actual permissions. The agent merges minor, low-risk changes on authorized isolated paths. Major, risky or uncertain work requires approval and resolution of concerns first. For production or any action that could reach real users, you approve the exact release. The agent rechecks permissions, executes it once and verifies the result. Verify the result and return failures to intake.</desc>
 <defs>
 <marker id="flow" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#2159b7"/></marker>
 <marker id="retry" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#a64217"/></marker>
@@ -18,7 +18,7 @@
 <text x="1134" y="72" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">AI check</text>
 <text x="1206" y="72" font-size="25" fill="#152e46" font-weight="400">Agent judgment</text>
 <g aria-hidden="true" transform="translate(1450 43) scale(1.75)"><circle cx="12" cy="12" r="12" fill="#6944a6"/><path fill="#fff" d="M8 8.2a4 4 0 1 1 8 0 4 4 0 1 1-8 0ZM5 18.6c.4-3.2 3.2-5.1 7-5.1s6.6 1.9 7 5.1a10 10 0 0 1-14 0Z"/></g>
-<text x="1508" y="72" font-size="25" fill="#152e46">Human handoff</text>
+<text x="1508" y="72" font-size="25" fill="#152e46">Human decision</text>
 <path d="M1740 64L1776 40L1812 64L1776 88Z" stroke="#6593d5" stroke-width="2.5" fill="#ffffff"/>
 <text x="1834" y="72" font-size="25" fill="#152e46" font-weight="400">Rule based on recorded facts</text>
 </g>
@@ -75,7 +75,7 @@
 <rect x="1850" y="375" width="478" height="227" rx="22" fill="#fff0e4" stroke="#f0c7ab" stroke-width="2"/>
 <g transform="translate(1874 395) scale(0.8)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 11a20 20 0 0 0 21 27l30 30a9 9 0 0 0 13-13L52 25A20 20 0 0 0 27 3L40 16 29 23Z" fill="#ffa36a"/><path d="m24 65 46-46 2-9 15-7 5 6-10 13-8 1-45 48Z" fill="#c3d6ef"/><path d="M9 61 33 37 47 51 23 75H9Z" fill="#79d6bf"/><path d="m73 60 1 1" stroke-width="5"/></g>
 <text x="1966" y="423" font-size="27" fill="#a64217" font-weight="700">Failed builds and releases</text>
-<g aria-hidden="true" transform="translate(1877 467) scale(1.4)"><circle cx="12" cy="12" r="12" fill="#6944a6"/><path fill="#fff" d="M8 8.2a4 4 0 1 1 8 0 4 4 0 1 1-8 0ZM5 18.6c.4-3.2 3.2-5.1 7-5.1s6.6 1.9 7 5.1a10 10 0 0 1-14 0Z"/></g>
+<g aria-hidden="true" transform="translate(1877 467) scale(1.4)"><circle cx="12" cy="12" r="12" fill="#a64217"/><path fill="#fff" d="M11 5a1 1 0 0 1 2 0v1q4 1 4 6v1l2 3H5l2-3v-1q0-5 4-6zM10 17h4a2 2 0 0 1-4 0Z"/></g>
 <text x="1922" y="487" font-size="24" fill="#152e46" font-weight="700">Users at risk? Alert the</text>
 <text x="1922" y="518" font-size="24" fill="#152e46" font-weight="700">maintainer immediately.</text>
 <text x="1877" y="569" font-size="25" fill="#152e46">Check the revision and target.</text>
@@ -208,12 +208,14 @@
 <text x="157" y="828" font-size="20" fill="#a64217" font-weight="700" text-anchor="middle">Unclear or</text>
 <text x="157" y="854" font-size="20" fill="#a64217" font-weight="700" text-anchor="middle">denied? Stop.</text>
 <path d="M246 1055V1114" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
-<text x="267" y="1094" font-size="22" fill="#2159b7" font-weight="700">Production or real users</text>
-<rect x="75" y="1120" width="465" height="135" rx="20" fill="#f2edfe" stroke="#d4c8f0" stroke-width="2"/>
-<g aria-hidden="true" transform="translate(96 1138) scale(1.65)"><circle cx="12" cy="12" r="12" fill="#6944a6"/><path fill="#fff" d="M8 8.2a4 4 0 1 1 8 0 4 4 0 1 1-8 0ZM5 18.6c.4-3.2 3.2-5.1 7-5.1s6.6 1.9 7 5.1a10 10 0 0 1-14 0Z"/></g>
-<text x="150" y="1167" font-size="27" fill="#644696" font-weight="700">You start the live release</text>
-<text x="98" y="1206" font-size="24" fill="#152e46">Review the risks first. This includes</text>
-<text x="98" y="1236" font-size="24" fill="#152e46">merges that ship to users later.</text>
+<text x="267" y="1094" font-size="22" fill="#2159b7" font-weight="700">Production or real users, now or later</text>
+<rect x="75" y="1120" width="465" height="54" rx="15" fill="#f2edfe" stroke="#d4c8f0" stroke-width="2"/>
+<g aria-hidden="true" transform="translate(96 1128) scale(1.65)"><circle cx="12" cy="12" r="12" fill="#6944a6"/><path fill="#fff" d="M8 8.2a4 4 0 1 1 8 0 4 4 0 1 1-8 0ZM5 18.6c.4-3.2 3.2-5.1 7-5.1s6.6 1.9 7 5.1a10 10 0 0 1-14 0Z"/></g>
+<text x="150" y="1156" font-size="27" fill="#644696" font-weight="700">You approve this release</text>
+<path d="M307 1174V1196" fill="none" stroke="#006d60" stroke-width="3.5" marker-end="url(#feedback)"/>
+<rect x="75" y="1201" width="465" height="54" rx="15" fill="#def5ef" stroke="#87caba" stroke-width="2"/>
+<g transform="translate(88 1207) scale(0.57)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M28 70V61Q28 54 35 54H65Q72 54 72 61V70Z" fill="#77dfc8"/><path d="M50 17V8"/><circle cx="50" cy="6" r="5" fill="#ff985f"/><rect x="9" y="30" width="82" height="18" rx="6" fill="#598ce4"/><rect x="16" y="16" width="68" height="42" rx="13" fill="#e9f4ff"/><rect x="24" y="24" width="52" height="26" rx="9" fill="#203953"/><path d="M37 33v8m26-8v8" stroke-width="5" stroke="#86f4d5"/><path d="M44 65h12M92 9v11m-6-6h12" stroke="#3883d4"/></g>
+<text x="150" y="1237" font-size="27" fill="#006d60" font-weight="700">Agent starts the release</text>
 <path d="M307 1255V1264Q307 1281 324 1281H1630Q1647 1281 1647 1264V1184" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
 </g>
 <g id="merge-risk">
