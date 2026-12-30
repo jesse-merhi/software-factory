@@ -41,6 +41,7 @@ The agent verifies the result and records the evidence. A successful staging run
 - **An open issue** · [Let an agent take it through release](FLOWS.md#handle-an-issue-autonomously)
 - **A request to improve a feature** · [Compare the old and new behavior with an application eval](FLOWS.md#evaluate-an-application-change)
 - **A change awaiting review** · [Check the evidence](FLOWS.md#decide-whether-the-proof-is-enough)
+- **A rejected change** · [Respond to a rejected change](FLOWS.md#respond-to-a-rejected-change)
 - **A run that stopped** · [Recover without duplicating work](FLOWS.md#resume-interrupted-work)
 - **Ongoing improvement** · [Find defects](FLOWS.md#find-problems-proactively), [prevent repeat mistakes](FLOWS.md#turn-feedback-into-a-standard) or [test a new idea](FLOWS.md#test-an-idea-from-research)
 
