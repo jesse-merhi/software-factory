@@ -11,7 +11,7 @@ These diagrams describe the [proposed workflows](SPEC.md). Start with [the whole
 
 ## Handle an issue autonomously
 
-When automatic pickup is enabled, opening an issue prompts an agent to check it. One lead agent claims ready, authorized work and follows it through delivery. Every external action needs permission. If the owner cannot publish a PR, they keep the draft local and explain what is missing.
+When automatic pickup is enabled, opening an issue starts a triage agent. One lead agent claims ready, authorized work and follows it through delivery. Every external action needs permission. If the owner cannot publish a PR, they keep the draft local and explain what is missing.
 
 ![A lead agent claims the issue and makes the change. Another agent checks the proof. A failed check returns the work for correction. A verified change still needs permission to merge.](diagrams/autonomous.svg)
 
@@ -57,9 +57,9 @@ Next, [check for existing issues](#file-or-reuse-an-issue). [All scenarios](#how
 
 ![Draft the smallest useful issue. Search open and closed issues. Is the same outcome already tracked? New work — Post only with permission. Already tracked — Reuse the issue. Flag any conflict.](diagrams/file.svg)
 
-Requests, sweep findings, approved improvements and failures all go through [triage](SPEC.md#shared-issue-tracker). Check the evidence and relevance to the project. Only valid work can create or update a ticket, and only with permission.
+Requests, sweep findings, approved improvements and failures go through [intake](SPEC.md#shared-issue-tracker). With permission, update a matching ticket or file a new one.
 
-An existing “Export filtered invoices” issue can cover March. A separate “Schedule a monthly email” request has its own outcome. Remove private details before posting. Keep drafts local without permission. A closed bug needs confirmed recurrence before reopening. Triage stops here. Saving an issue leaves the current owner in place. Filing it grants no permission to implement it.
+An existing “Export filtered invoices” issue can cover March. A separate “Schedule a monthly email” request has its own outcome. Remove private details before posting. Keep drafts local without permission. A closed bug needs confirmed recurrence before reopening. Intake ends here. Saving an issue leaves the current owner in place. Filing it grants no permission to implement it.
 
 Next, [check whether work can begin](#check-whether-an-agent-can-start). [All scenarios](#how-the-factory-handles-work)
 
@@ -67,9 +67,9 @@ Next, [check whether work can begin](#check-whether-an-agent-can-start). [All sc
 
 **What happens when someone opens an issue?**
 
-![An issue opens or a blocker clears. An agent reads the current issue and checks project rules. Ready and unclaimed? Yes — One agent claims it and starts work. No — Keep the owner or record the blocker.](diagrams/claim.svg)
+![A new issue starts a triage agent when enabled. Check validity, evidence and dependencies. Ready, permitted and unclaimed? Yes — One agent claims it. No — Notify the owner or record the reason.](diagrams/claim.svg)
 
-A maintainer opens “Export filtered invoices” directly in the tracker. With [automatic pickup](SPEC.md#automatic-issue-pickup) enabled, an agent first checks whether the request is valid. The export depends on unfinished date filters. The agent records that blocker and leaves the issue unclaimed.
+With [automatic pickup](SPEC.md#automatic-issue-pickup) enabled, a new issue starts the same triage process whether a person or intake filed it. A maintainer opens “Export filtered invoices” directly. The agent validates the request. The export depends on unfinished date filters. The agent records that blocker and leaves the issue unclaimed.
 
 When the filters are ready, the factory checks the issue again. Even if two agents see the update, only one can claim the export and start building. Later updates go to that owner. The issue description cannot grant access or override policy.
 
@@ -175,7 +175,7 @@ Next, [file or reuse an issue](#file-or-reuse-an-issue). [All scenarios](#how-th
 
 A check for duplicate invoices should catch a retry that creates a second invoice and allow two distinct orders. Measure the cost and missed cases. Propose retiring checks that no longer help. Keep judgment with a reviewer when a reliable rule is unavailable.
 
-Once approved, [triage the change](#file-or-reuse-an-issue) for [agent pickup](#check-whether-an-agent-can-start). For broader proposals, [compare the alternatives](#test-an-idea-from-research). [All scenarios](#how-the-factory-handles-work)
+Once approved, [file or update an issue](#file-or-reuse-an-issue) for [agent pickup](#check-whether-an-agent-can-start). For broader proposals, [compare the alternatives](#test-an-idea-from-research). [All scenarios](#how-the-factory-handles-work)
 
 ## Test an idea from research
 
@@ -185,15 +185,15 @@ Once approved, [triage the change](#file-or-reuse-an-issue) for [agent pickup](#
 
 An opt-in sweep might find an idea on X or in a repository. Treat posts as leads. Test repeated runs with hidden faults, interruptions and cases that need no changes. A faster model that misses a defect fails the comparison. Keep watchlist and policy changes subject to approval.
 
-After approval, [triage the change](#file-or-reuse-an-issue) for [agent pickup](#check-whether-an-agent-can-start). [All scenarios](#how-the-factory-handles-work)
+After approval, [file or update an issue](#file-or-reuse-an-issue) for [agent pickup](#check-whether-an-agent-can-start). [All scenarios](#how-the-factory-handles-work)
 
 ## Check a release
 
 **What if the change merged but users still see the problem?**
 
-![Find the build or deployment. Verify the intended outcome. Did it work at the intended target? Verified — Record the result. Link the evidence. Failed or pending — Track pending runs. Triage failed runs.](diagrams/delivery.svg)
+![Find the build or deployment. Verify the intended outcome. Did it work at the intended target? Verified — Record the result. Link the evidence. Failed or pending — Track pending runs. Report failed runs.](diagrams/delivery.svg)
 
-A pending deployment stays under observation. A failed default-branch build or deployment goes through [triage](SPEC.md#shared-issue-tracker) before assignment to [one repair agent](SPEC.md#repair-a-failed-build-or-deployment). For example, if the latest main build fails after a rename, the agent can fix the reference and repeat the build. Duplicate alerts reuse the same investigation. The fix goes through normal review and delivery checks. A failed production deployment never authorizes a retry or rollback.
+A pending deployment stays under observation. A failed default-branch build or deployment goes through [intake](SPEC.md#shared-issue-tracker). After triage, the issue goes to [one repair agent](SPEC.md#repair-a-failed-build-or-deployment). For example, if the latest main build fails after a rename, the agent can fix the reference and repeat the build. Duplicate alerts reuse the same investigation. The fix goes through normal review and delivery checks. A failed production deployment never authorizes a retry or rollback.
 
 Log quiet recoveries on the ticket. Alert the user promptly about possible impact or a blocker. Follow up with the verified outcome.
 

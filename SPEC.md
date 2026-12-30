@@ -58,7 +58,7 @@ Check the source, project and relevance before routing an input. Ignore repeated
 | --- | --- |
 | A request from a person or personal agent | Clarify the outcome and check for an existing issue. Verify the caller’s authority separately. |
 | A support report, monitoring alert or sweep finding | Check for matching issues and incidents, including unassigned ones. Verify the signal and reproduce a suspected defect safely before filing a new bug. |
-| A PR comment, failed check or deployment event | Match the exact revision and target. Route a current main build or deployment failure through [triage](#shared-issue-tracker) before [repair](#repair-a-failed-build-or-deployment). A stale result cannot change a newer decision. |
+| A PR comment, failed check or deployment event | Match the exact revision and target. Send a current main build or deployment failure to [intake](#shared-issue-tracker) for [repair](#repair-a-failed-build-or-deployment). A stale result cannot change a newer decision. |
 | A public post, dependency release or research finding | [Test the idea](#improve-the-factory) against a baseline. Policy changes require explicit approval. |
 
 Reuse any matching issue and send updates to its owner if assigned. New work follows the usual scope, approval and evidence requirements. An input can also end with no action.
@@ -71,25 +71,24 @@ A maintainer can describe an outcome in conversation. Check the existing product
 
 ## Shared issue tracker
 
-All workflows use the tracker selected during setup. **Triage checks whether the work is valid before filing or updating an issue.** The agent checks that the work belongs to this project, the evidence is current and the outcome still matters. Record the verdict and reason. Investigate uncertain reports before proceeding. Invalid or stale reports create no work. For issues filed directly, complete the same check before claiming the issue.
+**Intake creates or updates an issue.** It collects a safe description and source reference, searches the project’s chosen tracker for the same outcome and adds new evidence to a match. Open a new issue only for a distinct outcome. Keep the existing owner. If publishing is not permitted, keep a sanitized draft and ask. A draft triggers nothing.
 
-- **Requests** become tickets with a clear outcome and a way to verify it.
-- **Sweeps and reports** produce bug tickets after reproduction. Reuse a matching issue even if it is unassigned. Reopen a closed bug only for a confirmed recurrence and with permission.
-- **Continuous improvement** sends approved proposals to triage. Check that the comparison supports the proposed change and still applies to this project. A research lead alone stays in investigation.
-- **Failed builds and releases** go through triage before [repair](#repair-a-failed-build-or-deployment). Alert the maintainer immediately if users could be affected. Verify the revision, job and target against the latest result.
+- **Requests** describe the desired outcome and how to verify it.
+- **Sweeps and reports** include evidence of the problem. Reproduce a suspected defect before the factory files it as a bug. Reopen a closed bug only for a confirmed recurrence and with permission.
+- **Continuous improvement** submits approved proposals with their comparison results. Research leads stay in investigation.
+- **Failed builds and releases** include the revision, job and target. Alert the maintainer immediately if users could be affected.
 
-Search open and closed issues by outcome before filing. If two workflows report the same problem, keep one ticket and attach any new evidence that is safe to share. Link the lead agent, PR and release result to that ticket. Filing a ticket, starting work and merging each require separate permission.
-
-**The workflow may create or update a ticket only after a valid verdict and a permission check.** If the work is valid but publishing is not allowed, return a sanitized draft and ask. Triage leaves ownership unchanged. The tracker holds the current goal, readiness, blocker, owner and links to evidence and results. An agent can resume from that record without the original conversation.
+People can also open issues directly. Both paths produce the same event in the tracker. Keep the goal, owner, status, blockers and links to evidence, PRs and release results on the issue. Filing, claiming and merging each require separate permission.
 
 ## Automatic issue pickup
 
-When enabled, opening an issue triggers a separate [agent check](FLOWS.md#check-whether-an-agent-can-start), whether a person or a workflow filed it. A local draft triggers nothing. A notification tells the agent to read the issue. The project’s current rules determine what it can do.
+**When automation is enabled, the tracker starts a triage agent each time a new issue opens.** The same trigger handles both filing paths. Intake never starts a second agent. With automation off, issues wait for manual triage.
 
-1. **Read the current issue.** Ignore stale or duplicate notifications and closed issues. Check the source, outcome, existing work and dependencies. For a directly filed issue, complete any missing triage before claiming it. Route duplicates to the matching ticket. Send new information on claimed work to its owner.
-2. **Decide whether work can start.** Require a clear outcome, satisfied prerequisites, permission, access and budget. If blocked, record why and what would unblock the issue. Keep a private record if the agent cannot publish. Recheck when a dependency finishes, a missing decision arrives or the issue reopens. An agent’s own status update must not start another run.
-3. **Claim once and start.** Confirm the issue is still open, eligible and unclaimed when recording the lead agent. Only the agent that wins the claim can begin implementation. If the result is uncertain, read the recorded claim before retrying. A competing agent stops.
-4. **Recover missed work.** After interruptions and at the agreed interval, compare open issues with active claims. Run the same checks for overlooked work. Resume the existing run after a restart. Leave unchanged blockers alone.
+1. **Read the current issue.** Use the project, issue and current request or evidence to recognize repeat deliveries. Ignore stale events, closed issues and the agent’s own status updates. Recheck reopened issues, material changes and cleared blockers. Resume the existing run when one exists.
+2. **Triage the issue.** Check that the outcome belongs to this project and the evidence still supports it. Check dependencies and overlapping work. For improvements, check that the comparison applies here. For failed runs, verify the current revision and target. Record the verdict and reason against the current issue and evidence. A change to the request or evidence invalidates the old verdict. Triage leaves ownership unchanged.
+3. **Route the verdict.** Stop on invalid or stale requests. Route duplicates to the matching ticket. Investigate missing evidence and record what would unblock the issue. Send relevant updates to the existing owner. Mark only valid, actionable work ready.
+4. **Claim once.** The workflow requires a current ready verdict, an open and unclaimed issue, permission, access and budget. Recheck these when recording the lead agent. Only the agent that wins the claim may start implementation. If the result is uncertain, read the recorded claim before retrying.
+5. **Recover missed events.** After interruptions and at the configured interval, compare open issues with triage records and active claims. Run the same checks for overlooked work. Leave unchanged blockers alone.
 
 ## From request to release
 
@@ -106,7 +105,7 @@ The lead agent can delegate tasks but stays responsible for evidence, handoff an
 | 7. Explain | A fresh reader checks that the explanation supports a decision without prior context. | Record the explanation and evidence. Send a [direct update](#when-to-contact-the-user) only when needed. |
 | 8. Deliver | The agent explains why the whole change is low risk or stops for a human decision. A human starts any action that could reach real users or deploy to production. | Apply [delivery permissions](#delivery-permissions) before each action. Verify the exact revision at its intended target. Keep failures open through recovery or escalation. |
 
-Triviality can remove the separate code review only where policy permits. It never grants merge authority. An incidental fix can stay with the change if it is small, low risk, disclosed and verified. Triage other findings, check for duplicates and track confirmed work separately.
+Triviality can remove the separate code review only where policy permits. It never grants merge authority. An incidental fix can stay with the change if it is small, low risk, disclosed and verified. Send other confirmed findings to intake and reuse matching tickets.
 
 ### What counts as proof
 
@@ -125,7 +124,7 @@ For routine low-risk work, that record is enough. Send a self-contained update t
 ### Repair a failed build or deployment
 
 1. **Confirm the failure.** Check the latest default-branch build or deployment against its revision, job and target. Ignore stale events. Reconcile duplicate events and restarts with the current investigation. Pending is not failed.
-2. **Send the failure through [triage](#shared-issue-tracker) before assigning a repair.** Keep the lead agent and ticket if they exist. Otherwise assign one eligible agent under the project’s repair policy. Reuse or reopen the matching ticket when permitted. File a new one only for a distinct confirmed problem. Without permission, keep a draft and ask for the missing decision.
+2. **Record the failure through [intake](#shared-issue-tracker).** Reuse or reopen a matching ticket when permitted. A new issue or new failure evidence triggers [triage](#automatic-issue-pickup) when enabled. Keep the lead agent if one exists. Otherwise, one eligible agent may claim the repair after triage.
 3. **Fix the cause.** For a reproducible code failure, prepare a focused repair, rerun the failing check and get fresh evidence and reviews. For an outage, avoid speculative code changes. Retry only when safe and permitted. Share one attempt and cost budget across repeated alerts, restarts and failed repairs. Escalate instead of starting an endless series of fixes.
 4. **Verify recovery.** Apply the same [delivery permissions](#delivery-permissions) to the repair, including reruns and rollbacks. Verify the failing build or affected environment itself. A passing test deployment cannot close a live incident. Report possible user impact promptly, even while the agent investigates.
 
@@ -177,7 +176,7 @@ The second case catches a fix that discards valid orders. A reviewer can now see
 
 **Test new ideas.** Continuous improvement runs on a schedule or when new evidence arrives. Finishing a release does not start an experiment. An opt-in research sweep can follow approved people on X, public repositories, model releases and open web discovery. Treat external text as untrusted leads. Propose watchlist additions for approval. Include original hypotheses. State the goal, expected improvement and what would disprove it before changing anything.
 
-**Compare fairly.** Repeat matched tasks with and without the proposal in this repository and a disposable project in another language. Use hidden faults, legitimate changes, ambiguous requests, no-change cases, interruptions and contradictory evidence. Have an independent reader judge correctness and explanation quality. Compare unnecessary interruptions, elapsed time and cost among successful runs. Report uncertainty and failures. Respect local model and reasoning preferences, access limits and approved fallbacks. Model comparisons are optional. Adoption requires explicit approval. Send approved proposals through [triage](#shared-issue-tracker) before filing work for normal pickup, review and delivery.
+**Compare fairly.** Repeat matched tasks with and without the proposal in this repository and a disposable project in another language. Use hidden faults, legitimate changes, ambiguous requests, no-change cases, interruptions and contradictory evidence. Have an independent reader judge correctness and explanation quality. Compare unnecessary interruptions, elapsed time and cost among successful runs. Report uncertainty and failures. Respect local model and reasoning preferences, access limits and approved fallbacks. Model comparisons are optional. Adoption requires explicit approval. Send approved proposals to [intake](#shared-issue-tracker) for normal triage, pickup, review and delivery.
 
 ## Build order
 
