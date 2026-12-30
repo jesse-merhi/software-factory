@@ -137,7 +137,7 @@ After a correction, [assess the new evidence](#decide-whether-the-proof-is-enoug
 
 **Who decides whether to ship?**
 
-![Recheck the target and permissions before merging. Only a person can start an action that could reach users. On an authorized isolated branch, the agent merges a low-risk change automatically or merges after a person approves and concerns are resolved.](diagrams/release.svg)
+![Recheck the target and permissions before merging. Only a person can start an action that could reach users. On an authorized isolated branch, the agent merges a minor, low-risk change automatically or merges after a person approves and concerns are resolved.](diagrams/release.svg)
 
 **Same branch, different decisions.** A reviewed typo fix can merge quietly on an authorized branch that stops at testing. A new billing system on that branch needs a human decision even if every test passes. So does a one-line fix if the agent is unsure which invoices it will change. The agent leaves the PR open, shows the evidence and explains the concern.
 

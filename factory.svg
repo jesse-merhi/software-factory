@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2460" height="1900" viewBox="0 0 2460 1900" font-family="Arial, sans-serif" role="img" aria-labelledby="title desc">
 <title id="title">Software Factory · From request to release</title>
-<desc id="desc">Intake enriches direct filings in place and creates or updates tickets for other sources. With automation enabled, one agent takes responsibility at triage. It builds only when the work is ready and permitted. Independent review comes before delivery. For permitted isolated merges, the agent merges low-risk work automatically. For major, risky or uncertain changes, the agent waits for approval and resolution of concerns. Recheck the target and permissions before merging. Only a person can initiate production or anything that could reach users, including a merge that deploys automatically. Verify the result and return failures to intake.</desc>
+<desc id="desc">Intake enriches direct filings in place and creates or updates tickets for other sources. With automation enabled, one agent takes responsibility at triage. It builds only when the work is ready and permitted. Independent review comes before delivery. For permitted isolated merges, the agent merges minor, low-risk work automatically. For major, risky or uncertain changes, the agent waits for approval and resolution of concerns. Recheck the target and permissions before merging. Only a person can initiate production or anything that could reach users, including a merge that deploys automatically. Verify the result and return failures to intake.</desc>
 <defs>
 <marker id="flow" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#2159b7"/></marker>
 <marker id="retry" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#a64217"/></marker>
@@ -219,8 +219,9 @@
 <text x="604" y="969" font-size="29" fill="#152e46" font-weight="700">Assess merge risk</text>
 <text x="604" y="1014" font-size="25" fill="#152e46">What could break?</text>
 <path d="M922 963H1070" fill="none" stroke="#006d60" stroke-width="4" stroke-linejoin="round" marker-end="url(#feedback)"/>
-<text x="999" y="919" font-size="23" fill="#006d60" font-weight="700" text-anchor="middle">Low risk</text>
-<text x="999" y="947" font-size="22" fill="#006d60" font-weight="700" text-anchor="middle">Automatic</text>
+<text x="999" y="919" font-size="23" fill="#006d60" font-weight="700" text-anchor="middle">Minor and</text>
+<text x="999" y="947" font-size="22" fill="#006d60" font-weight="700" text-anchor="middle">low risk</text>
+<text x="999" y="997" font-size="22" fill="#006d60" font-weight="700" text-anchor="middle">Auto-merge</text>
 <path d="M751 1052V1114" fill="none" stroke="#a64217" stroke-width="4" stroke-linejoin="round" marker-end="url(#retry)"/>
 <text x="771" y="1094" font-size="22" fill="#a64217" font-weight="700">Major, risky or unsure</text>
 <rect x="580" y="1120" width="429" height="135" rx="20" fill="#f2edfe" stroke="#d4c8f0" stroke-width="2"/>

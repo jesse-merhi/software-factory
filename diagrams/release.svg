@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="448" viewBox="0 0 520 448" role="img" aria-labelledby="title desc">
   <title id="title">Who decides whether to ship?</title>
-  <desc id="desc">Recheck the target and permissions before merging. Only a person can start an action that could reach users. On an authorized isolated branch, the agent merges a low-risk change automatically or merges after a person approves and concerns are resolved.</desc>
+  <desc id="desc">Recheck the target and permissions before merging. Only a person can start an action that could reach users. On an authorized isolated branch, the agent merges a minor, low-risk change automatically or merges after a person approves and concerns are resolved.</desc>
   <rect width="520" height="448" rx="16" fill="#f3f7fa"/>
   <g fill="#496374">
     <path d="M259 90h2v14h5l-6 8-6-8h5z M259 189h2v14h5l-6 8-6-8h5z"/>

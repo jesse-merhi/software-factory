@@ -18,18 +18,18 @@ A portable way to take a request from an issue to a verified release. A reader w
 
 If a failed build or release could affect users, alert the maintainer immediately. Keep the existing ticket and lead agent when possible.
 
-During [setup](SPEC.md#delivery-permissions), choose which low-risk changes agents can merge and which isolated test environments they can deploy to. The agent records the evidence without sending routine messages.
+During [setup](SPEC.md#delivery-permissions), choose which minor, low-risk changes agents can merge and which isolated test environments they can deploy to. The agent records the evidence without sending routine messages.
 
 **Who merges?** For an authorized branch that cannot reach real users, the agent assesses the whole change after review.
 
-- **Low risk** — The agent merges automatically when project rules allow it.
+- **Minor and low risk** — The agent merges automatically when project rules allow it.
 - **Major, risky or uncertain** — The agent shows you the risk and evidence. If you approve that revision and the concern is resolved, the agent rechecks permissions and merges. If you decline, it stops.
 
 Only a person can start production or any action that could reach real users. This includes a merge that ships hours later and a test site that emails customers. Unknown effects block the action.
 
 After each action, the agent verifies the outcome. The workflow tracks which targets still need a result.
 
-![Intake handles new requests and direct filings. One agent triages the issue and builds only when allowed. After independent review, the agent merges eligible low-risk changes automatically or waits for a person to approve the merge. Live actions require human initiation. Verify results and route failures back to intake.](factory.svg)
+![Intake handles new requests and direct filings. One agent triages the issue and builds only when allowed. After independent review, the agent merges eligible minor, low-risk changes automatically or waits for a person to approve the merge. Live actions require human initiation. Verify results and route failures back to intake.](factory.svg)
 
 ## Where do I start?
 
