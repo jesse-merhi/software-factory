@@ -137,9 +137,11 @@ After a correction, [assess the new evidence](#decide-whether-the-proof-is-enoug
 
 **Who decides whether to ship?**
 
-![Record the result and evidence. Check what a merge or deployment will do. Can the agent start this action? Yes — Merge or deploy to isolated tests. No — Pause and explain. User starts live runs.](diagrams/release.svg)
+![Is the change clearly low risk? Stop for a human decision on major, risky or uncertain changes. Check the destination. Only a person starts production or user-facing actions. Agents need permission for isolated actions.](diagrams/release.svg)
 
-**Example.** A reviewed typo fix can merge and deploy quietly to an isolated test site if both actions are enabled. The same fix on a branch that auto-publishes to customers stops before merge. A human must start it. If the destination is unknown, pause and verify it. A higher-risk test deployment can proceed after specific approval and fresh permission checks, provided it remains isolated.
+**Same branch, different decisions.** A reviewed typo fix can merge quietly on an authorized branch that stops at testing. A new billing system on that branch needs a human decision even if every test passes. So does a one-line fix if the agent is unsure which invoices it will change. The agent leaves the PR open, shows the evidence and explains the concern.
+
+If the person declines, stop. If the risk is understood and the person approves that exact action, the agent rechecks permissions and isolation before acting once. If the same branch automatically publishes to customers, only a person can start the merge, even for the typo. An unknown destination blocks the action.
 
 Keep the explanation and evidence with the work. [Contact the user](SPEC.md#when-to-contact-the-user) for risk, impact, requested updates or decisions. Before each action, [check what it triggers and who can start it](SPEC.md#delivery-permissions).
 

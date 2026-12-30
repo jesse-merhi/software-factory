@@ -33,17 +33,20 @@ A second setup must preserve local choices without duplicating configuration. Gi
 
 At setup, show the maintainer the actual path from each branch to each target. Agree on merge and test deployment permissions separately. If a merge starts a deployment, both permissions must be in place before merging. If there is no isolated target, offer a plan to create one, explain what it needs and wait for permission to provision it. Keep test deployment disabled until an isolated run with synthetic data proves where it stops. A merge with no deployment can still qualify separately.
 
-Before each action, check the exact revision, current project rules, downstream effects and required reviews in this order. Use the first matching row.
+**Assess the change before deciding who can act.** After the required reviews pass, the lead agent records what could break, who would be affected, how easily the change could be undone and why the evidence supports its judgment. Consider the whole change, including incidental fixes and review findings. A major feature, a consequential fix or doubt about safety requires a human decision even on an isolated branch. A small patch can be risky. Passing tests and standing permission alone cannot establish low risk.
+
+If the agent is unsure or the project requires a person, record the stop against the PR and leave it unmerged. A restart, another agent or a passing rerun cannot clear that stop. Explain the concern, what was verified, what remains uncertain and the decision needed for this revision, action and target. Wait for an authorized person to respond and resolve the concern before proceeding. A blocking finding still needs correction and fresh review. Approval cannot waive a failed check.
+
+Before each action, require a recorded risk assessment for the current revision. Recheck permissions, evidence and what the action will trigger. Apply the first matching row.
 
 | Situation | Next step |
 | --- | --- |
-| Destination or downstream effects unknown, checks missing or evidence stale | Stop. Resolve the gap and repeat the checks. |
+| Missing assessment, unresolved uncertainty, unknown effects, missing permission, failed or missing checks, or stale evidence | Stop. Resolve the gap and repeat the checks. |
 | Production or any path to real users | Give the user the revision, target, evidence and risks. Wait for an authorized human to start that exact action. The agent can observe the result. |
-| Higher risk on a verified isolated target | Pause for explicit approval of this action, revision and target. If approved and project policy permits, recheck the route and permissions, then let the agent execute once. A decline ends the attempt. Changes invalidate approval. |
-| Uncertain risk or missing permission | Pause and ask for the missing decision. Reassess the same revision. If code changed, repeat implementation checks and review. |
+| Human decision required for an isolated merge or test deployment | Pause for explicit approval of this action, revision and target. If approved and project policy permits, recheck the route and permissions, then let the agent execute once. A decline ends the attempt. Changes invalidate approval. |
 | Reviewed, low-risk work on an enabled path | The agent can merge immediately or deploy to the named isolated test target, as separately permitted. Record the result without interrupting the user unless they asked for an update. |
 
-A PR approval, standing policy, incoming message or earlier release never substitutes for a person starting a user-facing action. Keep the production trigger outside the agent’s control. If a merge would automatically reach users, stop **before the merge**. A separate human release step after testing lets the agent proceed only as far as that stop. After each successful step, check for remaining actions and intended targets. Apply the rules again before advancing. Keep the work open until all required targets are verified. Never let a change grant itself authority. Recheck the route when the pipeline, permissions or target changes. Test blocked paths with simulations only.
+If code changes, repeat implementation checks and review. A PR approval, standing policy, incoming message or earlier release never substitutes for a person starting a user-facing action. Keep the production trigger outside the agent’s control. If a merge would automatically reach users, stop **before the merge**. A separate human release step after testing lets the agent proceed only as far as that stop. After each successful step, check for remaining actions and intended targets. Apply the rules again before advancing. Keep the work open until all required targets are verified. Never let a change grant itself authority. Recheck the route when the pipeline, permissions or target changes. Test blocked paths with simulations only.
 
 ## Handle external inputs
 
@@ -100,7 +103,7 @@ The lead agent can delegate tasks but stays responsible for evidence, handoff an
 | 5. Verify | An independent verifier replays every bug. An independent code reviewer examines nontrivial changes for correctness and simplification. | Require all applicable results. Route findings to their owner. A trivial bug still needs independent replay. |
 | 6. Judge the evidence | A separate agent compares the actual evidence with every claim, the request and the final diff. It names any missing observation. | Require an explicit independent acceptance on **both** routes. Block self-approval, missing checks, contradictory results and stale evidence. Require comparable results for improvement claims. |
 | 7. Explain | A fresh reader checks that the explanation supports a decision without prior context. | Record the explanation and evidence. Send a [direct update](#when-to-contact-the-user) only when needed. |
-| 8. Deliver | The agent assesses risk. A human starts any action that could reach real users or deploy to production. | Apply [delivery permissions](#delivery-permissions) before each action. Verify the exact revision at its intended target. Keep failures open through recovery or escalation. |
+| 8. Deliver | The agent explains why the whole change is low risk or stops for a human decision. A human starts any action that could reach real users or deploy to production. | Apply [delivery permissions](#delivery-permissions) before each action. Verify the exact revision at its intended target. Keep failures open through recovery or escalation. |
 
 Triviality can remove the separate code review only where policy permits. It never grants merge authority. An incidental fix can stay with the change if it is small, low risk, disclosed and verified. Triage other findings, check for duplicates and track confirmed work separately.
 

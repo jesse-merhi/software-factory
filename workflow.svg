@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="728" height="808" viewBox="0 0 728 808" role="img" aria-labelledby="title desc">
   <title id="title">Who decides when a change can ship?</title>
-  <desc id="desc">Check the whole change. Only qualifying trivial work can skip separate code review. Every bug needs independent replay. A different agent checks the evidence for every change. Failed reviews or missing proof return to the author. Only a human can initiate production or any action that could reach users.</desc>
+  <desc id="desc">Check the whole change. Only qualifying trivial work can skip separate code review. Every bug needs independent replay. A different agent checks the evidence for every change. Failed reviews or missing proof return to the author. Major, risky or uncertain changes need a human decision. Only a human can initiate production or any action that could reach users.</desc>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #142e3e; font-size: 17px }
     .heading { font-size: 20px; font-weight: 700 }
@@ -48,7 +48,7 @@
   <path class="route" d="M301 584V629"/>
   <text x="342" y="611" class="tag yes">Yes</text>
   <rect x="30" y="632" width="542" height="76" rx="12" class="card"/>
-  <text x="301" y="663" class="heading">Record results and check the destination</text>
+  <text x="301" y="663" class="heading">Major change, risky fix or unsure? Ask first</text>
   <text x="301" y="688" class="small">Only humans start production or user-facing actions.</text>
   <path class="route" d="M301 708V738"/>
   <rect x="30" y="741" width="542" height="46" rx="23" fill="#142e3e"/>

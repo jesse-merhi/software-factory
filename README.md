@@ -20,9 +20,14 @@ For a failed build or release, start with the repair steps. Alert the maintainer
 
 During [setup](SPEC.md#delivery-permissions), choose which low-risk changes agents can merge and which isolated test environments they can deploy to. The agent records the evidence without sending routine messages.
 
-After review, **step 05 asks what the merge or deployment will do automatically**. A test site that emails customers still reaches real users. Only a person can start that action or any production deployment, even if the release happens hours after the merge. If the agent cannot tell what will happen, it stops. Step 06 verifies each result.
+After review, **step 05 asks two questions**.
 
-![Software Factory map. Requests, issue updates, support reports, alerts, failed runs and approved improvements feed one tracker. Triage saves the issue. Opening it triggers a separate check. One agent claims ready work and gets independent review. Blocked work waits. The agent records evidence and checks the destination. Approved low-risk work can merge or deploy to isolated tests quietly. A person initiates production and anything that could affect users. Failed builds and releases return to an agent for repair. Continuous improvement runs separately.](factory.svg)
+1. **Is the change clearly low risk?** The agent stops for a human decision on a major feature, a risky fix or any change it cannot confidently explain. Passing tests alone cannot authorize a merge.
+2. **Could the action reach production or real users?** If so, only a person can start it. This includes a test site that emails customers and a merge that ships hours later. If the destination is unclear, stop.
+
+Step 06 verifies each result.
+
+![Software Factory map. Requests, issue updates, support reports, alerts, failed runs and approved improvements feed one tracker. Triage saves the issue. Opening it triggers a separate check. One agent claims ready work and gets independent review. Blocked work waits. The agent asks a person about major, risky or uncertain changes, then checks the destination. Approved low-risk work can merge or deploy to isolated tests quietly. A person initiates production and anything that could affect users. Failed builds and releases return to an agent for repair. Continuous improvement runs separately.](factory.svg)
 
 ## Where do I start?
 
