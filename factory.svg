@@ -93,7 +93,7 @@
 <text x="2156" y="578" font-size="24" fill="#152e46" font-weight="700" text-anchor="middle">All required</text>
 <text x="2156" y="606" font-size="24" fill="#152e46" font-weight="700" text-anchor="middle">reviews passed?</text>
 <path d="M2156 496V433Q2156 422 2145 422H1332Q1321 422 1321 433V443" fill="none" stroke="#a64217" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#retry)"/>
-<text x="1378" y="401" font-size="23" fill="#a64217" font-weight="700">No · The author gets two tries, then a new agent gets one. Ask for help if stuck.</text>
+<text x="1310" y="401" font-size="23" fill="#a64217" font-weight="700">No · Author retries up to twice. A fresh agent gets one try, then asks for help.</text>
 <path d="M2156 672V706" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#flow)"/>
 <text x="2180" y="698" font-size="22" fill="#2159b7" font-weight="700">Yes</text>
 <rect x="2017" y="711" width="278" height="42" rx="21" fill="#e1ecff"/>
@@ -124,9 +124,9 @@
 <rect x="809" y="970" width="618" height="137" rx="18" fill="#def5ef" stroke="#a4dacc" stroke-width="2"/>
 <g transform="translate(826 1005) scale(0.84)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M28 70V61Q28 54 35 54H65Q72 54 72 61V70Z" fill="#77dfc8"/><path d="M50 17V8"/><circle cx="50" cy="6" r="5" fill="#ff985f"/><rect x="9" y="30" width="82" height="18" rx="6" fill="#598ce4"/><rect x="16" y="16" width="68" height="42" rx="13" fill="#e9f4ff"/><rect x="24" y="24" width="52" height="26" rx="9" fill="#203953"/><path d="M37 33v8m26-8v8" stroke-width="5" stroke="#86f4d5"/><path d="M44 65h12M92 9v11m-6-6h12" stroke="#3883d4"/></g>
 <text x="927" y="1007" font-size="26" fill="#006d60" font-weight="700">Agent · Authorized and isolated</text>
-<text x="927" y="1039" font-size="22" fill="#152e46">Low risk? Auto-merge or deploy to tests quietly.</text>
-<text x="927" y="1066" font-size="22" fill="#152e46">Higher risk needs approval for this action.</text>
-<text x="927" y="1093" font-size="22" fill="#152e46">Recheck permissions and log the result.</text>
+<text x="927" y="1039" font-size="22" fill="#152e46">Low risk? Merge or deploy to tests quietly</text>
+<text x="927" y="1066" font-size="22" fill="#152e46">unless asked for updates. Recheck access.</text>
+<text x="927" y="1093" font-size="22" fill="#152e46">Higher risk needs approval for this action.</text>
 <rect x="809" y="1127" width="618" height="137" rx="18" fill="#fff1e5" stroke="#f2c7a6" stroke-width="2"/>
 <g transform="translate(826 1162) scale(0.84)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8H89V53H48L30 68V53H9Z" fill="#ffd5a2"/><path d="M40 21v20m18-20v20" stroke-width="8"/></g>
 <text x="927" y="1164" font-size="26" fill="#a64217" font-weight="700">Pause · Unclear or missing approval</text>
@@ -152,11 +152,11 @@
 <path d="M1930 964 L2031 1038 1930 1112 1829 1038Z" stroke="#6593d5" stroke-width="2.5" fill="#ffffff"/>
 <text x="1930" y="1046" font-size="24" fill="#152e46" font-weight="700" text-anchor="middle">Result?</text>
 <rect x="2076" y="816" width="252" height="133" rx="18" fill="#e1ecff"/>
-<text x="2202" y="854" font-size="25" fill="#2159b7" font-weight="700" text-anchor="middle">More targets</text>
-<text x="2202" y="891" font-size="22" fill="#152e46" text-anchor="middle">Return to 05 before</text>
-<text x="2202" y="919" font-size="22" fill="#152e46" text-anchor="middle">each next action.</text>
+<text x="2202" y="854" font-size="25" fill="#2159b7" font-weight="700" text-anchor="middle">More to verify</text>
+<text x="2202" y="891" font-size="22" fill="#152e46" text-anchor="middle">This target passed.</text>
+<text x="2202" y="919" font-size="22" fill="#152e46" text-anchor="middle">Return to 05.</text>
 <rect x="2076" y="972" width="252" height="133" rx="18" fill="#def5ef"/>
-<text x="2202" y="1010" font-size="25" fill="#006d60" font-weight="700" text-anchor="middle">All verified</text>
+<text x="2202" y="1010" font-size="25" fill="#006d60" font-weight="700" text-anchor="middle">All targets passed</text>
 <text x="2202" y="1047" font-size="22" fill="#152e46" text-anchor="middle">Log it. Follow up on</text>
 <text x="2202" y="1075" font-size="22" fill="#152e46" text-anchor="middle">reported incidents.</text>
 <rect x="2076" y="1128" width="252" height="133" rx="18" fill="#fff1e5"/>
@@ -192,11 +192,11 @@
 <text x="1530" y="1396" font-size="34" fill="#a64217" font-weight="700">Repair failed builds and releases</text>
 <path d="M1435 1426H2327" fill="none" stroke="#e9c1a4" stroke-width="3.5" stroke-linejoin="round"/>
 <text x="1438" y="1470" font-size="26" fill="#a64217" font-weight="700">Return to 01</text>
-<text x="1438" y="1507" font-size="22" fill="#152e46">Match the main build or release.</text>
-<text x="1438" y="1536" font-size="22" fill="#152e46">Assign one agent if unclaimed.</text>
+<text x="1438" y="1507" font-size="22" fill="#152e46">Flag possible user impact now.</text>
+<text x="1438" y="1536" font-size="22" fill="#152e46">Match the main build or release.</text>
 <path d="M1819 1505h46" fill="none" stroke="#a64217" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#retry)"/>
 <text x="1901" y="1470" font-size="26" fill="#a64217" font-weight="700">Fix only if permitted</text>
-<text x="1901" y="1507" font-size="22" fill="#152e46">Review and retest within the budget.</text>
-<text x="1901" y="1536" font-size="22" fill="#152e46">Alert on user impact or blockers.</text>
+<text x="1901" y="1507" font-size="22" fill="#152e46">One agent fixes it. Review and retest.</text>
+<text x="1901" y="1536" font-size="22" fill="#152e46">Ask for help if blocked or over budget.</text>
 </g>
 </svg>
