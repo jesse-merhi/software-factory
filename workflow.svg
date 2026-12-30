@@ -39,7 +39,7 @@
   <rect x="248" y="390" width="86" height="26" rx="6" fill="#006588"/>
   <text x="291" y="409" font-size="16" font-weight="700" style="fill:white;font-size:16px" text-anchor="middle">AI check</text>
   <text x="346" y="410" class="heading" style="text-anchor:start">Independent review</text>
-  <text x="402" y="436" class="small">Check code for correctness and clarity.</text>
+  <text x="402" y="436" class="small">Check correctness and simplicity.</text>
   <path class="route" d="M402 454V493"/>
   <rect x="30" y="496" width="542" height="88" rx="12" fill="#f0f5ff" stroke="#9cb8f3"/>
   <rect x="46" y="508" width="86" height="26" rx="6" fill="#2159b7"/>
