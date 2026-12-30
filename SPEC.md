@@ -23,7 +23,7 @@ Onboard each repository once. Save the agreed goals, checks, tracker and approve
 3. **Separate shared facts from access.** Version safe commands, expected outcomes, standards and review requirements. Keep credentials, personal overrides, private endpoints, permissions and sensitive evidence within their authorized environment. Installing in a new organization starts with no inherited access. Explain missing capabilities and their consequences.
 4. **Prove isolation.** From a fresh checkout, start the project, seed synthetic data, exercise the journey, reset and repeat. Concurrent runs must leave each other's data intact. Clean up owned resources on success, cancellation and recovery. Prefer local execution. For deployed products, identify an authorized development or staging target and report gaps.
 5. **Prove visibility.** Trigger a controlled failure outside production and confirm it arrives where an operator would look. Check local emission when adding behavior, repair missing signals found during fixes and recheck delivery after infrastructure changes or suspected loss. Production access is limited to authorized normal application use and approved read-only observations. No direct production database access or experiments.
-6. **Set delivery rules.** Walk the maintainer through [each merge and deployment path](#delivery-permissions). Record allowed branches, isolated test targets, risk limits, required checks, repair budgets and when to contact a person. A new repository starts with automation off.
+6. **Set delivery rules.** Walk the maintainer through [each merge and deployment path](#delivery-permissions). Record allowed branches, isolated test targets, risk limits, required checks, repair budgets and when to contact a person. A new repository starts with automation off. Agree on which issues can trigger [automatic pickup](#automatic-issue-pickup), which work an agent may start and how to detect missed issues. Set merge and deployment permissions separately.
 
 A second setup must preserve local choices without duplicating configuration. GitHub Issues is the tracker here. Other projects can keep their tracker. If none exists, recommend one and obtain approval before creating external resources.
 
@@ -76,9 +76,20 @@ All workflows use the same tracker for a given project. This factory uses GitHub
 
 Search open and closed issues by outcome before filing. If two workflows report the same problem, keep one ticket and attach any new evidence that is safe to share. Link the lead agent, PR and release result to that ticket. Filing a ticket, starting work and merging each require separate permission.
 
+**Triage ends when the workflow saves the issue or returns a draft.** It leaves ownership unchanged. The tracker holds the current goal, readiness, blocker, owner and links to evidence and results. An agent can resume from that record without the original conversation.
+
+## Automatic issue pickup
+
+When enabled, opening an issue triggers a separate [agent check](FLOWS.md#check-whether-an-agent-can-start), whether a person or a workflow filed it. A local draft triggers nothing. A notification tells the agent to read the issue. The project’s current rules determine what it can do.
+
+1. **Read the current issue.** Ignore stale or duplicate notifications and closed issues. Check the source, outcome, existing work and dependencies. For a directly filed issue, complete any missing triage before claiming it. Route duplicates to the matching ticket. Send new information on claimed work to its owner.
+2. **Decide whether work can start.** Require a clear outcome, satisfied prerequisites, permission, access and budget. If blocked, record why and what would unblock the issue. Keep a private record if the agent cannot publish. Recheck when a dependency finishes, a missing decision arrives or the issue reopens. An agent’s own status update must not start another run.
+3. **Claim once and start.** Confirm the issue is still open, eligible and unclaimed when recording the lead agent. Only the agent that wins the claim can begin implementation. If the result is uncertain, read the recorded claim before retrying. A competing agent stops.
+4. **Recover missed work.** After interruptions and at the agreed interval, compare open issues with active claims. Run the same checks for overlooked work. Resume the existing run after a restart. Leave unchanged blockers alone.
+
 ## From request to release
 
-[An agent can pick up an issue](FLOWS.md#check-whether-an-agent-can-start) within project policy when the outcome is clear, prerequisites are met, the work is available and the required access and budget exist. If two agents try to claim the same ticket, only one succeeds. That agent becomes the lead agent. It can delegate tasks but stays responsible for evidence, handoff and release verification. If the ticket is already claimed, route updates to that agent. If a prerequisite is missing, explain the blocker. A human approver can make a required decision without taking ownership of delivery.
+The lead agent can delegate tasks but stays responsible for evidence, handoff and release verification. A human approver can make a required decision without taking ownership of delivery.
 
 | Step | What people or agents decide | What the workflow enforces |
 | --- | --- | --- |

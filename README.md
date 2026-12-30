@@ -10,7 +10,11 @@ A portable way to take a request from an issue to a verified release. A reader w
 
 ## How the factory works
 
-[Open the full map](factory.svg) and read each row from left to right. Requests, existing issues, review comments, support reports, alerts, scheduled checks and approved improvements enter at step 01. The agent checks for a matching ticket before filing one. For example, a support report and a monitoring alert about the same bug belong on one ticket.
+[Open the full map](factory.svg) and read each row from left to right. **Triage** turns a request or finding into a new issue or an update to an existing one. A support report and an alert about the same bug belong on one ticket. Triage ends there.
+
+**The tracker** keeps the goal, status, blockers, owner and results. This project uses GitHub Issues. People can also file issues directly.
+
+**Automatic pickup** starts when an issue opens in a project that has enabled it. An agent reads the current issue. If the work is ready and allowed, one agent claims it and starts work. Otherwise, the agent routes new information to the existing owner or records the blocker. Clearing a blocker triggers another check. [See how pickup works](SPEC.md#automatic-issue-pickup).
 
 For a failed build or release, start with the repair steps. Alert the maintainer immediately if users could be affected. Then return to step 01 and reuse the existing ticket and lead agent when available.
 
@@ -18,7 +22,7 @@ During [setup](SPEC.md#delivery-permissions), choose which low-risk changes agen
 
 After review, **step 05 asks what the merge or deployment will do automatically**. A test site that emails customers still reaches real users. Only a person can start that action or any production deployment, even if the release happens hours after the merge. If the agent cannot tell what will happen, it stops. Step 06 verifies each result.
 
-![Software Factory map. Requests, issue updates, support reports, alerts, failed runs and approved improvements feed one tracker. A lead agent implements a change and obtains independent review. The agent records evidence and checks the destination. Approved low-risk work can merge or deploy to isolated tests quietly. A person initiates production and anything that could affect users. Failed builds and releases return to an agent for repair. Continuous improvement runs separately.](factory.svg)
+![Software Factory map. Requests, issue updates, support reports, alerts, failed runs and approved improvements feed one tracker. Triage saves the issue. Opening it triggers a separate check. One agent claims ready work and gets independent review. Blocked work waits. The agent records evidence and checks the destination. Approved low-risk work can merge or deploy to isolated tests quietly. A person initiates production and anything that could affect users. Failed builds and releases return to an agent for repair. Continuous improvement runs separately.](factory.svg)
 
 ## Where do I start?
 
