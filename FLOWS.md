@@ -21,9 +21,11 @@ Follow the details from [claiming the issue](#check-whether-an-agent-can-start) 
 
 **What can the factory safely do here?**
 
-![Learn the product. Inspect the project. Can the project run safely? Yes — Save safe settings. Keep access local. Missing a step — Name the gap. Block affected work.](diagrams/setup.svg)
+![Learn the product. Trace merges and deployments. Could this reach production or users? No — Set merge and test deployment limits. Yes or unknown — Block automation. Plan an isolated test.](diagrams/setup.svg)
 
 Set up each repository once. Reuse its settings and recheck affected capabilities when they change. Two checkouts should run the same journey with separate sample data. Trigger a controlled failure outside production and confirm it reaches the operator. Repeat setup without overwriting personal choices. Ask before switching tools or creating a tracker. If a key journey has no useful way to measure quality, [suggest a small eval](#evaluate-an-application-change).
+
+[Define delivery permissions](SPEC.md#delivery-permissions) separately for merging and deploying. Trace automatic jobs to the last destination. If no safe test target exists, propose one and leave deployments off until the maintainer authorizes setup and isolation is verified. Choose when agents can repair failures and when to send a direct message.
 
 Next, [describe the first request](#turn-a-request-into-issues) or [pick up an existing issue](#check-whether-an-agent-can-start). [All scenarios](#how-the-factory-handles-work)
 
@@ -113,7 +115,7 @@ Next, [review the evidence](#decide-whether-the-proof-is-enough). [All scenarios
 
 **Can this change go to the maintainer?**
 
-![Reassess risk on the final change. Complete the required reviews. Did reviews pass and evidence hold up? Accepted — Explain the result to a fresh reader. Rejected — Return findings or gaps to the author.](diagrams/proof.svg)
+![Reassess risk on the final change. Complete the required reviews. Did all required reviews pass? Accepted — Explain the result to a fresh reader. Rejected — Return findings or gaps to the author.](diagrams/proof.svg)
 
 A blocking review finding stops the change even if all stated claims are true. Only a trivial change allowed by policy may skip independent code review. A loaded page cannot prove a link reached the right section. Show the destination. Use screenshots for visible differences, video for a sequence, or requests and stored results for a service.
 
@@ -133,9 +135,11 @@ After a correction, [assess the new evidence](#decide-whether-the-proof-is-enoug
 
 **Who decides whether to ship?**
 
-![Explain the change from scratch. Check the exact revision again. Is this merge authorized? Yes — Merge that revision. Verify its release. No — Name the owner. Ask for the decision.](diagrams/release.svg)
+![Record the result and evidence. Trace every action a merge starts. Can the agent act on its own? Yes — Merge or deploy to isolated tests. No — Pause and explain. User starts live runs.](diagrams/release.svg)
 
-A reader who saw no prior messages must be able to judge the change from the PR or conversation. Send required human reviews to an eligible reviewer. Recheck changed work. Follow the merged revision to the intended target. If delivery fails, keep the owner assigned through authorized recovery or escalation.
+**Example.** A reviewed typo fix can merge and deploy quietly to an isolated test site if both actions are enabled. The same fix on a branch that auto-publishes to customers stops before merge. A human must start it. If the destination is unknown, pause and verify it.
+
+Keep the explanation and evidence with the work. [Contact the user](SPEC.md#when-to-contact-the-user) for risk, impact, requested updates or decisions. Recheck [the route](SPEC.md#delivery-permissions) before each action.
 
 After merge, [check the release](#check-a-release). If interrupted, [resume from the last confirmed step](#resume-interrupted-work). [All scenarios](#how-the-factory-handles-work)
 
@@ -183,9 +187,11 @@ For an approved change, [create or reuse an issue](#file-or-reuse-an-issue) for 
 
 **What if the change merged but users still see the problem?**
 
-![Locate the merged revision. Verify the intended outcome. Did the change reach users and work? Verified — Tell the user. Share the evidence. Failed or unknown — Notify the user. Keep the lead agent.](diagrams/delivery.svg)
+![Find the build or deployment. Verify the intended outcome. Did it work at the intended target? Verified — Record the result. Link the evidence. Failed or pending — Track pending runs. Assign failed runs.](diagrams/delivery.svg)
 
-The lead agent reports the result to the user. If a deployment is still pending, say what remains unknown and keep tracking it. If it fails, explain the impact and next action. Send the failure back to [incoming work](#handle-external-inputs) with the same agent and ticket. Reopen the ticket if needed and permitted. Verify recovery and tell the user what worked.
+A pending deployment stays under observation. A failed default-branch build or deployment goes to [one repair agent](SPEC.md#repair-a-failed-build-or-deployment). For example, if the latest main build fails after a rename, the agent can fix the reference and repeat the build. Duplicate alerts reuse the same investigation. The fix goes through normal review and delivery checks. A failed production deployment never authorizes a retry or rollback.
+
+Log quiet recoveries on the ticket. Alert the user promptly about possible impact or a blocker. Follow up with the verified outcome.
 
 A release can succeed while the original bug persists. If a customer still gets a duplicate invoice, check for a recurrence. Investigate with approved observations and reproduce outside production. Obtain permission before any recovery action that requires it.
 

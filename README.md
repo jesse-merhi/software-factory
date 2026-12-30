@@ -10,9 +10,11 @@ A portable way to take a request from an issue to a verified release. A reader w
 
 ## How the factory works
 
-[Open the full map](factory.svg) and zoom in to follow the numbered path down the middle. The lead agent explains the change before merge and reports the release result to the user. Follow the orange arrow on the right to see how a failed release returns to incoming work. Setup and continuous improvement run separately. The green loop sends approved improvements to the [shared issue tracker](SPEC.md#shared-issue-tracker).
+[Open the full map](factory.svg) to follow one change. During [setup](SPEC.md#delivery-permissions), choose which low-risk changes agents can merge and which isolated test environments they can deploy to. The agent records the evidence without sending routine messages.
 
-![Software Factory map. Requests, events and sweeps enter triage. Authorized workflows file or update tickets in the shared tracker. A lead agent claims eligible work, builds the change and gathers proof. Required reviews must pass before the agent presents the change to the user. After an authorized merge, the agent checks the release and reports the outcome. Failures go back to incoming work with the same lead. Approved improvements return to the tracker separately.](factory.svg)
+**A person must start every production deployment and any action that could reach real users.** This includes a merge that would automatically ship. Unknown destinations block automation.
+
+![Software Factory map. Work enters one tracker. A lead agent implements a change and obtains independent review. The agent records evidence and checks the destination. Approved low-risk work can merge or deploy to isolated tests quietly. A person initiates production and anything that could affect users. Failed builds and releases return to an agent for repair. Continuous improvement runs separately.](factory.svg)
 
 ## Where do I start?
 

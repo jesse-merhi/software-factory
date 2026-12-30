@@ -23,8 +23,26 @@ Onboard each repository once. Save the agreed goals, checks, tracker and approve
 3. **Separate shared facts from access.** Version safe commands, expected outcomes, standards and review requirements. Keep credentials, personal overrides, private endpoints, permissions and sensitive evidence within their authorized environment. Installing in a new organization starts with no inherited access. Explain missing capabilities and their consequences.
 4. **Prove isolation.** From a fresh checkout, start the project, seed synthetic data, exercise the journey, reset and repeat. Concurrent runs must leave each other's data intact. Clean up owned resources on success, cancellation and recovery. Prefer local execution. For deployed products, identify an authorized development or staging target and report gaps.
 5. **Prove visibility.** Trigger a controlled failure outside production and confirm it arrives where an operator would look. Check local emission when adding behavior, repair missing signals found during fixes and recheck delivery after infrastructure changes or suspected loss. Production access is limited to authorized normal application use and approved read-only observations. No direct production database access or experiments.
+6. **Set delivery rules.** Walk the maintainer through [each merge and deployment path](#delivery-permissions). Record allowed branches, isolated test targets, risk limits, required checks, repair budgets and when to contact a person. A new repository starts with automation off.
 
 A second setup must preserve local choices without duplicating configuration. GitHub Issues is the tracker here. Other projects can keep their tracker. If none exists, recommend one and obtain approval before creating external resources.
+
+## Delivery permissions
+
+**Only a human can start a production deployment or an action that could reach real users.** Trace what happens after each merge, queue entry, tag, publish, retry and rollback. Include delayed jobs, automatic promotions, package releases, live data changes and notifications. A test environment that sends real emails or promotes automatically to production fails this check. A branch name alone proves nothing.
+
+At setup, show the maintainer the actual path from each branch to each target. Agree on merge and test deployment permissions separately. If a merge starts a deployment, both permissions must be in place before merging. If there is no isolated target, offer a plan to create one, explain what it needs and wait for permission to provision it. Keep test deployment disabled until an isolated run with synthetic data proves where it stops. A merge with no deployment can still qualify separately.
+
+Before each action, check the exact revision, current project rules, downstream effects and required reviews in this order. Use the first matching row.
+
+| Situation | Next step |
+| --- | --- |
+| Destination or downstream effects unknown, checks missing or evidence stale | Stop. Resolve the gap and repeat the checks. |
+| Production or any path to real users | Give the user the revision, target, evidence and risks. Wait for an authorized human to start that exact action. The agent can observe the result. |
+| Risky change, uncertain risk or missing permission | Explain the decision needed. Wait for the maintainer and reassess before acting. |
+| Reviewed, low-risk work on an enabled path | The agent can merge immediately or deploy to the named isolated test target, as separately permitted. Record the result without interrupting the user unless they asked for an update. |
+
+A PR approval, standing policy, incoming message or earlier release never substitutes for a person starting a user-facing action. Keep the production trigger outside the agent’s control. If a merge would automatically reach users, stop **before the merge**. A separate human release step after testing lets the agent proceed only as far as that stop. Never let a change grant itself authority. Recheck the route when the pipeline, permissions or target changes. Test blocked paths with simulations only.
 
 ## Handle external inputs
 
@@ -36,7 +54,7 @@ Check the source, project and relevance before routing an input. Ignore repeated
 | --- | --- |
 | A request from a person or personal agent | Clarify the outcome and check for an existing issue. Verify the caller’s authority separately. |
 | A support report, monitoring alert or sweep finding | Check for matching issues and incidents, including unassigned ones. Verify the signal and reproduce a suspected defect safely before filing a new bug. |
-| A PR comment, failed check or deployment event | Match the exact change or release and notify its owner. A stale result cannot satisfy or invalidate a newer revision’s checks. |
+| A PR comment, failed check or deployment event | Match the exact revision and target. Send a current main build or deployment failure to [an agent for repair](#repair-a-failed-build-or-deployment). A stale result cannot change a newer decision. |
 | A public post, dependency release or research finding | [Test the idea](#improve-the-factory) against a baseline. Policy changes require explicit approval. |
 
 Reuse any matching issue and send updates to its owner if assigned. New work follows the usual scope, approval and evidence requirements. An input can also end with no action.
@@ -69,8 +87,8 @@ Search open and closed issues by outcome before filing. If two workflows report 
 | 4. Reassess | Explain any incidental fixes, deferrals and changes in scope. | Apply the highest applicable risk to the whole diff, including delegated work. Escalate newly discovered risk. Recompute requirements after every revision. |
 | 5. Verify | An independent verifier replays every bug. An independent code reviewer examines nontrivial changes for correctness and simplification. | Require all applicable results. Route findings to their owner. A trivial bug still needs independent replay. |
 | 6. Judge the evidence | A separate agent compares the actual evidence with every claim, the request and the final diff. It names any missing observation. | Require an explicit independent acceptance on **both** routes. Block self-approval, missing checks, contradictory results and stale evidence. Require comparable results for improvement claims. |
-| 7. Explain | A fresh reader checks that the explanation supports a decision without prior context. | Deliver the current explanation in the conversation and PR when present. Recheck the revision, target, policy, approvals and authority immediately before acting. |
-| 8. Deliver | The authorized person or policy decides whether to merge. | Without authority, wait with an owner and a precise request. After merge, follow the exact change to its release target. Keep failures open through authorized recovery or escalation. |
+| 7. Explain | A fresh reader checks that the explanation supports a decision without prior context. | Record the explanation and evidence. Send a [direct update](#when-to-contact-the-user) only when needed. |
+| 8. Deliver | The agent assesses risk. A human starts any action that could reach real users or deploy to production. | Apply [delivery permissions](#delivery-permissions) before each action. Verify the exact revision at its intended target. Keep failures open through recovery or escalation. |
 
 Triviality can remove the separate code review only where policy permits. It never grants merge authority. An incidental fix can stay with the change if it is small, low risk, disclosed and verified. Triage other findings, check for duplicates and track confirmed work separately.
 
@@ -82,11 +100,18 @@ For each bug, give the verifier the report, any reporter steps and both revision
 
 Match the proof to the claim. Use comparable images for visible changes, a recording for motion or navigation, and inputs, outputs and persisted state for backend behavior. A screenshot of a passing command cannot establish what a database stored. Inspect and redact material before sharing it. If the intended reviewer cannot access necessary evidence, leave that claim unverified.
 
-Before merge, the lead agent reports back to the user in the original conversation. The explanation covers the original request, actual result, how it works, work by other agents, incidental changes, evidence per claim, deferrals, risks and the remaining decision. Refresh it after fixes. A reader should be able to challenge a claim directly from its evidence.
+### When to contact the user
 
-After merge, the lead agent tells the user which version reached which target, what worked and how to verify it. If the result is unknown, report what remains unverified and keep tracking it.
+The lead agent always records the request, what changed, how it works, proof for each claim, risks, unfinished work and decisions in the ticket or PR. Include delegated and incidental changes. Keep private evidence in its approved location. Update the record after fixes and when the target result is known. If there is no tracker or PR, keep an accessible local record.
 
-A confirmed release failure returns to [incoming work](#handle-external-inputs). Tell the user what failed, who is handling it and what happens next. Keep the lead agent and reuse the existing ticket. If it closed at merge, reopen it when authorized. Check the release and ticket before retrying so a repeated alert never starts a second run. If a required action is outside the agent’s permissions, keep the work open locally and request the missing decision. Verify recovery and report back to the user.
+For routine low-risk work, that record is enough. Send a self-contained update through the agreed channel when the user asked for one, a decision is needed, risk is high or uncertain, users might be affected or recovery is blocked. Name the action needed, version and target. If verification is pending, say what is unknown. Follow up on reported incidents when verified. Do not send a message for every repeat alert.
+
+### Repair a failed build or deployment
+
+1. **Confirm the failure.** Check the latest default-branch build or deployment against its revision, job and target. Ignore stale events. Reconcile duplicate events and restarts with the current investigation. Pending is not failed.
+2. **Assign one agent.** Route the failure back to [incoming work](#handle-external-inputs). Keep the lead agent and ticket if they exist. Otherwise assign one eligible agent under the project’s repair policy. Reuse or reopen the matching ticket when permitted. File a new one only for a distinct confirmed problem. Without permission, keep a draft and ask for the missing decision.
+3. **Fix the cause.** For a reproducible code failure, prepare a focused repair, rerun the failing check and get fresh evidence and reviews. For an outage, avoid speculative code changes. Retry only when safe and permitted. Share one attempt and cost budget across repeated alerts, restarts and failed repairs. Escalate instead of starting an endless series of fixes.
+4. **Verify recovery.** Apply the same [delivery permissions](#delivery-permissions) to the repair, including reruns and rollbacks. Verify the failing build or affected environment itself. A passing test deployment cannot close a live incident. Report possible user impact promptly, even while the agent investigates.
 
 ### Application evals
 
@@ -140,4 +165,4 @@ The second case catches a fix that discards valid orders. A reviewer can now see
 
 ## Build order
 
-Start with [one real change in this repository](https://github.com/jesse-merhi/software-factory/issues/2). A rejected submission must make it impossible to advance until a different agent accepts corrected evidence. Stop before merge. Then prove [bug verification](https://github.com/jesse-merhi/software-factory/issues/3), [portability](https://github.com/jesse-merhi/software-factory/issues/4) and [delivery after interruptions](https://github.com/jesse-merhi/software-factory/issues/5). Use the second project to demonstrate [application evals](https://github.com/jesse-merhi/software-factory/issues/9). Use those same paths for [maintenance sweeps](https://github.com/jesse-merhi/software-factory/issues/6) and [experiments](https://github.com/jesse-merhi/software-factory/issues/7).
+Start with [one real change in this repository](https://github.com/jesse-merhi/software-factory/issues/2). A rejected submission must make it impossible to advance until a different agent accepts corrected evidence. Stop before merge. Then prove [bug verification](https://github.com/jesse-merhi/software-factory/issues/3), [portability](https://github.com/jesse-merhi/software-factory/issues/4) and [delivery after interruptions](https://github.com/jesse-merhi/software-factory/issues/5). Prove [automatic repair](https://github.com/jesse-merhi/software-factory/issues/10) with disposable failures. Use the second project to demonstrate [application evals](https://github.com/jesse-merhi/software-factory/issues/9). Use those same paths for [maintenance sweeps](https://github.com/jesse-merhi/software-factory/issues/6) and [experiments](https://github.com/jesse-merhi/software-factory/issues/7).

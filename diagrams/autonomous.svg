@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="572" viewBox="0 0 520 572" role="img" aria-labelledby="title desc">
   <title id="title">How does an agent take an issue through release?</title>
-  <desc id="desc">A lead agent claims eligible work, implements it and explains it. Another agent checks the evidence. Failed reviews return to the lead agent. Merge only when authorized, then verify release.</desc>
+  <desc id="desc">A lead agent claims eligible work, implements it and explains it. Another agent checks the evidence. Failed reviews return to the lead agent. Only a human can initiate production or an action that could reach real users.</desc>
   <rect width="520" height="572" rx="16" fill="#f3f7fa"/>
   <g font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="#142e3e">
     <rect x="16" y="16" width="406" height="74" rx="12" fill="white" stroke="#b3c5ce"/>
@@ -15,16 +15,16 @@
     <text x="254" y="315" font-size="18" fill="#006756">Yes</text>
     <text x="464" y="207" font-size="18" fill="#983b13">No</text>
     <rect x="16" y="330" width="488" height="74" rx="12" fill="#e5edff" stroke="#9cb8f3"/>
-    <text x="260" y="360" font-weight="700">Explain the result and show the proof</text>
-    <text x="260" y="386" font-size="18">Is merging this exact revision authorized?</text>
+    <text x="260" y="360" font-weight="700">Record results and check the target</text>
+    <text x="260" y="386" font-size="18">Is automation allowed, low risk and isolated?</text>
     <rect x="16" y="447" width="234" height="109" rx="12" fill="#d8f4ec"/>
-    <text x="133" y="478" font-weight="700" fill="#006756">Authorized</text>
-    <text x="133" y="508">Merge and verify</text>
-    <text x="133" y="534">the release.</text>
+    <text x="133" y="478" font-weight="700" fill="#006756">Yes</text>
+    <text x="133" y="508">Merge or deploy</text>
+    <text x="133" y="534">to isolated tests.</text>
     <rect x="270" y="447" width="234" height="109" rx="12" fill="#ffebdc"/>
-    <text x="387" y="478" font-weight="700" fill="#983b13">Approval needed</text>
-    <text x="387" y="508">Wait and name</text>
-    <text x="387" y="534">the next decision.</text>
+    <text x="387" y="478" font-weight="700" fill="#983b13">No or unsure</text>
+    <text x="387" y="508">Pause. Only people</text>
+    <text x="387" y="534">start live releases.</text>
   </g>
   <g fill="#496374">
     <path d="M218 90h2v14h5l-6 8-6-8h5z M218 189h2v14h5l-6 8-6-8h5z M218 288h2v31h5l-6 8-6-8h5z"/>
