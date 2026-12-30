@@ -10,13 +10,13 @@ A portable way to take a request from an issue to a verified release. A reader w
 
 ## How the factory works
 
-[Open the full map](factory.svg) and read each row from left to right. Steps 01–04 take a ticket through review. Steps 05–06 cover release and verification. The bottom row shows where repairs and approved improvements return.
+[Open the full map](factory.svg) and read each row from left to right. Requests, existing issues, review comments, support reports, alerts, scheduled checks, failed runs and approved improvements all enter at step 01. The agent checks for a matching ticket before filing one. For example, a support report and a monitoring alert about the same bug belong on one ticket.
 
 During [setup](SPEC.md#delivery-permissions), choose which low-risk changes agents can merge and which isolated test environments they can deploy to. The agent records the evidence without sending routine messages.
 
-**A person must start every production deployment and any action that could reach real users.** This includes a merge that would automatically ship. Unknown destinations block automation.
+After review, **step 05 asks what the merge or deployment will do automatically**. A test site that emails customers still reaches real users. Only a person can start that action or any production deployment, even if the release happens hours after the merge. If the agent cannot tell what will happen, it stops. Step 06 verifies each result.
 
-![Software Factory map. Work enters one tracker. A lead agent implements a change and obtains independent review. The agent records evidence and checks the destination. Approved low-risk work can merge or deploy to isolated tests quietly. A person initiates production and anything that could affect users. Failed builds and releases return to an agent for repair. Continuous improvement runs separately.](factory.svg)
+![Software Factory map. Requests, issue updates, support reports, alerts, failed runs and approved improvements feed one tracker. A lead agent implements a change and obtains independent review. The agent records evidence and checks the destination. Approved low-risk work can merge or deploy to isolated tests quietly. A person initiates production and anything that could affect users. Failed builds and releases return to an agent for repair. Continuous improvement runs separately.](factory.svg)
 
 ## Where do I start?
 

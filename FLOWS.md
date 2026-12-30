@@ -135,11 +135,11 @@ After a correction, [assess the new evidence](#decide-whether-the-proof-is-enoug
 
 **Who decides whether to ship?**
 
-![Record the result and evidence. Trace every action a merge starts. Can the agent start this action? Yes — Merge or deploy to isolated tests. No — Pause and explain. User starts live runs.](diagrams/release.svg)
+![Record the result and evidence. Check what a merge or deployment will do. Can the agent start this action? Yes — Merge or deploy to isolated tests. No — Pause and explain. User starts live runs.](diagrams/release.svg)
 
 **Example.** A reviewed typo fix can merge and deploy quietly to an isolated test site if both actions are enabled. The same fix on a branch that auto-publishes to customers stops before merge. A human must start it. If the destination is unknown, pause and verify it. A higher-risk test deployment can proceed after specific approval and fresh permission checks, provided it remains isolated.
 
-Keep the explanation and evidence with the work. [Contact the user](SPEC.md#when-to-contact-the-user) for risk, impact, requested updates or decisions. Recheck [the route](SPEC.md#delivery-permissions) before each action.
+Keep the explanation and evidence with the work. [Contact the user](SPEC.md#when-to-contact-the-user) for risk, impact, requested updates or decisions. Before each action, [check what it triggers and who can start it](SPEC.md#delivery-permissions).
 
 After merge, [check the release](#check-a-release). If interrupted, [resume from the last confirmed step](#resume-interrupted-work). [All scenarios](#how-the-factory-handles-work)
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="448" viewBox="0 0 520 448" role="img" aria-labelledby="title desc">
   <title id="title">Who decides whether to ship?</title>
-  <desc id="desc">Record the result and evidence. Trace every action a merge starts. Can the agent start this action? Yes — Merge or deploy to isolated tests. No — Pause and explain. User starts live runs.</desc>
+  <desc id="desc">Record the result and evidence. Check what a merge or deployment will do. Can the agent start this action? Yes — Merge or deploy to isolated tests. No — Pause and explain. User starts live runs.</desc>
   <rect width="520" height="448" rx="16" fill="#f3f7fa"/>
   <g fill="#496374">
     <path d="M259 90h2v14h5l-6 8-6-8h5z M259 189h2v14h5l-6 8-6-8h5z"/>
@@ -12,8 +12,8 @@
   <text x="260" y="46" font-weight="700">Record the result and evidence</text>
   <text x="260" y="72" font-size="18" fill="#425867">Show proof, extra work, risks and open items.</text>
   <rect x="16" y="115" width="488" height="74" rx="12" fill="white" stroke="#b3c5ce"/>
-  <text x="260" y="145" font-weight="700">Trace every action a merge starts</text>
-  <text x="260" y="171" font-size="18" fill="#425867">Check reviews, permissions and where it ends.</text>
+  <text x="260" y="145" font-weight="700">Check what a merge or deployment will do</text>
+  <text x="260" y="171" font-size="18" fill="#425867">Could it email customers or go live later?</text>
   <rect x="16" y="214" width="488" height="74" rx="12" fill="#e5edff" stroke="#9cb8f3"/>
   <text x="260" y="244" font-weight="700">Can the agent start this action?</text>
   <text x="260" y="270" font-size="18" fill="#425867">Isolated and allowed. Get approval for higher risk.</text>
