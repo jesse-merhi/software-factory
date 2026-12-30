@@ -1,6 +1,6 @@
 # How the factory handles work
 
-These diagrams describe the [proposed workflows](SPEC.md). Start with [the whole factory](README.md#how-the-factory-works) or pick a situation below. Each question has a path forward and a way to stop or correct the work.
+These diagrams describe the [proposed workflows](SPEC.md). Start with [the whole factory](README.md#how-the-factory-works) or pick a situation below. **AI check** marks a judgment an agent must explain. **Rule** marks a check the workflow can repeat from recorded facts.
 
 - **Set up** · [Onboard a repository](#onboard-a-repository)
 - **Plan work** · [Handle external inputs](#handle-external-inputs) · [Turn a request into issues](#turn-a-request-into-issues) · [File or reuse an issue](#file-or-reuse-an-issue) · [Evaluate an application change](#evaluate-an-application-change)
@@ -107,7 +107,7 @@ Next, [review the evidence](#decide-whether-the-proof-is-enough). [All scenarios
 
 **Did the fix solve the reported problem?**
 
-![Start from the original report. Have a verifier try both versions. Does the fix hold up? Confirmed — Send both results for evidence review. Failed or disputed — Return failed fixes. Resolve disputes.](diagrams/bugs.svg)
+![Start from the original report. Have a verifier try both versions. Did the fix solve the reported problem? Confirmed — Send both results for evidence review. Failed or disputed — Return failed fixes. Resolve disputes.](diagrams/bugs.svg)
 
 If nobody can reproduce the original failure, stay in investigation. After the fix, retrying one request should save one invoice. Two distinct requests must still save two. If results differ, repeat with the author’s steps and resolve the discrepancy. This replay applies even to trivial bugs. Send a confirmed failure back to the author.
 
@@ -117,7 +117,7 @@ Next, [review the evidence](#decide-whether-the-proof-is-enough). [All scenarios
 
 **Can this change go to the maintainer?**
 
-![Reassess risk on the final change. Complete the required reviews. Did all required reviews pass? Accepted — Explain the result to a fresh reader. Rejected — Return findings or gaps to the author.](diagrams/proof.svg)
+![AI check — Assess risk and review the evidence. Rule — Did all required reviews pass? Accepted — Explain the result to a fresh reader. Rejected — Return findings or gaps to the author.](diagrams/proof.svg)
 
 A blocking review finding stops the change even if all stated claims are true. Only a trivial change allowed by policy may skip independent code review. A loaded page cannot prove a link reached the right section. Show the destination. Use screenshots for visible differences, video for a sequence, or requests and stored results for a service.
 
@@ -137,7 +137,7 @@ After a correction, [assess the new evidence](#decide-whether-the-proof-is-enoug
 
 **Who decides whether to ship?**
 
-![Is the change clearly low risk? Stop for a human decision on major, risky or uncertain changes. Check the destination. Only a person starts production or user-facing actions. Agents need permission for isolated actions.](diagrams/release.svg)
+![AI check — Assess risk. Stop for a human decision on major, risky or uncertain changes. Rule — Check the destination and permissions. Only a person starts production or user-facing actions. Agents need permission for isolated actions.](diagrams/release.svg)
 
 **Same branch, different decisions.** A reviewed typo fix can merge quietly on an authorized branch that stops at testing. A new billing system on that branch needs a human decision even if every test passes. So does a one-line fix if the agent is unsure which invoices it will change. The agent leaves the PR open, shows the evidence and explains the concern.
 

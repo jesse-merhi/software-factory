@@ -10,24 +10,26 @@ A portable way to take a request from an issue to a verified release. A reader w
 
 ## How the factory works
 
-[Open the full map](factory.svg) and read each row from left to right. **Triage** turns a request or finding into a new issue or an update to an existing one. A support report and an alert about the same bug belong on one ticket. Triage ends there.
+[Open the full map](factory.svg) and read each row from left to right. In a box marked **AI check**, an agent weighs evidence and records its judgment. At a diamond, the workflow applies a rule to recorded facts. For example, a reviewer judges whether the evidence supports a claim. The workflow checks whether every required reviewer accepted the current revision.
+
+**Triage** turns a request or finding into a new issue or an update to an existing one. A support report and an alert about the same bug belong on one ticket. Triage ends there.
 
 **The tracker** keeps the goal, status, blockers, owner and results. This project uses GitHub Issues. People can also file issues directly.
 
 **Automatic pickup** starts when an issue opens in a project that has enabled it. An agent reads the current issue. If the work is ready and allowed, one agent claims it and starts work. Otherwise, the agent routes new information to the existing owner or records the blocker. Clearing a blocker triggers another check. [See how pickup works](SPEC.md#automatic-issue-pickup).
 
-For a failed build or release, start with the repair steps. Alert the maintainer immediately if users could be affected. Then return to step 01 and reuse the existing ticket and lead agent when available.
+For a failed build or release, start with the repair steps. Alert the maintainer immediately if users could be affected. Then return to triage and reuse the existing ticket and lead agent when available.
 
 During [setup](SPEC.md#delivery-permissions), choose which low-risk changes agents can merge and which isolated test environments they can deploy to. The agent records the evidence without sending routine messages.
 
-After review, **step 05 asks two questions**.
+Before a merge or deployment, the agent and the workflow have different jobs.
 
-1. **Is the change clearly low risk?** The agent stops for a human decision on a major feature, a risky fix or any change it cannot confidently explain. Passing tests alone cannot authorize a merge.
-2. **Could the action reach production or real users?** If so, only a person can start it. This includes a test site that emails customers and a merge that ships hours later. If the destination is unclear, stop.
+- **AI check** — The agent assesses what could break and records the risk. It stops for a human decision on a major feature, a risky fix or any change it cannot confidently explain. Passing tests alone cannot authorize a merge.
+- **Workflow rule** — Check the verified destination and current permissions. Only a person can start an action that reaches production or could affect real users. This includes a test site that emails customers and a merge that ships hours later. If the destination is unclear, stop.
 
-Step 06 verifies each result.
+After each action, the agent verifies the outcome. The workflow tracks which targets still need a result.
 
-![Software Factory map. Requests, issue updates, support reports, alerts, failed runs and approved improvements feed one tracker. Triage saves the issue. Opening it triggers a separate check. One agent claims ready work and gets independent review. Blocked work waits. The agent asks a person about major, risky or uncertain changes, then checks the destination. Approved low-risk work can merge or deploy to isolated tests quietly. A person initiates production and anything that could affect users. Failed builds and releases return to an agent for repair. Continuous improvement runs separately.](factory.svg)
+![Software Factory map. AI check boxes show judgment. Diamonds apply rules to recorded results. Requests, issue updates, support reports, alerts, failed runs and approved improvements feed one tracker. Triage saves the issue. Opening it triggers a separate check. One agent claims ready work and gets independent review. Blocked work waits. The agent asks a person about major, risky or uncertain changes, then checks the destination. Approved low-risk work can merge or deploy to isolated tests quietly. A person initiates production and anything that could affect users. Failed builds and releases return to an agent for repair. Continuous improvement runs separately.](factory.svg)
 
 ## Where do I start?
 

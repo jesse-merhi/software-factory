@@ -8,7 +8,7 @@ The factory must answer those questions for its own repository and for an unrela
 
 ## The contract
 
-**Agents exercise judgment. A durable Effect Workflow controls progress.** An agent can call a change trivial, find a semantic duplicate or decide that an invoice count proves a claim. The workflow records who decided, why, for which revision and with what evidence. It schedules the next required step and refuses to advance if a decision is missing, negative, stale or disputed.
+**Agents exercise judgment. A durable Effect Workflow controls progress.** An agent can call a change trivial, find a semantic duplicate or decide that an invoice count proves a claim. The workflow records who decided, why, for which revision and with what evidence. In the full map, an **AI check** box shows the judgment. A diamond applies a rule to the recorded outcome, such as checking that the current revision has every required approval. The workflow schedules the next required step and refuses to advance if a decision is missing, negative, stale or disputed.
 
 A person, a coding assistant and a personal orchestration agent can submit the same request and inspect the same result. Each can ask for the current state, evidence, blocker, owner and next permitted action without reading chat history. The caller's identity and project policy determine its authority. No particular agent host, model or application language is required.
 

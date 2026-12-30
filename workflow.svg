@@ -24,22 +24,28 @@
   <text x="301" y="165" class="heading">Implement and run required checks</text>
   <text x="301" y="190" class="small">Verify every bug independently on both revisions.</text>
   <path class="route" d="M301 210V240"/>
-  <rect x="30" y="243" width="542" height="76" rx="12" fill="#e5edff" stroke="#9cb8f3"/>
-  <text x="301" y="274" class="heading">Does the whole change qualify as trivial?</text>
-  <text x="301" y="299" class="small">An agent explains the risk. Project policy can veto.</text>
+  <rect x="30" y="243" width="542" height="76" rx="12" fill="#e6f7fc" stroke="#3c91ae"/>
+  <rect x="46" y="255" width="86" height="26" rx="6" fill="#006588"/>
+  <text x="89" y="274" font-size="16" font-weight="700" style="fill:white;font-size:16px" text-anchor="middle">AI check</text>
+  <text x="144" y="275" class="heading" style="text-anchor:start">Is the whole change trivial?</text>
+  <text x="301" y="301" class="small">The agent explains its judgment. Project rules can veto it.</text>
   <path class="route" d="M151 319V493"/>
   <text x="97" y="392" class="tag yes">Yes</text>
   <text x="89" y="414" class="small">Allowed</text>
   <text x="89" y="434" class="small">by policy</text>
   <path class="route" d="M402 319V375"/>
-  <text x="306" y="351" class="tag">No or unsure</text>
-  <rect x="232" y="378" width="340" height="76" rx="12" class="card"/>
-  <text x="402" y="409" class="heading">Independent code review</text>
-  <text x="402" y="434" class="small">Check correctness and simplicity.</text>
+  <text x="306" y="351" class="tag">No, veto or unsure</text>
+  <rect x="232" y="378" width="340" height="76" rx="12" fill="#e6f7fc" stroke="#3c91ae"/>
+  <rect x="248" y="390" width="86" height="26" rx="6" fill="#006588"/>
+  <text x="291" y="409" font-size="16" font-weight="700" style="fill:white;font-size:16px" text-anchor="middle">AI check</text>
+  <text x="346" y="410" class="heading" style="text-anchor:start">Review the code</text>
+  <text x="402" y="436" class="small">Check correctness and simplicity.</text>
   <path class="route" d="M402 454V493"/>
-  <rect x="30" y="496" width="542" height="88" rx="12" fill="#d8f4ec" stroke="#4fae9e" stroke-width="1.5"/>
-  <text x="301" y="532" class="heading">Did all required reviews pass?</text>
-  <text x="301" y="560">A different agent checks the proof for every claim.</text>
+  <rect x="30" y="496" width="542" height="88" rx="12" fill="#f0f5ff" stroke="#9cb8f3"/>
+  <rect x="46" y="508" width="86" height="26" rx="6" fill="#2159b7"/>
+  <text x="89" y="527" font-size="16" font-weight="700" style="fill:white;font-size:16px" text-anchor="middle">Rule</text>
+  <text x="144" y="528" class="heading" style="text-anchor:start">All required reviews accepted?</text>
+  <text x="301" y="554" class="small">Check that a separate agent accepted the evidence for this revision.</text>
   <path d="M572 540H648V467M648 337V172H575" fill="none" stroke="#b6471c" stroke-width="2.3" marker-end="url(#back)"/>
   <text x="648" y="366" class="tag stop">No</text>
   <text x="648" y="393" class="small">Return</text>
@@ -47,9 +53,11 @@
   <text x="648" y="437" class="small">proof gaps</text>
   <path class="route" d="M301 584V629"/>
   <text x="342" y="611" class="tag yes">Yes</text>
-  <rect x="30" y="632" width="542" height="76" rx="12" class="card"/>
-  <text x="301" y="663" class="heading">Major change, risky fix or unsure? Ask first</text>
-  <text x="301" y="688" class="small">Only humans start production or user-facing actions.</text>
+  <rect x="30" y="632" width="542" height="76" rx="12" fill="#e6f7fc" stroke="#3c91ae"/>
+  <rect x="46" y="644" width="86" height="26" rx="6" fill="#006588"/>
+  <text x="89" y="663" font-size="16" font-weight="700" style="fill:white;font-size:16px" text-anchor="middle">AI check</text>
+  <text x="144" y="664" class="heading" style="text-anchor:start">Major change, risky fix or unsure?</text>
+  <text x="301" y="690" class="small">Ask a person. Only people can start production or reach real users.</text>
   <path class="route" d="M301 708V738"/>
   <rect x="30" y="741" width="542" height="46" rx="23" fill="#142e3e"/>
   <text x="301" y="770" class="tag" style="fill:white">Verify the result. Route failures to an agent.</text>
