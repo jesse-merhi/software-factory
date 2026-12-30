@@ -127,9 +127,10 @@
 <rect x="794" y="460" width="310" height="272" rx="22" fill="#ffffff" stroke="#c4d4e0" stroke-width="2"/>
 <g transform="translate(814 476) scale(1.05)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M28 70V61Q28 54 35 54H65Q72 54 72 61V70Z" fill="#77dfc8"/><path d="M50 17V8"/><circle cx="50" cy="6" r="5" fill="#ff985f"/><rect x="9" y="30" width="82" height="18" rx="6" fill="#598ce4"/><rect x="16" y="16" width="68" height="42" rx="13" fill="#e9f4ff"/><rect x="24" y="24" width="52" height="26" rx="9" fill="#203953"/><path d="M37 33v8m26-8v8" stroke-width="5" stroke="#86f4d5"/><path d="M44 65h12M92 9v11m-6-6h12" stroke="#3883d4"/></g>
 <text x="816" y="590" font-size="28" fill="#152e46" font-weight="700">Claim the ticket</text>
-<text x="816" y="625" font-size="23" fill="#324f65">Check access and budget.</text>
-<text x="816" y="653" font-size="23" fill="#324f65">One agent claims the</text>
-<text x="816" y="681" font-size="23" fill="#324f65">issue and records its name.</text>
+<text x="816" y="625" font-size="23" fill="#324f65">Require permission,</text>
+<text x="816" y="653" font-size="23" fill="#324f65">access and budget. Only</text>
+<text x="816" y="681" font-size="23" fill="#324f65">one agent can claim and</text>
+<text x="816" y="709" font-size="23" fill="#324f65">record ownership.</text>
 <rect x="1152" y="460" width="338" height="272" rx="22" fill="#ffffff" stroke="#c4d4e0" stroke-width="2"/>
 <g transform="translate(1172 476) scale(1.05)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="85" height="58" rx="6" fill="#f9fbff"/><path d="M4 21H89V13Q89 7 82 7H11Q4 7 4 14Z" fill="#80aaf5"/><path d="M13 14h1m7 0h1m7 0h1" stroke-width="4"/><path d="m30 32-11 10 11 10m23-20 11 10-11 10M45 30 37 54" stroke="#3668c6" stroke-width="4"/><path d="M70 66 88 27 97 31 78 70 67 74Z" fill="#ffbf66"/><path d="M70 66 78 70M86 33l8 4"/></g>
 <text x="1174" y="590" font-size="28" fill="#152e46" font-weight="700">Build the change</text>
@@ -170,9 +171,10 @@
 <text x="94" y="993" font-size="23" fill="#324f65" font-weight="400">What could break?</text>
 <text x="94" y="1023" font-size="23" fill="#324f65" font-weight="400">Who could be affected?</text>
 <path d="M381 962H474" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#flow)"/>
-<text x="429" y="943" font-size="21" fill="#2159b7" font-weight="700" text-anchor="middle">Low risk</text>
-<path d="M246 1053V1097" fill="none" stroke="#a64217" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#retry)"/>
-<text x="149" y="1083" font-size="21" fill="#a64217" font-weight="700" text-anchor="middle">Risky or unsure</text>
+<text x="429" y="919" font-size="21" fill="#2159b7" font-weight="700" text-anchor="middle">Routine,</text>
+<text x="429" y="945" font-size="21" fill="#2159b7" font-weight="700" text-anchor="middle">low risk</text>
+<path d="M322 1053V1097" fill="none" stroke="#a64217" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#retry)"/>
+<text x="188" y="1083" font-size="21" fill="#a64217" font-weight="700" text-anchor="middle">Major, risky or unsure</text>
 <rect x="72" y="1102" width="465" height="166" rx="18" fill="#fff1e5" stroke="#f2c7a6" stroke-width="2"/>
 <text x="94" y="1139" font-size="27" fill="#a64217" font-weight="700">Stop and ask a person</text>
 <text x="94" y="1171" font-size="22" fill="#152e46">Big feature or risky fix? Explain what</text>
