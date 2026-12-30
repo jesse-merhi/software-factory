@@ -10,7 +10,9 @@ A portable way to take a request from an issue to a verified release. A reader w
 
 ## How the factory works
 
-[Open the full map](factory.svg) and read each row from left to right. Requests, existing issues, review comments, support reports, alerts, scheduled checks, failed runs and approved improvements all enter at step 01. The agent checks for a matching ticket before filing one. For example, a support report and a monitoring alert about the same bug belong on one ticket.
+[Open the full map](factory.svg) and read each row from left to right. Requests, existing issues, review comments, support reports, alerts, scheduled checks and approved improvements enter at step 01. The agent checks for a matching ticket before filing one. For example, a support report and a monitoring alert about the same bug belong on one ticket.
+
+For a failed build or release, start with the repair steps. Alert the maintainer immediately if users could be affected. Then return to step 01 and reuse the existing ticket and lead agent when available.
 
 During [setup](SPEC.md#delivery-permissions), choose which low-risk changes agents can merge and which isolated test environments they can deploy to. The agent records the evidence without sending routine messages.
 
