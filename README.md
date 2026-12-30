@@ -29,7 +29,7 @@ During [setup](SPEC.md#delivery-permissions), choose which minor, low-risk chang
 
 The agent verifies each step and keeps the issue open until every required step passes. A successful test deployment alone cannot confirm a production release.
 
-![Intake handles new requests and direct filings. The triage agent hands ready, permitted work to the delivery agent within the same workflow. After independent review, the agent merges eligible minor, low-risk changes automatically or waits for a person to approve the merge. For production or any action that could reach real users, you approve the exact release. The agent rechecks permissions, executes it once and verifies the result. Keep watching pending runs. If another step is needed after a pass, recheck its destination and permissions. Finish only when every required step has passed. Route failures back to intake.](factory.svg)
+![Intake handles new requests and direct filings. The triage agent hands ready, permitted work to the delivery agent within the same workflow. After independent review, the agent merges eligible minor, low-risk changes automatically or waits for a person to approve the merge. For production or any action that could reach real users, you approve the exact release. The agent rechecks permissions, executes it once and verifies the result. If another step is needed after a pass, recheck its destination and permissions. Finish only when every required step has passed. Route failures back to intake.](factory.svg)
 
 ## Where do I start?
 

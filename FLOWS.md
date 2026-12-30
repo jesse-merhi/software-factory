@@ -193,7 +193,7 @@ After approval, [file or update an issue](#file-or-reuse-an-issue) for [agent pi
 
 **What happens after a merge or deployment?**
 
-![The agent uses approved checks to verify the version and outcome in the intended environment. Keep watching pending runs. If another step is needed after a pass, recheck its destination and permissions. Finish only when every required step has passed. Route failures back to intake.](diagrams/delivery.svg)
+![The agent uses approved checks to verify the version and outcome in the intended environment. If another step is needed after a pass, recheck its destination and permissions. Finish only when every required step has passed. Route failures back to intake.](diagrams/delivery.svg)
 
 The agent uses approved checks and links the evidence for each step to the ticket or PR. Suppose the change passes in staging and the plan also calls for production. The agent keeps the issue open, checks the production risks and permissions, and asks you to approve that release. Once you confirm, the agent deploys and verifies the change in production. If staging is the final required step, the agent finishes there.
 
