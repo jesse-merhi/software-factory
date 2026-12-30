@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2460" height="1900" viewBox="0 0 2460 1900" font-family="Arial, sans-serif" role="img" aria-labelledby="title desc">
 <title id="title">Software Factory · From request to release</title>
-<desc id="desc">Intake enriches direct filings in place and creates or updates tickets for other sources. With automation enabled, one agent takes responsibility at triage. It builds only when the work is ready and permitted. Independent review comes before delivery. For permitted isolated merges, the agent merges minor, low-risk work automatically. For major, risky or uncertain changes, the agent waits for approval and resolution of concerns. Recheck the target and permissions before merging. Only a person can initiate production or anything that could reach users, including a merge that deploys automatically. Verify the result and return failures to intake.</desc>
+<desc id="desc">Intake enriches direct filings in place. One workflow connects a triage agent and a separate delivery agent. The triage agent verifies the issue and records readiness. When allowed, the workflow hands the same issue and evidence to the delivery agent for implementation and testing. After independent review, the delivery agent checks where a merge could lead and which permissions apply. The workflow enforces actual permissions. The agent merges minor, low-risk changes on authorized isolated paths. Major, risky or uncertain work requires approval and resolution of concerns first. Only a person can initiate production or actions that could reach real users. Verify the result and return failures to intake.</desc>
 <defs>
 <marker id="flow" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#2159b7"/></marker>
 <marker id="retry" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#a64217"/></marker>
@@ -129,7 +129,7 @@
 <path d="M553 755H254Q242 755 242 767V865" fill="none" stroke="#006d60" stroke-width="4" stroke-linejoin="round" marker-end="url(#feedback)"/>
 <rect x="553" y="726" width="767" height="56" rx="28" fill="#def5ef" stroke="#a4dacc" stroke-width="2"/>
 <text x="936" y="763" font-size="28" fill="#006d60" font-weight="700" text-anchor="middle">New issues trigger agent triage when enabled</text>
-<text x="450" y="840" font-size="33" fill="#152e46" font-weight="700">Triage, build and review</text>
+<text x="450" y="840" font-size="33" fill="#152e46" font-weight="700">One workflow, two agents</text>
 <g id="triage">
 <rect x="72" y="870" width="534" height="272" rx="22" fill="#e6f7fc" stroke="#3c91ae" stroke-width="2"/>
 <g transform="translate(96 890) scale(1.08)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M28 70V61Q28 54 35 54H65Q72 54 72 61V70Z" fill="#77dfc8"/><path d="M50 17V8"/><circle cx="50" cy="6" r="5" fill="#ff985f"/><rect x="9" y="30" width="82" height="18" rx="6" fill="#598ce4"/><rect x="16" y="16" width="68" height="42" rx="13" fill="#e9f4ff"/><rect x="24" y="24" width="52" height="26" rx="9" fill="#203953"/><path d="M37 33v8m26-8v8" stroke-width="5" stroke="#86f4d5"/><path d="M44 65h12M92 9v11m-6-6h12" stroke="#3883d4"/></g>
@@ -138,16 +138,17 @@
 <path aria-hidden="true" transform="translate(248 897) scale(1.25)" fill="#fff" fill-rule="evenodd" d="M11 7V5a2.3 2.3 0 1 1 2 0v2h4a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4ZM7 13a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0Zm7 0a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0ZM0 12h2v6H0Zm22 0h2v6h-2Z"/>
 <text x="332" y="920" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">AI check</text>
 </g>
-<text x="100" y="1009" font-size="30" fill="#152e46" font-weight="700">One agent owns the issue</text>
-<text x="100" y="1059" font-size="26" fill="#152e46">Is it valid for this project?</text>
+<text x="100" y="1009" font-size="30" fill="#152e46" font-weight="700">Triage agent</text>
+<text x="100" y="1059" font-size="26" fill="#152e46">Is the issue valid for this project?</text>
 <text x="100" y="1099" font-size="26" fill="#152e46">Check evidence and dependencies.</text>
 </g>
 <path d="M606 970H697" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
 <path d="M870 883L1037 970 870 1057 703 970Z" stroke="#6593d5" stroke-width="2.5" fill="#fff"/>
-<text x="870" y="963" font-size="25" fill="#152e46" font-weight="700" text-anchor="middle">Ready and</text>
-<text x="870" y="994" font-size="25" fill="#152e46" font-weight="700" text-anchor="middle">permitted?</text>
+<text x="870" y="963" font-size="25" fill="#152e46" font-weight="700" text-anchor="middle">Marked ready</text>
+<text x="870" y="994" font-size="25" fill="#152e46" font-weight="700" text-anchor="middle">and allowed?</text>
 <path d="M1037 970H1146" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
 <text x="1090" y="949" font-size="23" fill="#2159b7" font-weight="700" text-anchor="middle">Yes</text>
+<text x="1090" y="1006" font-size="22" fill="#2159b7" font-weight="700" text-anchor="middle">Hand off</text>
 <path d="M870 1057V1080" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
 <rect x="651" y="1086" width="438" height="64" rx="15" fill="#fff1e5" stroke="#f2c7a6" stroke-width="2"/>
 <text x="870" y="1112" font-size="22" fill="#a64217" font-weight="700" text-anchor="middle">No · Record why work stopped.</text>
@@ -157,8 +158,8 @@
 <g id="build-and-review">
 <rect x="1152" y="460" width="338" height="272" rx="22" fill="#ffffff" stroke="#c4d4e0" stroke-width="2"/>
 <g transform="translate(1172 476) scale(1.05)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="85" height="58" rx="6" fill="#f9fbff"/><path d="M4 21H89V13Q89 7 82 7H11Q4 7 4 14Z" fill="#80aaf5"/><path d="M13 14h1m7 0h1m7 0h1" stroke-width="4"/><path d="m30 32-11 10 11 10m23-20 11 10-11 10M45 30 37 54" stroke="#3668c6" stroke-width="4"/><path d="M70 66 88 27 97 31 78 70 67 74Z" fill="#ffbf66"/><path d="M70 66 78 70M86 33l8 4"/></g>
-<text x="1174" y="600" font-size="28" fill="#152e46" font-weight="700">Build and test</text>
-<text x="1174" y="646" font-size="23" fill="#324f65">Clean up as you go.</text>
+<text x="1174" y="600" font-size="28" fill="#152e46" font-weight="700">Delivery agent</text>
+<text x="1174" y="646" font-size="23" fill="#324f65">Build, test and clean up.</text>
 <text x="1174" y="678" font-size="23" fill="#324f65">Suggest an eval to</text>
 <text x="1174" y="707" font-size="23" fill="#324f65">compare versions.</text>
 <rect x="1538" y="460" width="404" height="272" rx="22" fill="#e6f7fc" stroke="#3c91ae" stroke-width="2.5"/>
@@ -187,12 +188,18 @@
 <g id="delivery">
 <rect x="40" y="790" width="2320" height="510" rx="28" fill="#ffffff" stroke="#c4d4e0" stroke-width="2"/>
 <text x="310" y="844" font-size="32" fill="#152e46" font-weight="700">Merge or deploy</text>
-<text x="640" y="843" font-size="23" fill="#324f65">Test deployments need separate permission.</text>
+<text x="640" y="843" font-size="23" fill="#324f65">The workflow checks merge and test deployment permissions separately.</text>
 <path d="M246 790V865" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
 <g id="destination">
-<path d="M246 871L409 963 246 1055 83 963Z" stroke="#6593d5" stroke-width="2.5" fill="#fff"/>
-<text x="246" y="955" font-size="25" fill="#152e46" font-weight="700" text-anchor="middle">Target and</text>
-<text x="246" y="986" font-size="25" fill="#152e46" font-weight="700" text-anchor="middle">permissions?</text>
+<rect x="83" y="871" width="326" height="184" rx="20" fill="#e6f7fc" stroke="#3c91ae" stroke-width="2"/>
+<g transform="translate(10 0)">
+<rect x="94" y="889" width="151" height="38" rx="10" fill="#006588"/>
+<path aria-hidden="true" transform="translate(104 893) scale(1.25)" fill="#fff" fill-rule="evenodd" d="M11 7V5a2.3 2.3 0 1 1 2 0v2h4a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4ZM7 13a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0Zm7 0a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0ZM0 12h2v6H0Zm22 0h2v6h-2Z"/>
+<text x="188" y="916" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">AI check</text>
+</g>
+<text x="104" y="968" font-size="27" fill="#152e46" font-weight="700">Check the destination</text>
+<text x="104" y="1006" font-size="23" fill="#152e46">Who could it reach?</text>
+<text x="104" y="1035" font-size="23" fill="#152e46">Which permissions apply?</text>
 <path d="M409 963H574" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
 <text x="492" y="921" font-size="22" fill="#2159b7" font-weight="700" text-anchor="middle">Isolated and</text>
 <text x="492" y="948" font-size="22" fill="#2159b7" font-weight="700" text-anchor="middle">permitted</text>
@@ -235,7 +242,7 @@
 <rect x="1076" y="871" width="369" height="184" rx="20" fill="#def5ef" stroke="#87caba" stroke-width="2"/>
 <g transform="translate(1100 886) scale(0.8)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M28 70V61Q28 54 35 54H65Q72 54 72 61V70Z" fill="#77dfc8"/><path d="M50 17V8"/><circle cx="50" cy="6" r="5" fill="#ff985f"/><rect x="9" y="30" width="82" height="18" rx="6" fill="#598ce4"/><rect x="16" y="16" width="68" height="42" rx="13" fill="#e9f4ff"/><rect x="24" y="24" width="52" height="26" rx="9" fill="#203953"/><path d="M37 33v8m26-8v8" stroke-width="5" stroke="#86f4d5"/><path d="M44 65h12M92 9v11m-6-6h12" stroke="#3883d4"/></g>
 <text x="1196" y="930" font-size="30" fill="#006d60" font-weight="700">Agent merges</text>
-<text x="1100" y="978" font-size="24" fill="#152e46">First recheck the target</text>
+<text x="1100" y="978" font-size="24" fill="#152e46">Recheck the target</text>
 <text x="1100" y="1008" font-size="24" fill="#152e46">and permissions. Stop if</text>
 <text x="1100" y="1038" font-size="24" fill="#152e46">either changed.</text>
 <path d="M1445 963H1501" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>

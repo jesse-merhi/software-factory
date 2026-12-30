@@ -14,22 +14,22 @@ A portable way to take a request from an issue to a verified release. A reader w
 
 **Intake** files new work or adds context to a matching ticket. If you open an issue directly, intake uses that same ticket. Without permission to post, the agent keeps a private draft.
 
-**One agent owns the issue from triage onward.** With automation enabled, the agent checks validity, evidence and dependencies. It records any blocker and resumes when the blocker clears. It builds only when the issue is ready and the project permits the work. [See how pickup works](SPEC.md#automatic-issue-pickup).
+**One workflow connects two agents.** The triage agent checks the issue, gathers evidence and records blockers. When the issue is ready and the project allows work, the workflow hands the same ticket and evidence to a different delivery agent. That agent builds, responds to independent review and verifies the result. [See how the handoff works](SPEC.md#automatic-issue-pickup).
 
-If a failed build or release could affect users, alert the maintainer immediately. Keep the existing ticket and lead agent when possible.
+If a failed build or release could affect users, alert the maintainer immediately. Reuse the ticket and return the repair to its delivery agent when possible.
 
 During [setup](SPEC.md#delivery-permissions), choose which minor, low-risk changes agents can merge and which isolated test environments they can deploy to. The agent records the evidence without sending routine messages.
 
-**Who merges?** For an authorized branch that cannot reach real users, the agent assesses the whole change after review.
+**Who merges?** The delivery agent traces what the merge could trigger and identifies the permissions it needs. The workflow checks those permissions against project policy. On an authorized branch that cannot reach users, the agent assesses the risk of the whole change.
 
 - **Minor and low risk** — The agent merges automatically when project rules allow it.
-- **Major, risky or uncertain** — The agent shows you the risk and evidence. If you approve that revision and the concern is resolved, the agent rechecks permissions and merges. If you decline, it stops.
+- **Major, risky or uncertain** — The agent shows you the risk and evidence. If you approve that revision and the concern is resolved, the delivery agent rechecks the destination and permissions, then merges. If you decline, it stops.
 
 Only a person can start production or any action that could reach real users. This includes a merge that ships hours later and a test site that emails customers. Unknown effects block the action.
 
 After each action, the agent verifies the outcome. The workflow tracks which targets still need a result.
 
-![Intake handles new requests and direct filings. One agent triages the issue and builds only when allowed. After independent review, the agent merges eligible minor, low-risk changes automatically or waits for a person to approve the merge. Live actions require human initiation. Verify results and route failures back to intake.](factory.svg)
+![Intake handles new requests and direct filings. The triage agent hands ready, permitted work to the delivery agent within the same workflow. After independent review, the agent merges eligible minor, low-risk changes automatically or waits for a person to approve the merge. Live actions require human initiation. Verify results and route failures back to intake.](factory.svg)
 
 ## Where do I start?
 

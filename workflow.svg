@@ -17,7 +17,7 @@
   </defs>
   <rect width="728" height="808" rx="18" fill="#f3f7fa"/>
   <rect x="30" y="24" width="542" height="76" rx="12" class="card"/>
-  <text x="301" y="55" class="heading">One owner defines the outcome</text>
+  <text x="301" y="55" class="heading">Delivery agent confirms the scope</text>
   <text x="301" y="80" class="small">Find existing work. Reproduce bugs before editing.</text>
   <path class="route" d="M301 100V131"/>
   <rect x="30" y="134" width="542" height="76" rx="12" class="card"/>

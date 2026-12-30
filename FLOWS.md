@@ -11,9 +11,9 @@ These diagrams describe the [proposed workflows](SPEC.md). Start with [the whole
 
 ## Handle an issue autonomously
 
-When automatic pickup is enabled, one lead agent owns the issue from triage through delivery. It starts implementation only when the issue is ready and the project allows it. Every external action needs permission. If the owner cannot publish a PR, they keep the draft local and explain what is missing.
+With automatic pickup enabled, the triage agent checks the issue. When it is ready and permitted, the workflow hands it to a separate delivery agent. Every external action needs permission. If the owner cannot publish a PR, they keep the draft local and explain what is missing.
 
-![The agent that triages the issue makes the authorized change. Another agent checks the proof. A failed check returns the work for correction. A verified change still needs permission to merge.](diagrams/autonomous.svg)
+![The triage agent hands ready work to the delivery agent. Another agent checks the proof. A failed check returns the work for correction. A verified change still needs permission to merge.](diagrams/autonomous.svg)
 
 Follow the details from [triaging the issue](#check-whether-an-agent-can-start) through [review](#decide-whether-the-proof-is-enough) and [release](#explain-merge-and-verify-release). The [review diagram](workflow.svg) shows exactly what a trivial change can skip.
 
@@ -67,11 +67,11 @@ Next, [check whether work can begin](#check-whether-an-agent-can-start). [All sc
 
 **What happens when someone opens an issue?**
 
-![One lead agent triages the issue. Ready and permitted? The same agent builds. Otherwise, record the reason and stop.](diagrams/claim.svg)
+![The triage agent checks the issue. If ready and permitted, the workflow hands the issue and evidence to a different delivery agent. Otherwise, triage records the reason and stops.](diagrams/claim.svg)
 
-A maintainer opens “Export filtered invoices” directly. With [automatic pickup](SPEC.md#automatic-issue-pickup) enabled, intake adds context to that issue. One agent takes responsibility at triage. The export depends on unfinished date filters, so the agent records the blocker and waits.
+A maintainer opens “Export filtered invoices” directly. With [automatic pickup](SPEC.md#automatic-issue-pickup) enabled, intake adds context to that issue. The triage agent discovers that the export depends on unfinished date filters. It records the blocker and waits.
 
-When the filters are ready, the same agent rechecks the request and starts building if permitted. Even if two agents receive the update, only the recorded lead can proceed. The issue description cannot grant access or override policy.
+When the filters are ready, the triage agent rechecks the request. If work is permitted, the workflow passes the ticket, filter examples and expected export to a delivery agent. That agent builds and tests the export. A repeated notification resumes the same run.
 
 Next, [implement a change](#implement-a-change) or [investigate a bug](#verify-a-bug-fix). [All scenarios](#how-the-factory-handles-work)
 
@@ -137,7 +137,7 @@ After a correction, [assess the new evidence](#decide-whether-the-proof-is-enoug
 
 **Who decides whether to ship?**
 
-![Recheck the target and permissions before merging. Only a person can start an action that could reach users. On an authorized isolated branch, the agent merges a minor, low-risk change automatically or merges after a person approves and concerns are resolved.](diagrams/release.svg)
+![The delivery agent checks where a merge could lead and which permissions apply. The workflow enforces current permissions. Only a person can start an action that could reach users. On an authorized isolated branch, the agent merges minor, low-risk work automatically or merges after approval and resolution of concerns.](diagrams/release.svg)
 
 **Same branch, different decisions.** A reviewed typo fix can merge quietly on an authorized branch that stops at testing. A new billing system on that branch needs a human decision even if every test passes. So does a one-line fix if the agent is unsure which invoices it will change. The agent leaves the PR open, shows the evidence and explains the concern.
 
@@ -193,7 +193,7 @@ After approval, [file or update an issue](#file-or-reuse-an-issue) for [agent pi
 
 ![Find the build or deployment. Verify the intended outcome. Did it work at the intended target? Verified — Record the result. Link the evidence. Failed or pending — Track pending runs. Report failed runs.](diagrams/delivery.svg)
 
-A pending deployment stays under observation. A failed default-branch build or deployment goes through [intake](SPEC.md#shared-issue-tracker). The lead agent [triages the failure and repairs it](SPEC.md#repair-a-failed-build-or-deployment) if authorized. For example, if the latest main build fails after a rename, the agent can fix the reference and repeat the build. Duplicate alerts reuse the same investigation. The fix goes through normal review and delivery checks. A failed production deployment never authorizes a retry or rollback.
+A pending deployment stays under observation. A failed default-branch build or deployment goes through [intake](SPEC.md#shared-issue-tracker). The triage agent checks the failure and hands [authorized repairs](SPEC.md#repair-a-failed-build-or-deployment) to the delivery agent. For example, if the latest main build fails after a rename, the agent can fix the reference and repeat the build. Duplicate alerts reuse the same investigation. The fix goes through normal review and delivery checks. A failed production deployment never authorizes a retry or rollback.
 
 Log quiet recoveries on the ticket. Alert the user promptly about possible impact or a blocker. Follow up with the verified outcome.
 

@@ -33,7 +33,11 @@ A second setup must preserve local choices without duplicating configuration. Us
 
 At setup, show the maintainer the actual path from each branch to each target. Agree on merge and test deployment permissions separately. If a merge starts a deployment, both permissions must be in place before merging. If there is no isolated target, offer a plan to create one, explain what it needs and wait for permission to provision it. Keep test deployment disabled until an isolated run with synthetic data proves where it stops. A merge with no deployment can still qualify separately.
 
-**Check the destination, then assess risk.** After the required reviews pass, the lead agent records what could break, who would be affected, how easily the change could be undone and why the evidence supports its judgment. Consider the whole change, including incidental fixes and review findings. A major feature, a consequential fix or doubt about safety requires a human decision even on an isolated branch. A small patch can be risky. Passing tests and standing permission alone cannot establish low risk.
+**The delivery agent assesses the destination.** After review, it follows the current pipeline, identifies downstream effects and explains which permissions the action needs. Record the target, affected users, supporting evidence and any uncertainty. For example, a test site may still send email to customers.
+
+**The workflow enforces permissions.** Match the action, target and revision to current policy, granted access and required approvals. Agent judgment cannot grant access. Stop on missing, conflicting or uncertain evidence. Before execution, repeat the checks and invalidate any decision affected by a pipeline or permission change.
+
+**Assess the risk.** The delivery agent records what could break, who would be affected, how easily the change could be undone and why the evidence supports its judgment. Consider the whole change, including incidental fixes and review findings. A major feature, a consequential fix or doubt about safety requires a human decision even on an isolated branch. A small patch can be risky. Passing tests and standing permission alone cannot establish low risk.
 
 If the agent is unsure or the project requires a person, record the stop against the PR and leave it unmerged. A restart, another agent or a passing rerun cannot clear that stop. Explain the concern, what was verified, what remains uncertain and the decision needed for this revision, action and target. Wait for an authorized person to respond and resolve the concern before proceeding. A blocking finding still needs correction and fresh review. Approval cannot waive a failed check.
 
@@ -82,21 +86,21 @@ When someone opens a ticket directly, run intake on that ticket before triage. P
 
 ## Automatic issue pickup
 
-**One lead agent takes responsibility when triage starts.** With automation enabled, a tracker event starts or resumes one run for the issue. Complete any missing intake in that run. With automation off, wait for manual action.
+**One issue, one workflow, two agents.** The triage agent owns the assessment. A different delivery agent owns implementation through verification. Independent reviewers still check the work.
 
-1. **Keep one owner.** Read the current ticket. Route updates to its existing owner. For an unowned issue, record one eligible lead before triage. If two agents race, only the recorded lead continues. If the write result is uncertain, read it back before retrying. Never displace an existing assignee.
-2. **Triage the issue.** Check whether the outcome belongs to this project and the evidence still supports it. Check dependencies and overlapping work. For improvements, check that the comparison applies here. For failed runs, verify the current revision and target. Record the verdict and reason against the current request and evidence.
-3. **Route the verdict.** Stop on invalid or stale requests. Link duplicates to the matching ticket and send any new evidence to its owner. Ask for missing information or record the blocker. Mark only valid, actionable work ready.
-4. **Start work only when allowed.** Require an open ticket, a current ready verdict, the same lead, access, permission and budget. The lead proceeds directly to implementation. Ownership alone grants no permission to edit, merge or deploy.
-5. **Resume safely.** Recheck reopened issues, materially changed requests or evidence, and cleared blockers. Invalidate any outdated verdict. Ignore repeat notifications, stale events and the agent’s own intake and status writes. Correlate intake writes to their source so the original filing still triggers one run. After interruptions and at the configured interval, reconcile open issues with active runs and recover missing work without starting a second implementation.
+1. **Start or resume triage.** With automation enabled, use the tracker event to find or start one run for the issue. Complete missing intake in that run. Only one triage agent may assess the current issue at a time. Preserve existing assignees. With automation off, wait for manual action.
+2. **Record the decision.** The triage agent checks the request, evidence, dependencies and overlap. Verify that proposed improvements apply here and that failed runs match the current revision and target. Record the outcome, reason and evidence against the current issue.
+3. **Keep unresolved work in triage.** Stop on invalid or stale requests. Link duplicates to the matching issue and route new evidence to its owner. Ask for missing information or record the blocker. Recheck when a blocker clears. Only valid, actionable work can be marked ready.
+4. **Hand off once.** Require an open ticket, a current ready verdict, permission, access and budget. Record one eligible delivery agent distinct from the triage agent. Only the recorded delivery agent can start implementation. Pass the same ticket, agreed outcome, constraints, evidence and verification criteria within the existing run. If no eligible agent is available, wait. Never displace an existing assignee or let competing workers start a second build.
+5. **Resume safely.** Reuse the recorded handoff after a restart. If its outcome is uncertain, check who accepted before retrying. Match intake writes to the original filing so it triggers exactly one run. Ignore duplicate events, outdated notifications and the workflow’s own follow-up writes. Reopening or materially changing the request or evidence pauses affected work and returns it to triage. Resume with the original delivery agent when cleared. Reconcile open issues with active runs after interruptions and at the configured interval.
 
 ## From request to release
 
-The lead agent can delegate tasks but stays responsible for evidence, handoff and release verification. A human approver can make a required decision without taking ownership of delivery.
+The delivery agent can delegate tasks but stays responsible for evidence, handoff and release verification. A human approver can make a required decision without taking ownership of delivery.
 
 | Step | What people or agents decide | What the workflow enforces |
 | --- | --- | --- |
-| 1. Confirm scope | The lead agent states the expected outcome, preserved behavior, initial risk and rationale. | Find overlapping work. Link nontrivial work to an issue. Escalate conflicting requirements. Uncertainty or a policy veto takes the full review path. |
+| 1. Confirm scope | The delivery agent states the expected outcome, preserved behavior, initial risk and rationale. | Find overlapping work. Link nontrivial work to an issue. Escalate conflicting requirements. Uncertainty or a policy veto takes the full review path. |
 | 2. Investigate | Search existing code, dependencies and analogous interfaces for something to reuse. Choose the smallest credible proof. For a claimed improvement, agree on what “better” means before editing. | Record the reuse decision. Every bug needs a reproduction on the original revision before editing. An unconfirmed report stays in investigation. |
 | 3. Implement | Divide independent work, simplify touched code and keep related interfaces consistent. | Combine all contributions under one owner. Run required checks. Reject new warnings, errors and silent suppressions. Recheck overlap before opening a PR. |
 | 4. Reassess | Explain any incidental fixes, deferrals and changes in scope. | Apply the highest applicable risk to the whole diff, including delegated work. Escalate newly discovered risk. Recompute requirements after every revision. |
@@ -117,14 +121,14 @@ Match the proof to the claim. Use comparable images for visible changes, a recor
 
 ### When to contact the user
 
-The lead agent always records the request, what changed, how it works, proof for each claim, risks, unfinished work and decisions in the ticket or PR. Include delegated and incidental changes. Keep private evidence in its approved location. Update the record after fixes and when the target result is known. If there is no tracker or PR, keep an accessible local record.
+The delivery agent always records the request, what changed, how it works, proof for each claim, risks, unfinished work and decisions in the ticket or PR. Include delegated and incidental changes. Keep private evidence in its approved location. Update the record after fixes and when the target result is known. If there is no tracker or PR, keep an accessible local record.
 
 For routine low-risk work, that record is enough. Send a self-contained update through the agreed channel when the user asked for one, a decision is needed, risk is high or uncertain, users might be affected or recovery is blocked. Name the action needed, version and target. If verification is pending, say what is unknown. Follow up on reported incidents when verified. Do not send a message for every repeat alert.
 
 ### Repair a failed build or deployment
 
 1. **Confirm the failure.** Check the latest default-branch build or deployment against its revision, job and target. Ignore stale events. Reconcile duplicate events and restarts with the current investigation. Pending is not failed.
-2. **Record the failure through [intake](#shared-issue-tracker).** Reuse or reopen a matching ticket when permitted. A new issue or new failure evidence triggers [triage](#automatic-issue-pickup) when enabled. Keep the existing lead or assign one when triage starts. That agent can repair the failure only when the issue is ready and the repair policy allows it.
+2. **Record the failure through [intake](#shared-issue-tracker).** Reuse or reopen a matching ticket when permitted. A new issue or new failure evidence triggers [triage](#automatic-issue-pickup) when enabled. Only hand off a ready repair if the repair policy permits it. Reuse the delivery agent when available.
 3. **Fix the cause.** For a reproducible code failure, prepare a focused repair, rerun the failing check and get fresh evidence and reviews. For an outage, avoid speculative code changes. Retry only when safe and permitted. Share one attempt and cost budget across repeated alerts, restarts and failed repairs. Escalate instead of starting an endless series of fixes.
 4. **Verify recovery.** Apply the same [delivery permissions](#delivery-permissions) to the repair, including reruns and rollbacks. Verify the failing build or affected environment itself. A passing test deployment cannot close a live incident. Report possible user impact promptly, even while the agent investigates.
 
@@ -144,7 +148,7 @@ A required outcome stays open if the comparison is missing, inconclusive or viol
 
 ### When work stops or changes
 
-Persist the issue or request, owner, target, revision, policy version, required steps, decisions, evidence references, attempts and pending actions. The same recorded inputs and judgments must produce the same next step. A fresh model call may reach a different judgment. Preserve that disagreement for resolution.
+Persist the issue or request, triage agent, delivery agent, handoff status, target, revision, policy version, required steps, decisions, evidence references, attempts and pending actions. The same recorded inputs and judgments must produce the same next step. A fresh model call may reach a different judgment. Preserve that disagreement for resolution.
 
 - On restart, resume from confirmed progress. Reconcile an uncertain external action against its destination before retrying. Repeated events must never create duplicate PRs, issues, merges or notifications.
 - Invalidate affected results when inputs change. Never carry an old acceptance onto a new revision. Reuse underlying observations only when their inputs still match. Obtain a current verdict.

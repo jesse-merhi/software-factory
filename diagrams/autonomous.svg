@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="572" viewBox="0 0 520 572" role="img" aria-labelledby="title desc">
   <title id="title">How does an agent take an issue through release?</title>
-  <desc id="desc">One lead agent triages the issue and builds when permitted. Another agent checks the evidence. Failed reviews return to the lead agent. Major, risky or uncertain changes need a human decision. Only a human can initiate production or an action that could reach real users.</desc>
+  <desc id="desc">The triage agent hands ready, permitted work to the delivery agent. Another agent checks the evidence. Failed reviews return to the delivery agent. Major, risky or uncertain changes need a human decision. Only a human can initiate production or an action that could reach real users.</desc>
   <rect width="520" height="572" rx="16" fill="#f3f7fa"/>
   <g font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="#142e3e">
     <rect x="16" y="16" width="406" height="74" rx="12" fill="white" stroke="#b3c5ce"/>
-    <text x="219" y="46" font-weight="700">One agent owns the issue at triage</text>
-    <text x="219" y="72" font-size="18">Build only if ready and permitted.</text>
+    <text x="219" y="46" font-weight="700">Triage agent checks the issue</text>
+    <text x="219" y="72" font-size="18">Hand off only if ready and permitted.</text>
     <rect x="16" y="115" width="406" height="74" rx="12" fill="white" stroke="#b3c5ce"/>
-    <text x="219" y="145" font-weight="700">Make the change</text>
+    <text x="219" y="145" font-weight="700">Delivery agent builds and tests</text>
     <text x="219" y="171" font-size="18">Reproduce bugs first. Run required checks.</text>
     <rect x="16" y="214" width="406" height="74" rx="12" fill="#f0f5ff" stroke="#9cb8f3"/>
   <rect x="30" y="225" width="86" height="26" rx="6" fill="#2159b7"/>
