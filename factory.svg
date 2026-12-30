@@ -177,16 +177,19 @@
 <text x="94" y="1225" font-size="22" fill="#152e46">Ask for approval of this exact action.</text>
 <text x="94" y="1252" font-size="22" fill="#152e46">Stop if declined. New code returns to 03.</text>
 <path d="M422 1102V1028Q422 1015 435 1015H565" fill="none" stroke="#006d60" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#feedback)"/>
-<text x="502" y="1048" font-size="22" fill="#006d60" font-weight="700" text-anchor="middle">Approved</text>
+<text x="526" y="1065" font-size="22" fill="#006d60" font-weight="700" text-anchor="middle">Concern resolved</text>
+<text x="526" y="1091" font-size="22" fill="#006d60" font-weight="700" text-anchor="middle">and approved</text>
 <path d="M636 871 L793 962 636 1053 479 962Z" stroke="#6593d5" stroke-width="2.5" fill="#ffffff"/>
 <text x="636" y="956" font-size="24" fill="#152e46" font-weight="700" text-anchor="middle">Could it go live</text>
 <text x="636" y="984" font-size="24" fill="#152e46" font-weight="700" text-anchor="middle">or reach users?</text>
 <path d="M636 871V861Q636 854 646 854H804" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#flow)"/>
 <text x="723" y="884" font-size="22" fill="#2159b7" font-weight="700" text-anchor="middle">Yes</text>
-<path d="M718 1006V1026Q718 1038 730 1038H804" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#flow)"/>
-<text x="762" y="1024" font-size="22" fill="#2159b7" font-weight="700" text-anchor="middle">No</text>
+<path d="M665 1036V1075Q665 1087 677 1087H804" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="738" y="1048" font-size="22" fill="#2159b7" font-weight="700" text-anchor="middle">No, with</text>
+<text x="738" y="1074" font-size="22" fill="#2159b7" font-weight="700" text-anchor="middle">permission</text>
 <path d="M636 1053V1183Q636 1195 648 1195H804" fill="none" stroke="#a64217" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#retry)"/>
-<text x="720" y="1177" font-size="22" fill="#a64217" font-weight="700" text-anchor="middle">Unclear</text>
+<text x="721" y="1147" font-size="22" fill="#a64217" font-weight="700" text-anchor="middle">Unclear or</text>
+<text x="721" y="1175" font-size="22" fill="#a64217" font-weight="700" text-anchor="middle">not allowed</text>
 <rect x="809" y="813" width="618" height="137" rx="18" fill="#f2edfe" stroke="#d4c8f0" stroke-width="2"/>
 <g transform="translate(826 848) scale(0.84)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 68Q11 40 39 40T67 68Z" fill="#c1adfa"/><circle cx="39" cy="23" r="18" fill="#ffcc99"/><path d="M20 23Q16 0 39 3Q58 3 58 25Q49 22 45 12Q35 23 20 23Z" fill="#253a57"/><path d="M57 35l17-6 17 6v12q0 15-17 23Q57 62 57 47Z" fill="#fff"/><path d="m66 48 6 6 11-12" stroke="#7043ab" stroke-width="4"/></g>
 <text x="927" y="850" font-size="24" fill="#644696" font-weight="700">A person · Production or real users</text>
