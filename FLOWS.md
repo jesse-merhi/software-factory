@@ -167,7 +167,7 @@ Next, [file or reuse an issue](#file-or-reuse-an-issue). [All scenarios](#how-th
 
 A check for duplicate invoices should catch a retry that creates a second invoice and allow two distinct orders. Measure the cost and missed cases. Propose retiring checks that no longer help. Keep judgment with a reviewer when a reliable rule is unavailable.
 
-For broader proposals, [compare the alternatives](#test-an-idea-from-research). [All scenarios](#how-the-factory-handles-work)
+Once approved, [file or reuse an issue](#file-or-reuse-an-issue) for [agent pickup](#check-whether-an-agent-can-start). For broader proposals, [compare the alternatives](#test-an-idea-from-research). [All scenarios](#how-the-factory-handles-work)
 
 ## Test an idea from research
 
