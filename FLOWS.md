@@ -109,7 +109,7 @@ Next, [review the evidence](#decide-whether-the-proof-is-enough). [All scenarios
 
 ![Start from the original report. Have a verifier try both versions. Did the fix solve the reported problem? Confirmed — Send both results for evidence review. Failed or disputed — Return failed fixes. Resolve disputes.](diagrams/bugs.svg)
 
-If nobody can reproduce the original failure, stay in investigation. After the fix, retrying one request should save one invoice. Two distinct requests must still save two. If results differ, repeat with the author’s steps and resolve the discrepancy. This replay applies even to trivial bugs. Send a confirmed failure back to the author.
+If nobody can reproduce the original failure, stay in investigation. After the fix, retrying one request should save one invoice. Two distinct requests must still save two. If results differ, repeat with the author’s steps and resolve the discrepancy. This replay applies even to trivial bugs. Send a confirmed failure to the current implementation owner.
 
 Next, [review the evidence](#decide-whether-the-proof-is-enough). [All scenarios](#how-the-factory-handles-work)
 
