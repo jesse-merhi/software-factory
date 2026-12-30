@@ -122,7 +122,7 @@
     <text x="562.5" y="1191" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">04</text>
     <text x="599" y="1192" font-size="26" fill="#152e42" font-weight="700">Another agent checks the work</text>
     <text x="540" y="1232" font-size="22" fill="#152e42">Compare the results with the request.</text>
-    <text x="540" y="1262" font-size="22" fill="#152e42">Check what else could break.</text>
+    <text x="540" y="1262" font-size="22" fill="#152e42">Check risks and settle disagreements.</text>
     <text x="540" y="1292" font-size="22" fill="#152e42">Every required review must pass.</text>
     <rect x="64" y="1148" width="394" height="397" rx="18" fill="#ffffff"/>
     <path transform="translate(88 1170)" d="M4 12l5 5L20 6" fill="none" stroke="#2157be" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -197,8 +197,8 @@
     <path d="M358 1912h42" fill="none" stroke="#006d61" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#learn)"/>
     <path transform="translate(438 1899)" d="M8 2h8m-6 0v7L3 21h18L14 9V2M7 15h10" fill="none" stroke="#006d61" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="476" y="1919" font-size="25" fill="#006d61" font-weight="700">Test the idea</text>
-    <text x="438" y="1958" font-size="21" fill="#152e42">Try the same tasks with and</text>
-    <text x="438" y="1987" font-size="21" fill="#152e42">without it in two projects.</text>
+    <text x="438" y="1958" font-size="21" fill="#152e42">Run the same tasks with and</text>
+    <text x="438" y="1987" font-size="21" fill="#152e42">without it in two languages.</text>
     <text x="438" y="2016" font-size="21" fill="#152e42">Include hidden bugs.</text>
     <path d="M716 1912h42" fill="none" stroke="#006d61" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#learn)"/>
     <path transform="translate(789 1899)" d="M1 12Q12-5 23 12 12 29 1 12M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0" fill="none" stroke="#006d61" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
