@@ -183,8 +183,10 @@ For an approved change, [create or reuse an issue](#file-or-reuse-an-issue) for 
 
 **What if the change merged but users still see the problem?**
 
-![Locate the merged revision. Verify the intended outcome. Did the change reach users and work? Verified — Report the result. Close out the work. Failed or unknown — Keep the owner. Recover or escalate.](diagrams/delivery.svg)
+![Locate the merged revision. Verify the intended outcome. Did the change reach users and work? Verified — Tell the user. Share the evidence. Failed or unknown — Notify the user. Keep the lead agent.](diagrams/delivery.svg)
 
-A deployment can fail after merge. If the change has not reached its target, keep tracking it. If a customer still gets a duplicate invoice, check for a recurrence. Investigate with approved observations and reproduce outside production. Obtain permission before any recovery action that requires it.
+The lead agent reports the result to the user. If a deployment is still pending, say what remains unknown and keep tracking it. If it fails, explain the impact and next action. Send the failure back to [incoming work](#handle-external-inputs) with the same agent and ticket. Reopen the ticket if needed and permitted. Verify recovery and tell the user what worked.
+
+A release can succeed while the original bug persists. If a customer still gets a duplicate invoice, check for a recurrence. Investigate with approved observations and reproduce outside production. Obtain permission before any recovery action that requires it.
 
 If the symptom returns, [investigate the signal](#find-problems-proactively). [All scenarios](#how-the-factory-handles-work)

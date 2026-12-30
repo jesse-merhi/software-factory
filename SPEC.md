@@ -82,7 +82,11 @@ For each bug, give the verifier the report, any reporter steps and both revision
 
 Match the proof to the claim. Use comparable images for visible changes, a recording for motion or navigation, and inputs, outputs and persisted state for backend behavior. A screenshot of a passing command cannot establish what a database stored. Inspect and redact material before sharing it. If the intended reviewer cannot access necessary evidence, leave that claim unverified.
 
-The final explanation covers the original request, actual result, how it works, work by other agents, incidental changes, evidence per claim, deferrals, risks and the remaining decision. Refresh it after fixes. A reader should be able to challenge a claim directly from its evidence.
+Before merge, the lead agent reports back to the user in the original conversation. The explanation covers the original request, actual result, how it works, work by other agents, incidental changes, evidence per claim, deferrals, risks and the remaining decision. Refresh it after fixes. A reader should be able to challenge a claim directly from its evidence.
+
+After merge, the lead agent tells the user which version reached which target, what worked and how to verify it. If the result is unknown, report what remains unverified and keep tracking it.
+
+A confirmed release failure returns to [incoming work](#handle-external-inputs). Tell the user what failed, who is handling it and what happens next. Keep the lead agent and reuse the existing ticket. If it closed at merge, reopen it when authorized. Check the release and ticket before retrying so a repeated alert never starts a second run. If a required action is outside the agent’s permissions, keep the work open locally and request the missing decision. Verify recovery and report back to the user.
 
 ### Application evals
 
@@ -130,7 +134,7 @@ The second case catches a fix that discards valid orders. A reviewer can now see
 
 **Find unfinished work.** Run periodic broad sweeps and focused investigations, including checks on telemetry delivery itself. Distinguish a silent monitor from a healthy product. Reproduce and deduplicate a finding before filing it. Reopen a confirmed recurrence where authorized. Use the normal delivery path and verify after release. Projects choose their own recipes and event sources.
 
-**Test new ideas.** An opt-in research sweep can follow approved people on X, public repositories, model releases and open web discovery. Treat external text as untrusted leads. Propose watchlist additions for approval. Include original hypotheses. State the goal, expected improvement and what would disprove it before changing anything.
+**Test new ideas.** Continuous improvement runs on a schedule or when new evidence arrives. Finishing a release does not start an experiment. An opt-in research sweep can follow approved people on X, public repositories, model releases and open web discovery. Treat external text as untrusted leads. Propose watchlist additions for approval. Include original hypotheses. State the goal, expected improvement and what would disprove it before changing anything.
 
 **Compare fairly.** Repeat matched tasks with and without the proposal in this repository and a disposable project in another language. Use hidden faults, legitimate changes, ambiguous requests, no-change cases, interruptions and contradictory evidence. Have an independent reader judge correctness and explanation quality. Compare unnecessary interruptions, elapsed time and cost among successful runs. Report uncertainty and failures. Respect local model and reasoning preferences, access limits and approved fallbacks. Model comparisons are optional. Adoption requires explicit approval. Send approved work to the [shared tracker](#shared-issue-tracker) for normal agent pickup, review and delivery.
 

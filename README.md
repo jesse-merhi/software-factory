@@ -10,9 +10,9 @@ A portable way to take a request from an issue to a verified release. A reader w
 
 ## How the factory works
 
-[Open the full map](factory.svg) and zoom in to follow the numbered path down the middle. The sides show what feeds each step and what happens when work stops. Repository setup runs separately. The green loop sends approved improvements to the [shared issue tracker](SPEC.md#shared-issue-tracker) for a lead agent to pick up.
+[Open the full map](factory.svg) and zoom in to follow the numbered path down the middle. The lead agent explains the change before merge and reports the release result to the user. Follow the orange arrow on the right to see how a failed release returns to incoming work. Setup and continuous improvement run separately. The green loop sends approved improvements to the [shared issue tracker](SPEC.md#shared-issue-tracker).
 
-![Software Factory map. Requests, events and sweeps enter triage. Authorized workflows file or update tickets in the shared tracker. A lead agent claims eligible work, builds the change and gathers proof. Another agent can reject insufficient proof. Approval precedes merge and release verification. Approved improvements return to the tracker.](factory.svg)
+![Software Factory map. Requests, events and sweeps enter triage. Authorized workflows file or update tickets in the shared tracker. A lead agent claims eligible work, builds the change and gathers proof. Required reviews must pass before the agent presents the change to the user. After an authorized merge, the agent checks the release and reports the outcome. Failures go back to incoming work with the same lead. Approved improvements return to the tracker separately.](factory.svg)
 
 ## Where do I start?
 
