@@ -12,24 +12,24 @@ A portable way to take a request from an issue to a verified release. A reader w
 
 [Open the full map](factory.svg) and follow the arrows into the shared issue tracker. A white robot on a blue **AI check** badge means an agent weighs the evidence and explains its judgment. A purple person marks a handoff to a human. At a diamond, the workflow applies a rule to recorded facts. For example, a reviewer judges whether the evidence supports a claim. The workflow checks whether every required reviewer accepted the current revision.
 
-**Intake** brings requests, reports, approved improvements and failed runs into the project’s tracker. Update a matching issue or open a new one. Without permission to publish, keep a private draft. People can also open issues directly.
+**Intake** files new work or adds context to a matching ticket. If you open an issue directly, intake uses that same ticket. Without permission to post, the agent keeps a private draft.
 
-**Triage starts when an issue opens.** With automation enabled, the tracker event starts a triage agent regardless of who filed the issue. The agent checks validity, evidence and dependencies. It records the reason if work cannot start.
-
-**Pickup** is a separate step. Only one agent can claim a ready, permitted issue. New evidence goes to the existing owner. [See how triage and pickup work](SPEC.md#automatic-issue-pickup).
+**One agent owns the issue from triage onward.** With automation enabled, the agent checks validity, evidence and dependencies. It records any blocker and resumes when the blocker clears. It builds only when the issue is ready and the project permits the work. [See how pickup works](SPEC.md#automatic-issue-pickup).
 
 If a failed build or release could affect users, alert the maintainer immediately. Keep the existing ticket and lead agent when possible.
 
 During [setup](SPEC.md#delivery-permissions), choose which low-risk changes agents can merge and which isolated test environments they can deploy to. The agent records the evidence without sending routine messages.
 
-Before a merge or deployment, the agent and the workflow have different jobs.
+**Who merges?** For an authorized branch that cannot reach real users, the agent assesses the whole change after review.
 
-- **AI check** — The agent assesses what could break and records the risk. It stops for a human decision on a major feature, a risky fix or any change it cannot confidently explain. Passing tests alone cannot authorize a merge.
-- **Workflow rule** — Check the verified destination and current permissions. Only a person can start an action that reaches production or could affect real users. This includes a test site that emails customers and a merge that ships hours later. If the destination is unclear, stop.
+- **Low risk** — The agent merges automatically when project rules allow it.
+- **Major, risky or uncertain** — The agent shows you the risk and evidence. If you approve that revision and the concern is resolved, the agent rechecks permissions and merges. If you decline, it stops.
+
+Only a person can start production or any action that could reach real users. This includes a merge that ships hours later and a test site that emails customers. Unknown effects block the action.
 
 After each action, the agent verifies the outcome. The workflow tracks which targets still need a result.
 
-![Software Factory map. AI check boxes show judgment. Diamonds apply rules to recorded results. Intake and direct filing feed the shared issue tracker. With automation enabled, a new issue starts a triage agent. It checks validity and readiness before anyone claims the issue. One agent claims ready work and gets independent review. Blocked work waits. The agent asks a person about major, risky or uncertain changes, then checks the destination. Approved low-risk work can merge or deploy to isolated tests quietly. A person initiates production and anything that could affect users. Failed builds and releases return to an agent for repair. Continuous improvement runs separately.](factory.svg)
+![Intake handles new requests and direct filings. One agent triages the issue and builds only when allowed. After independent review, the agent merges eligible low-risk changes automatically or waits for a person to approve the merge. Live actions require human initiation. Verify results and route failures back to intake.](factory.svg)
 
 ## Where do I start?
 

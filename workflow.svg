@@ -61,8 +61,8 @@
   <text x="111" y="663" font-size="16" font-weight="700" style="fill:white;font-size:16px" text-anchor="middle">AI check</text>
   <text x="164" y="664" class="heading" style="text-anchor:start">Major change, risky fix or unsure?</text>
 <g aria-hidden="true" transform="translate(66 671) scale(0.958333)"><circle cx="12" cy="12" r="12" fill="#6944a6"/><path fill="#fff" d="M8 8.2a4 4 0 1 1 8 0 4 4 0 1 1-8 0ZM5 18.6c.4-3.2 3.2-5.1 7-5.1s6.6 1.9 7 5.1a10 10 0 0 1-14 0Z"/></g>
-  <text x="319" y="690" class="small">Ask a person. Only people can start live or user-facing actions.</text>
+  <text x="319" y="690" class="small">Get approval first. Only people start live actions.</text>
   <path class="route" d="M301 708V738"/>
   <rect x="30" y="741" width="542" height="46" rx="23" fill="#142e3e"/>
-  <text x="301" y="770" class="tag" style="fill:white">Verify the result. Route failures to an agent.</text>
+  <text x="301" y="770" class="tag" style="fill:white">Agent merges if permitted, then verifies the result.</text>
 </svg>
