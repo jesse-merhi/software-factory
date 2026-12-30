@@ -10,7 +10,7 @@ A portable way to take a request from an issue to a verified release. A reader w
 
 ## How the factory works
 
-[Open the full map](factory.svg) and read each row from left to right. A robot marks an **AI check** where an agent weighs the evidence and explains its judgment. A purple person marks a handoff to a human. At a diamond, the workflow applies a rule to recorded facts. For example, a reviewer judges whether the evidence supports a claim. The workflow checks whether every required reviewer accepted the current revision.
+[Open the full map](factory.svg) and read each row from left to right. A white robot on a blue **AI check** badge means an agent weighs the evidence and explains its judgment. A purple person marks a handoff to a human. At a diamond, the workflow applies a rule to recorded facts. For example, a reviewer judges whether the evidence supports a claim. The workflow checks whether every required reviewer accepted the current revision.
 
 **Triage** turns a request or finding into a new issue or an update to an existing one. A support report and an alert about the same bug belong on one ticket. Triage ends there.
 

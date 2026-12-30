@@ -1,6 +1,6 @@
 # How the factory handles work
 
-These diagrams describe the [proposed workflows](SPEC.md). Start with [the whole factory](README.md#how-the-factory-works) or pick a situation below. A robot marks an **AI check** where an agent weighs the evidence and explains its judgment. A purple person marks a handoff to a human. **Rule** marks a check the workflow can repeat from recorded facts.
+These diagrams describe the [proposed workflows](SPEC.md). Start with [the whole factory](README.md#how-the-factory-works) or pick a situation below. A white robot on a blue **AI check** badge means an agent weighs the evidence and explains its judgment. A purple person marks a handoff to a human. **Rule** marks a check the workflow can repeat from recorded facts.
 
 - **Set up** · [Onboard a repository](#onboard-a-repository)
 - **Plan work** · [Handle external inputs](#handle-external-inputs) · [Turn a request into issues](#turn-a-request-into-issues) · [File or reuse an issue](#file-or-reuse-an-issue) · [Evaluate an application change](#evaluate-an-application-change)
