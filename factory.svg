@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2460" height="1900" viewBox="0 0 2460 1900" font-family="Arial, sans-serif" role="img" aria-labelledby="title desc">
 <title id="title">Software Factory · From request to release</title>
-<desc id="desc">Intake enriches direct filings in place. One workflow connects a triage agent and a separate delivery agent. The triage agent verifies the issue and records readiness. When allowed, the workflow hands the same issue and evidence to the delivery agent for implementation and testing. After independent review, the delivery agent checks where a merge could lead and which permissions apply. If the destination is unclear or access is denied, the agent pauses and asks a person. The workflow rechecks permissions before proceeding. The agent merges minor, low-risk changes on authorized isolated paths. Major, risky or uncertain work requires approval and resolution of concerns first. For production or any action that could reach real users, you approve the exact release. The agent rechecks permissions, executes it once and verifies the result. If another deployment is required, such as production after staging, recheck the destination and permissions first. Finish only when every required step has passed. Route failures back to intake.</desc>
+<desc id="desc">Intake enriches direct filings in place. One workflow connects a triage agent and a separate delivery agent. The triage agent verifies the issue and records readiness. When allowed, the workflow hands the same issue and evidence to the delivery agent for implementation and testing. After independent review, the delivery agent checks where a merge could lead and which permissions apply. The workflow rechecks permissions before proceeding. The agent merges minor, low-risk changes on authorized isolated paths. Major, risky or uncertain work requires approval and resolution of concerns first. For production or any action that could reach real users, you approve the exact release. The agent rechecks permissions, executes it once and verifies the result. Save the evidence and finish on success. Route failures back to intake.</desc>
 <defs>
 <marker id="flow" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#2159b7"/></marker>
 <marker id="retry" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#a64217"/></marker>
@@ -178,18 +178,16 @@
 <text x="2156" y="618" font-size="24" fill="#152e46" font-weight="700" text-anchor="middle">reviews passed?</text>
 <path d="M2156 508V452Q2156 441 2145 441H1332Q1321 441 1321 452V455" fill="none" stroke="#a64217" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#retry)"/>
 <text x="1240" y="425" font-size="23" fill="#a64217" font-weight="700">No · Up to two retries, then one by a fresh agent.</text>
-<g aria-hidden="true" transform="translate(1830 398) scale(1.41667)"><circle cx="12" cy="12" r="12" fill="#6944a6"/><path fill="#fff" d="M8 8.2a4 4 0 1 1 8 0 4 4 0 1 1-8 0ZM5 18.6c.4-3.2 3.2-5.1 7-5.1s6.6 1.9 7 5.1a10 10 0 0 1-14 0Z"/></g>
-<text x="1875" y="425" font-size="23" fill="#a64217" font-weight="700">Still blocked? Ask a person.</text>
-<path d="M2156 684V782Q2156 794 2144 794H392Q380 794 380 806V820" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M2156 684V782Q2156 794 2144 794H258Q246 794 246 806V820" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linejoin="round"/>
 <text x="2200" y="729" font-size="24" fill="#2159b7" font-weight="700" text-anchor="middle">Yes</text>
 </g>
 </g>
 <g transform="translate(0 440)">
 <g id="delivery">
 <rect x="40" y="790" width="2320" height="510" rx="28" fill="#ffffff" stroke="#c4d4e0" stroke-width="2"/>
-<text x="428" y="844" font-size="32" fill="#152e46" font-weight="700">Merge or deploy</text>
-<text x="739" y="843" font-size="23" fill="#324f65">The workflow checks merge and test deployment permissions separately.</text>
-<path d="M380 790V865" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="310" y="844" font-size="32" fill="#152e46" font-weight="700">Merge or deploy</text>
+<text x="640" y="843" font-size="23" fill="#324f65">The workflow checks merge and test deployment permissions separately.</text>
+<path d="M246 790V865" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
 <g id="destination">
 <rect x="83" y="871" width="326" height="184" rx="20" fill="#e6f7fc" stroke="#3c91ae" stroke-width="2"/>
 <g transform="translate(10 0)">
@@ -203,11 +201,6 @@
 <path d="M409 963H574" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
 <text x="492" y="921" font-size="22" fill="#2159b7" font-weight="700" text-anchor="middle">Isolated and</text>
 <text x="492" y="948" font-size="22" fill="#2159b7" font-weight="700" text-anchor="middle">permitted</text>
-<path d="M83 963H76Q58 963 58 945V850Q58 834 74 834H82" fill="none" stroke="#a64217" stroke-width="3" stroke-linejoin="round" marker-end="url(#retry)"/>
-<rect x="86" y="801" width="268" height="60" rx="13" fill="#f2edfe" stroke="#d4c8f0" stroke-width="2"/>
-<g aria-hidden="true" transform="translate(99 819) scale(1.41667)"><circle cx="12" cy="12" r="12" fill="#6944a6"/><path fill="#fff" d="M8 8.2a4 4 0 1 1 8 0 4 4 0 1 1-8 0ZM5 18.6c.4-3.2 3.2-5.1 7-5.1s6.6 1.9 7 5.1a10 10 0 0 1-14 0Z"/></g>
-<text x="145" y="826" font-size="20" fill="#644696" font-weight="700">Unclear or blocked?</text>
-<text x="145" y="851" font-size="20" fill="#644696" font-weight="700">Ask a person.</text>
 <path d="M246 1055V1114" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
 <text x="267" y="1094" font-size="22" fill="#2159b7" font-weight="700">Production or real users, now or later</text>
 <rect x="75" y="1120" width="465" height="54" rx="15" fill="#f2edfe" stroke="#d4c8f0" stroke-width="2"/>
@@ -246,8 +239,8 @@
 <g transform="translate(1100 886) scale(0.8)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M28 70V61Q28 54 35 54H65Q72 54 72 61V70Z" fill="#77dfc8"/><path d="M50 17V8"/><circle cx="50" cy="6" r="5" fill="#ff985f"/><rect x="9" y="30" width="82" height="18" rx="6" fill="#598ce4"/><rect x="16" y="16" width="68" height="42" rx="13" fill="#e9f4ff"/><rect x="24" y="24" width="52" height="26" rx="9" fill="#203953"/><path d="M37 33v8m26-8v8" stroke-width="5" stroke="#86f4d5"/><path d="M44 65h12M92 9v11m-6-6h12" stroke="#3883d4"/></g>
 <text x="1196" y="930" font-size="30" fill="#006d60" font-weight="700">Agent merges</text>
 <text x="1100" y="978" font-size="24" fill="#152e46">Recheck the target</text>
-<text x="1100" y="1008" font-size="24" fill="#152e46">and permissions. Ask</text>
-<text x="1100" y="1038" font-size="24" fill="#152e46">a person if either changed.</text>
+<text x="1100" y="1008" font-size="24" fill="#152e46">and permissions before</text>
+<text x="1100" y="1038" font-size="24" fill="#152e46">merging this revision.</text>
 <path d="M1445 963H1501" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
 </g>
 <rect x="1507" y="898" width="280" height="280" rx="22" fill="#e6f7fc" stroke="#3c91ae" stroke-width="2.5"/>
@@ -258,30 +251,22 @@
 <text x="1529" y="1028" font-size="28" fill="#152e46" font-weight="700">Verify the result</text>
 <text x="1529" y="1075" font-size="23" fill="#324f65">Did this version work</text>
 <text x="1529" y="1108" font-size="23" fill="#324f65">at the intended target?</text>
-<path d="M1787 946H1821Q1837 946 1837 930V901Q1837 885 1853 885H1880" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#flow)"/>
-<path d="M1787 1045H1880" fill="none" stroke="#006d60" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#feedback)"/>
-<path d="M1787 1144H1821Q1837 1144 1837 1160V1189Q1837 1205 1853 1205H1880" fill="none" stroke="#a64217" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#retry)"/>
-<g transform="translate(1886 835)">
-<rect width="442" height="100" rx="18" fill="#e1ecff"/>
-<g transform="translate(24 31)" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 13L12 2L23 13M12 2V23Q12 33 22 33H36"/></g>
-<text x="84" y="41" font-size="26" fill="#2159b7" font-weight="700">Next deployment required</text>
-<text x="84" y="75" font-size="23" fill="#152e46">e.g. staging → production</text>
-</g>
-<g transform="translate(1886 995)">
+<path d="M1787 958H1880" fill="none" stroke="#006d60" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<path d="M1787 1118H1880" fill="none" stroke="#a64217" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#retry)"/>
+<g transform="translate(1886 908)">
 <rect width="442" height="100" rx="18" fill="#def5ef"/>
 <g transform="translate(24 31)" fill="none" stroke="#006d60" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="19" r="17"/><path d="M10 19L16 25L28 13"/></g>
-<text x="84" y="41" font-size="26" fill="#006d60" font-weight="700">Release verified</text>
+<text x="84" y="41" font-size="26" fill="#006d60" font-weight="700">Passed</text>
 <text x="84" y="75" font-size="23" fill="#152e46">Save the evidence and finish.</text>
 </g>
-<g transform="translate(1886 1155)">
+<g transform="translate(1886 1068)">
 <rect width="442" height="100" rx="18" fill="#fff1e5"/>
 <g transform="translate(24 31)" fill="none" stroke="#a64217" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="19" r="17"/><path d="M19 10V21M19 27v.4"/></g>
 <text x="84" y="41" font-size="26" fill="#a64217" font-weight="700">Failed</text>
 <text x="84" y="75" font-size="23" fill="#152e46">Return to intake for triage.</text>
 </g>
-<path d="M2080 835V780Q2080 764 2064 764H2012" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#flow)"/>
 </g>
 </g>
 </g>
-<path d="M2328 1765H2394Q2416 1765 2416 1743V478Q2416 456 2394 456H2334" fill="none" stroke="#a64217" stroke-width="5" stroke-linejoin="round" marker-end="url(#retry)"/>
+<path d="M2328 1678H2394Q2416 1678 2416 1656V478Q2416 456 2394 456H2334" fill="none" stroke="#a64217" stroke-width="5" stroke-linejoin="round" marker-end="url(#retry)"/>
 </svg>

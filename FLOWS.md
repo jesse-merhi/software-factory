@@ -15,13 +15,13 @@ With automatic pickup enabled, the triage agent checks the issue. When it is rea
 
 ![The triage agent hands ready work to the delivery agent. Another agent checks the proof. A failed check returns the work for correction. A verified change still needs permission to merge.](diagrams/autonomous.svg)
 
-If the agent cannot merge automatically, follow the [release guide](#explain-merge-and-verify-release). If access is denied, the agent pauses and asks a person. A live release needs its own explicit instruction. See [triage](#check-whether-an-agent-can-start) and [review](#decide-whether-the-proof-is-enough) for earlier steps. The [review diagram](workflow.svg) shows exactly what a trivial change can skip.
+If the agent cannot merge automatically, follow the [release guide](#explain-merge-and-verify-release). A live release needs its own explicit instruction. See [triage](#check-whether-an-agent-can-start) and [review](#decide-whether-the-proof-is-enough) for earlier steps. The [review diagram](workflow.svg) shows exactly what a trivial change can skip.
 
 ## Onboard a repository
 
 **What can the factory safely do here?**
 
-![Learn the product. Trace merges and deployments. Could this reach production or users? No — Set merge and test deployment limits. Yes — Require release approval. Unknown — Ask a person to clarify the destination.](diagrams/setup.svg)
+![Learn the product. Trace merges and deployments. Could this reach production or users? No — Set merge and test deployment limits. Yes — Require release approval.](diagrams/setup.svg)
 
 Set up each repository once. Reuse its settings and recheck affected capabilities when they change. Two checkouts should run the same journey with separate sample data. Trigger a controlled failure outside production and confirm it reaches the operator. Repeat setup without overwriting personal choices. Ask before switching tools or creating a tracker. If a key journey has no useful way to measure quality, [suggest a small eval](#evaluate-an-application-change).
 
@@ -137,11 +137,11 @@ After a correction, [assess the new evidence](#decide-whether-the-proof-is-enoug
 
 **Who decides whether to ship?**
 
-![The delivery agent checks where a merge could lead and which permissions apply. The workflow enforces current permissions. If the destination is unclear or access is denied, pause and ask a person. For production or any action that could reach real users, you approve the exact release. The agent rechecks permissions, executes it once and verifies the result. On an authorized isolated branch, the agent merges minor, low-risk work automatically or merges after approval and resolution of concerns.](diagrams/release.svg)
+![The delivery agent checks where a merge could lead and which permissions apply. The workflow enforces current permissions. For production or any action that could reach real users, you approve the exact release. The agent rechecks permissions, executes it once and verifies the result. On an authorized isolated branch, the agent merges minor, low-risk work automatically or merges after approval and resolution of concerns.](diagrams/release.svg)
 
 **Same branch, different decisions.** A reviewed typo fix can merge quietly on an authorized branch that stops at testing. A new billing system on that branch needs a human decision even if every test passes. So does a one-line fix if the agent is unsure which invoices it will change. The agent leaves the PR open, shows the evidence and explains the concern.
 
-If the person declines, stop. Once the concern is resolved and the person approves that revision, the agent rechecks permissions and isolation, then merges. If the destination is unclear or access is denied, the agent asks a person to clarify the destination or resolve access. It checks again before acting.
+If the person declines, stop. Once the concern is resolved and the person approves that revision, the agent rechecks permissions and isolation, then merges.
 
 **When a merge goes live.** Even for the typo, the agent tells you which version would reach customers and what could go wrong. It asks, “Merge version 42 and release it to production?” If you confirm, the agent rechecks the version, destination and permissions, then merges and verifies the rollout. You never need to run a deployment command. An ordinary PR approval leaves the release on hold.
 
@@ -193,9 +193,9 @@ After approval, [file or update an issue](#file-or-reuse-an-issue) for [agent pi
 
 **What happens after a merge or deployment?**
 
-![The agent uses approved checks to verify the version and outcome in the intended environment. If another deployment is required, such as production after staging, recheck the destination and permissions first. Finish only when every required step has passed. Route failures back to intake.](diagrams/delivery.svg)
+![The agent uses approved checks to verify the version and outcome in the intended environment. Save the evidence and finish on success. Route failures back to intake.](diagrams/delivery.svg)
 
-The agent uses approved checks and links the evidence for each step to the ticket or PR. Suppose the change passes in staging and the plan also calls for production. The agent keeps the issue open, checks the production risks and permissions, and asks you to approve that release. Once you confirm, the agent deploys and verifies the change in production. If staging is the final required step, the agent finishes there.
+The agent links the evidence to the ticket or PR. If staging passes, the staging run ends. Production starts a separate workflow only when you explicitly request that release. The agent deploys the authorized version and verifies it in production.
 
 While a deployment runs, the agent watches it without starting another one. A failed default-branch build or deployment goes through [intake](SPEC.md#shared-issue-tracker). The triage agent checks the failure and hands [authorized repairs](SPEC.md#repair-a-failed-build-or-deployment) to the delivery agent. For example, if the latest main build fails after a rename, the agent can fix the reference and repeat the build. Duplicate alerts reuse the same investigation. The fix goes through normal review and delivery checks. For a production retry or rollback, the agent needs a new instruction from you. It then runs the approved action and verifies recovery.
 

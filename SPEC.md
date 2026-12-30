@@ -12,6 +12,8 @@ The factory must answer those questions for its own repository and for an unrela
 
 A person, a coding assistant and a personal orchestration agent can submit the same request and inspect the same result. Each can ask for the current state, evidence, blocker, owner and next permitted action without reading chat history. The caller's identity and project policy determine its authority. No particular agent host, model or application language is required.
 
+**When any agent is blocked.** Pause the affected action if the destination, consequences or authority are unclear, or access is denied. Explain the blocker to an authorized person and ask for the missing decision or access. Recheck the facts, risks and permissions before resuming. A reply cannot override policy. If the person declines, end the attempt.
+
 ![Decision paths from a request to a verified release](workflow.svg)
 
 ## Set up a repository
@@ -47,7 +49,6 @@ Before each action, require a recorded risk assessment for the current revision.
 
 | Situation | Next step |
 | --- | --- |
-| Unknown destination or effects, missing permission or denied access | Pause the action. Show an authorized person what is unclear or blocked and ask for the missing decision or access. Recheck the destination, risk and actual permissions before resuming. A reply cannot override policy. If the person declines, end the attempt. |
 | Missing assessment, other unresolved uncertainty, failed or missing checks, or stale evidence | Resolve the gap and repeat the checks before proceeding. |
 | Production or any path to real users | Wait for an explicit release instruction for this action, revision and target. If declined, stop. On confirmation, the agent rechecks the route, evidence and permissions, runs the approved action once and verifies the result. |
 | Human decision required for an isolated merge or test deployment | Pause for explicit approval of this action, revision and target. Once the concern is resolved and the person approves, the agent rechecks the route and permissions, then performs the approved merge or test deployment once. A decline ends the attempt. Changes invalidate approval. |
@@ -57,7 +58,7 @@ Record the release instruction with the person, action, revision and target. A P
 
 If the revision, action, target or downstream effects change, stop and obtain a new decision. If code changes, repeat implementation checks and review. Never let a change grant itself authority. After an interruption, reconcile the actual result before doing anything else. Never replay a release instruction. A live retry or rollback requires its own instruction.
 
-After each successful step, check the release plan. For example, a merge may still require deployment to staging, or staging may have passed with production still awaiting explicit release approval. Apply the rules again before advancing. Keep the work open until all required targets are verified. Test live release decisions with simulations only.
+Verify the requested revision at its intended destination. On success, save the evidence and finish that run. Route confirmed failures through intake. Each deployment has its own trigger and permissions. A staging pass never starts a production release or closes a production incident. Test live release decisions with simulations only.
 
 ## Handle external inputs
 
