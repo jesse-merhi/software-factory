@@ -1,0 +1,272 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2460" height="1900" viewBox="0 0 2460 1900" font-family="Arial, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">Software Factory · From request to release</title>
+<desc id="desc">Intake enriches direct filings in place. One workflow connects a triage agent and a separate delivery agent. The triage agent verifies the issue and records readiness. When allowed, the workflow hands the same issue and evidence to the delivery agent for implementation and testing. After independent review, the delivery agent checks where a merge could lead and which permissions apply. The workflow rechecks permissions before proceeding. The agent merges minor, low-risk changes on authorized isolated paths. Major, risky or uncertain work requires approval and resolution of concerns first. For production or any action that could reach real users, you approve the exact release. The agent rechecks permissions, executes it once and verifies the result. Save the evidence and finish on success. Route failures back to intake. Continuous improvement evaluates models and reasoning effort by task and sends approved changes through intake. Risky or uncertain changes require additional reviewers.</desc>
+<defs>
+<marker id="flow" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#2159b7"/></marker>
+<marker id="retry" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#a64217"/></marker>
+<marker id="feedback" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#006d60"/></marker>
+<marker id="light" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#ffffff"/></marker>
+</defs>
+<rect x="0" y="0" width="2460" height="1900" rx="26" fill="#f3f6f9"/>
+<g id="guide">
+<g transform="translate(42 17) scale(1.12)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 63L57 53 99 64 45 76Z" fill="#badbd5" stroke="none"/><path d="M67 44L70 10H82L86 46" fill="#ffa876"/><path d="M69 19H83M68 27H84"/><path d="M74 4Q77 -1 82 2T94 1" stroke="#649095"/><path d="M7 64V32L31 20V34L54 22V35L67 29V68H7Z" fill="#77dec7"/><path d="M67 29L94 39V59L67 68Z" fill="#2faca6"/><path d="M7 32L31 20 52 26 34 35 31 34V20M54 22L67 26 54 35Z" fill="#fff9df"/><path d="M14 40h10v9H14zM32 40h10v9H32zM50 40h10v9H50zM28 68V56h18v12" fill="#fff"/><path d="M77 44v10m8-13v10"/></g>
+<text x="177" y="84" font-size="64" fill="#152e46" font-weight="700">Software Factory</text>
+<rect x="710" y="43" width="154" height="44" rx="22" fill="#dfe6ef"/>
+<text x="787" y="73" font-size="24" fill="#324f65" font-weight="700" text-anchor="middle">Proposal</text>
+<rect x="1040" y="45" width="151" height="38" rx="10" fill="#006588"/>
+<path aria-hidden="true" transform="translate(1050 49) scale(1.25)" fill="#fff" fill-rule="evenodd" d="M11 7V5a2.3 2.3 0 1 1 2 0v2h4a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4ZM7 13a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0Zm7 0a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0ZM0 12h2v6H0Zm22 0h2v6h-2Z"/>
+<text x="1134" y="72" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">AI check</text>
+<text x="1206" y="72" font-size="25" fill="#152e46" font-weight="400">Agent judgment</text>
+<g aria-hidden="true" transform="translate(1450 43) scale(1.75)"><circle cx="12" cy="12" r="12" fill="#6944a6"/><path fill="#fff" d="M8 8.2a4 4 0 1 1 8 0 4 4 0 1 1-8 0ZM5 18.6c.4-3.2 3.2-5.1 7-5.1s6.6 1.9 7 5.1a10 10 0 0 1-14 0Z"/></g>
+<text x="1508" y="72" font-size="25" fill="#152e46">Human decision</text>
+<path d="M1740 64L1776 40L1812 64L1776 88Z" stroke="#6593d5" stroke-width="2.5" fill="#ffffff"/>
+<text x="1834" y="72" font-size="25" fill="#152e46" font-weight="400">Rule based on recorded facts</text>
+</g>
+<g id="setup">
+<rect x="40" y="122" width="2320" height="199" rx="28" fill="#152e46"/>
+<g transform="translate(73 179) scale(1.17)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 59V14Q10 9 16 9H78Q84 9 84 14V59" fill="#6c9efc"/><path d="M17 16H77V53H17Z" fill="#fff"/><path d="M4 59H92L85 68H12Z" fill="#cfdff8"/><path d="m27 28 7 6-7 6m13 0h10" stroke="#2354c6"/><path d="M71 22h10l2 7 6 2 7-3 5 9-5 5v6l5 5-5 9-7-3-6 3-2 7H71l-2-7-6-3-7 3-5-9 5-5v-6l-5-5 5-9 7 3 6-2Z" fill="#77dec7"/><circle cx="76" cy="45" r="10" fill="#fff"/></g>
+<text x="214" y="211" font-size="35" fill="#ffffff" font-weight="700">Set up once</text>
+<text x="214" y="251" font-size="24" fill="#bbd2e4">Per repository</text>
+<path d="M450 154V289" fill="none" stroke="#446079" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="488" y="211" font-size="30" fill="#89e4d4" font-weight="700">Identify users</text>
+<text x="488" y="250" font-size="30" fill="#89e4d4" font-weight="700">and key tasks</text>
+<text x="912" y="211" font-size="30" fill="#89e4d4" font-weight="700">Keep tests isolated</text>
+<text x="912" y="250" font-size="30" fill="#89e4d4" font-weight="700">from real users</text>
+<text x="1352" y="211" font-size="30" fill="#89e4d4" font-weight="700">Check if a merge</text>
+<text x="1352" y="250" font-size="30" fill="#89e4d4" font-weight="700">can trigger a release</text>
+<text x="1850" y="211" font-size="30" fill="#89e4d4" font-weight="700">Choose what agents</text>
+<text x="1850" y="250" font-size="30" fill="#89e4d4" font-weight="700">can do automatically</text>
+<path d="M830 219h46" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#light)"/>
+<path d="M1270 219h46" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#light)"/>
+<path d="M1768 219h46" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#light)"/>
+</g>
+<g id="intake">
+<rect x="40" y="345" width="2320" height="490" rx="28" fill="#ffffff" stroke="#c4d4e0" stroke-width="2"/>
+<g id="sources">
+<text x="74" y="415" font-size="36" fill="#152e46" font-weight="700">Incoming work</text>
+<rect x="74" y="438" width="396" height="70" rx="15" fill="#eef4fc"/>
+<g transform="translate(92 450) scale(0.62)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 68Q11 40 39 40T67 68Z" fill="#c1adfa"/><circle cx="39" cy="23" r="18" fill="#ffcc99"/><path d="M20 23Q16 0 39 3Q58 3 58 25Q49 22 45 12Q35 23 20 23Z" fill="#253a57"/><path d="M57 35l17-6 17 6v12q0 15-17 23Q57 62 57 47Z" fill="#fff"/><path d="m66 48 6 6 11-12" stroke="#7043ab" stroke-width="4"/></g>
+<text x="173" y="482" font-size="26" fill="#152e46" font-weight="700">Requests</text>
+<rect x="488" y="438" width="396" height="70" rx="15" fill="#eef4fc"/>
+<g transform="translate(506 450) scale(0.62)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(9 51 36)"><rect x="14" y="13" width="74" height="51" rx="5" fill="#49c5af"/></g><path d="M8 10H87V26a8 8 0 0 0 0 16v16H8V42a8 8 0 0 0 0-16Z" fill="#f9d473"/><path d="M64 10v48" stroke-dasharray="4 5"/><path d="M25 26h26M25 36h18M25 46h11"/></g>
+<text x="587" y="482" font-size="26" fill="#152e46" font-weight="700">Code reviews</text>
+<rect x="74" y="521" width="396" height="70" rx="15" fill="#eef4fc"/>
+<g transform="translate(92 533) scale(0.62)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 44 22 20H74L91 44V67H6Z" fill="#adccff"/><path d="M6 44h28l6 10h17l7-10h27v23H6Z" fill="#6898f2"/><g transform="rotate(-12 49 25)"><rect x="23" y="6" width="54" height="35" rx="4" fill="white"/><path d="M25 10 50 29 76 10M25 39 42 24M75 39 58 24"/></g><path d="m85 8 6-5m-4 15h9M9 21l-6-5" stroke="#3676df"/></g>
+<text x="173" y="565" font-size="26" fill="#152e46" font-weight="700">Bug reports</text>
+<rect x="488" y="521" width="396" height="70" rx="15" fill="#eef4fc"/>
+<g transform="translate(506 533) scale(0.62)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="78" height="59" rx="6" fill="#fff"/><path d="M8 22H84M15 15h1m7 0h1m7 0h1"/><path d="M18 50h8l7-17 10 25 7-15h20" stroke="#3974d6" stroke-width="4"/><circle cx="74" cy="51" r="21" fill="#74dfbf"/><path d="m64 51 7 7 14-16" stroke-width="4"/></g>
+<text x="587" y="565" font-size="26" fill="#152e46" font-weight="700">Alerts and sweeps</text>
+<path d="M896 475H1068" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
+</g>
+<g id="learning">
+<rect x="74" y="616" width="810" height="189" rx="22" fill="#ddf3ed" stroke="#abd9cf" stroke-width="2"/>
+<g transform="translate(95 634) scale(0.79)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M36 53C36 43 22 39 22 25a25 24 0 1 1 50 0c0 14-14 18-14 28Z" fill="#ffda80"/><path d="M35 53h24v10l-8 8h-8l-8-8Z" fill="#fff"/><path d="M36 62h22m-16-9V37l-6-9 11 6 11-6-6 9v16M6 23h9m-4-15 7 6M80 23h10M77 14l7-7M13 43l7-6m56 0 8 6"/></g>
+<text x="190" y="676" font-size="31" fill="#006d60" font-weight="700">Continuous improvement</text>
+<text x="104" y="712" font-size="24" fill="#152e46">Feedback, research</text>
+<text x="104" y="743" font-size="24" fill="#152e46">and public posts</text>
+<path d="M331 720H380" fill="none" stroke="#006d60" stroke-width="4" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<text x="414" y="729" font-size="25" fill="#006d60" font-weight="700">Run evals</text>
+<path d="M566 720H616" fill="none" stroke="#006d60" stroke-width="4" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<g aria-hidden="true" transform="translate(636 702) scale(1.5)"><circle cx="12" cy="12" r="12" fill="#6944a6"/><path fill="#fff" d="M8 8.2a4 4 0 1 1 8 0 4 4 0 1 1-8 0ZM5 18.6c.4-3.2 3.2-5.1 7-5.1s6.6 1.9 7 5.1a10 10 0 0 1-14 0Z"/></g>
+<text x="681" y="729" font-size="25" fill="#006d60" font-weight="700">Get approval</text><text x="104" y="783" font-size="23" fill="#324f65">Use evals to choose the model and reasoning effort for each task.</text>
+<path d="M884 711H956Q972 711 972 695V560Q972 544 988 544H1068" fill="none" stroke="#006d60" stroke-width="4" stroke-linejoin="round" marker-end="url(#feedback)"/>
+</g>
+<g id="repair">
+<rect x="1850" y="375" width="478" height="227" rx="22" fill="#fff0e4" stroke="#f0c7ab" stroke-width="2"/>
+<g transform="translate(1874 395) scale(0.8)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 11a20 20 0 0 0 21 27l30 30a9 9 0 0 0 13-13L52 25A20 20 0 0 0 27 3L40 16 29 23Z" fill="#ffa36a"/><path d="m24 65 46-46 2-9 15-7 5 6-10 13-8 1-45 48Z" fill="#c3d6ef"/><path d="M9 61 33 37 47 51 23 75H9Z" fill="#79d6bf"/><path d="m73 60 1 1" stroke-width="5"/></g>
+<text x="1966" y="423" font-size="27" fill="#a64217" font-weight="700">Failed builds and releases</text>
+<g aria-hidden="true" transform="translate(1877 467) scale(1.4)"><circle cx="12" cy="12" r="12" fill="#a64217"/><path fill="#fff" d="M11 5a1 1 0 0 1 2 0v1q4 1 4 6v1l2 3H5l2-3v-1q0-5 4-6zM10 17h4a2 2 0 0 1-4 0Z"/></g>
+<text x="1922" y="487" font-size="24" fill="#152e46" font-weight="700">Users at risk? Alert the</text>
+<text x="1922" y="518" font-size="24" fill="#152e46" font-weight="700">maintainer immediately.</text>
+<text x="1877" y="569" font-size="25" fill="#152e46">Check the revision and target.</text>
+<path d="M1850 457H1706" fill="none" stroke="#a64217" stroke-width="4" stroke-linejoin="round" marker-end="url(#retry)"/>
+</g>
+<g id="ingest">
+<rect x="1074" y="375" width="626" height="226" rx="22" fill="#e6f7fc" stroke="#3c91ae" stroke-width="2"/>
+<g transform="translate(-24 -3)">
+<rect x="1546" y="401" width="151" height="38" rx="10" fill="#006588"/>
+<path aria-hidden="true" transform="translate(1556 405) scale(1.25)" fill="#fff" fill-rule="evenodd" d="M11 7V5a2.3 2.3 0 1 1 2 0v2h4a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4ZM7 13a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0Zm7 0a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0ZM0 12h2v6H0Zm22 0h2v6h-2Z"/>
+<text x="1640" y="428" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">AI check</text>
+</g>
+<text x="1105" y="430" font-size="32" fill="#152e46" font-weight="700">Intake</text>
+<text x="1105" y="483" font-size="28" fill="#152e46" font-weight="700">Add context and check for duplicates.</text>
+<text x="1105" y="523" font-size="25" fill="#152e46">Keep private details out of the tracker.</text>
+<g aria-hidden="true" transform="translate(1105 548) scale(1.25)"><circle cx="12" cy="12" r="12" fill="#6944a6"/><path fill="#fff" d="M8 8.2a4 4 0 1 1 8 0 4 4 0 1 1-8 0ZM5 18.6c.4-3.2 3.2-5.1 7-5.1s6.6 1.9 7 5.1a10 10 0 0 1-14 0Z"/></g>
+<text x="1147" y="572" font-size="23" fill="#152e46">No permission to file? Save a draft and ask.</text>
+<path d="M1387 601V668" fill="none" stroke="#006d60" stroke-width="4" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<text x="1408" y="646" font-size="23" fill="#006d60" font-weight="700">Create or update</text>
+</g>
+<g id="direct">
+<rect x="1850" y="674" width="478" height="131" rx="22" fill="#eef4fc" stroke="#c4d4e0" stroke-width="2"/>
+<g transform="translate(1873 706) scale(0.86)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 68Q11 40 39 40T67 68Z" fill="#c1adfa"/><circle cx="39" cy="23" r="18" fill="#ffcc99"/><path d="M20 23Q16 0 39 3Q58 3 58 25Q49 22 45 12Q35 23 20 23Z" fill="#253a57"/><path d="M57 35l17-6 17 6v12q0 15-17 23Q57 62 57 47Z" fill="#fff"/><path d="m66 48 6 6 11-12" stroke="#7043ab" stroke-width="4"/></g>
+<text x="1976" y="728" font-size="27" fill="#152e46" font-weight="700">You file an issue directly</text>
+<text x="1976" y="769" font-size="24" fill="#324f65">Use the same ticket.</text>
+<path d="M1850 739H1792Q1775 739 1775 722V563Q1775 546 1758 546H1706" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
+</g>
+<g id="tracker">
+<rect x="1074" y="674" width="626" height="131" rx="22" fill="#def5ef" stroke="#23887b" stroke-width="2"/>
+<g transform="translate(1103 692)" stroke="#152e46" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="13" y="4" width="105" height="80" rx="10" fill="#70d5c1" transform="rotate(7 65 44)"/>
+<rect x="0" y="11" width="106" height="81" rx="10" fill="#fff"/>
+<path d="M0 31V21Q0 11 10 11H96Q106 11 106 21V31Z" fill="#86baff"/>
+<path d="M12 21h1m10 0h1m10 0h1"/>
+<circle cx="19" cy="48" r="8" fill="#c5f3e8" stroke="#007561"/>
+<circle cx="19" cy="48" r="2.7" fill="#007561" stroke="none"/>
+<path d="M37 48H89M37 73H66"/>
+<circle cx="19" cy="73" r="8" fill="#ded4f6" stroke="#6944a6"/>
+<path d="m15.5 73 2.5 2.5 4.5-5" stroke="#6944a6" stroke-width="2.5" fill="none"/>
+<path d="M84 60h33q6 0 6 6v15q0 6-6 6h-10L93 97V87h-9q-6 0-6-6V66q0-6 6-6Z" fill="#ffda79"/>
+<path d="M91 74h1m8 0h1m8 0h1"/>
+</g>
+<text x="1250" y="729" font-size="34" fill="#006d60" font-weight="700">Shared issue tracker</text>
+<text x="1250" y="771" font-size="24" fill="#152e46">One ticket per outcome.</text>
+</g>
+</g>
+<g transform="translate(0 120)">
+<rect x="40" y="795" width="2320" height="371" rx="28" fill="#ffffff" stroke="#c4d4e0" stroke-width="2"/>
+<g id="pickup">
+<path d="M1387 685V743Q1387 755 1375 755H1320" fill="none" stroke="#006d60" stroke-width="4"/>
+<path d="M553 755H254Q242 755 242 767V865" fill="none" stroke="#006d60" stroke-width="4" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<rect x="553" y="726" width="767" height="56" rx="28" fill="#def5ef" stroke="#a4dacc" stroke-width="2"/>
+<text x="936" y="763" font-size="28" fill="#006d60" font-weight="700" text-anchor="middle">New issues trigger agent triage when enabled</text>
+<text x="450" y="840" font-size="33" fill="#152e46" font-weight="700">One workflow, two agents</text>
+<g id="triage">
+<rect x="72" y="870" width="534" height="272" rx="22" fill="#e6f7fc" stroke="#3c91ae" stroke-width="2"/>
+<g transform="translate(96 890) scale(1.08)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M28 70V61Q28 54 35 54H65Q72 54 72 61V70Z" fill="#77dfc8"/><path d="M50 17V8"/><circle cx="50" cy="6" r="5" fill="#ff985f"/><rect x="9" y="30" width="82" height="18" rx="6" fill="#598ce4"/><rect x="16" y="16" width="68" height="42" rx="13" fill="#e9f4ff"/><rect x="24" y="24" width="52" height="26" rx="9" fill="#203953"/><path d="M37 33v8m26-8v8" stroke-width="5" stroke="#86f4d5"/><path d="M44 65h12M92 9v11m-6-6h12" stroke="#3883d4"/></g>
+<g transform="translate(196 0)">
+<rect x="238" y="893" width="151" height="38" rx="10" fill="#006588"/>
+<path aria-hidden="true" transform="translate(248 897) scale(1.25)" fill="#fff" fill-rule="evenodd" d="M11 7V5a2.3 2.3 0 1 1 2 0v2h4a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4ZM7 13a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0Zm7 0a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0ZM0 12h2v6H0Zm22 0h2v6h-2Z"/>
+<text x="332" y="920" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">AI check</text>
+</g>
+<text x="100" y="1009" font-size="30" fill="#152e46" font-weight="700">Triage agent</text>
+<text x="100" y="1059" font-size="26" fill="#152e46">Is the issue valid for this project?</text>
+<text x="100" y="1099" font-size="26" fill="#152e46">Check evidence and dependencies.</text>
+</g>
+<path d="M606 970H697" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M870 883L1037 970 870 1057 703 970Z" stroke="#6593d5" stroke-width="2.5" fill="#fff"/>
+<text x="870" y="963" font-size="25" fill="#152e46" font-weight="700" text-anchor="middle">Marked ready</text>
+<text x="870" y="994" font-size="25" fill="#152e46" font-weight="700" text-anchor="middle">and allowed?</text>
+<path d="M1037 970H1146" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="1090" y="949" font-size="23" fill="#2159b7" font-weight="700" text-anchor="middle">Yes</text>
+<text x="1090" y="1006" font-size="22" fill="#2159b7" font-weight="700" text-anchor="middle">Hand off</text>
+<path d="M870 1057V1080" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
+<rect x="651" y="1086" width="438" height="64" rx="15" fill="#fff1e5" stroke="#f2c7a6" stroke-width="2"/>
+<text x="870" y="1112" font-size="22" fill="#a64217" font-weight="700" text-anchor="middle">No · Record why work stopped.</text>
+<text x="870" y="1139" font-size="22" fill="#a64217" text-anchor="middle">Ask for missing details if needed.</text>
+</g>
+<g transform="translate(0 410)">
+<g id="build-and-review">
+<rect x="1152" y="460" width="338" height="272" rx="22" fill="#ffffff" stroke="#c4d4e0" stroke-width="2"/>
+<g transform="translate(1172 476) scale(1.05)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="85" height="58" rx="6" fill="#f9fbff"/><path d="M4 21H89V13Q89 7 82 7H11Q4 7 4 14Z" fill="#80aaf5"/><path d="M13 14h1m7 0h1m7 0h1" stroke-width="4"/><path d="m30 32-11 10 11 10m23-20 11 10-11 10M45 30 37 54" stroke="#3668c6" stroke-width="4"/><path d="M70 66 88 27 97 31 78 70 67 74Z" fill="#ffbf66"/><path d="M70 66 78 70M86 33l8 4"/></g>
+<text x="1174" y="600" font-size="28" fill="#152e46" font-weight="700">Delivery agent</text>
+<text x="1174" y="646" font-size="23" fill="#324f65">Build, test and clean up.</text>
+<text x="1174" y="678" font-size="23" fill="#324f65">Suggest an eval to</text>
+<text x="1174" y="707" font-size="23" fill="#324f65">compare versions.</text>
+<rect x="1538" y="460" width="404" height="272" rx="22" fill="#e6f7fc" stroke="#3c91ae" stroke-width="2.5"/>
+<g transform="translate(1558 476) scale(1.05)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="8" width="55" height="61" rx="5" fill="#fff"/><rect x="24" y="3" width="29" height="12" rx="4" fill="#82aef5"/><path d="M22 27h25M22 38h15M22 49h12M22 60h17"/><path d="m75 50 18 17" stroke-width="11"/><path d="m75 50 18 17" stroke="#ffab71" stroke-width="5"/><circle cx="62" cy="36" r="20" fill="#9be8dc"/><path d="m52 36 7 7 13-15" stroke-width="4"/></g>
+<rect x="1768" y="482" width="151" height="38" rx="10" fill="#006588"/>
+<path aria-hidden="true" transform="translate(1778 486) scale(1.25)" fill="#fff" fill-rule="evenodd" d="M11 7V5a2.3 2.3 0 1 1 2 0v2h4a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4ZM7 13a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0Zm7 0a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0ZM0 12h2v6H0Zm22 0h2v6h-2Z"/>
+<text x="1862" y="509" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">AI check</text>
+<text x="1560" y="600" font-size="28" fill="#152e46" font-weight="700">Independent review</text>
+<text x="1560" y="646" font-size="23" fill="#324f65">Check evidence and retest bugs</text>
+<text x="1560" y="678" font-size="23" fill="#324f65">on both versions. Add reviewers</text>
+<text x="1560" y="707" font-size="23" fill="#324f65">if the change is risky or unclear.</text>
+<path d="M1490 596h43" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M1942 596h43" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M2156 508 L2322 596 2156 684 1990 596Z" stroke="#6593d5" stroke-width="2.5" fill="#ffffff"/>
+<text x="2156" y="590" font-size="24" fill="#152e46" font-weight="700" text-anchor="middle">All required</text>
+<text x="2156" y="618" font-size="24" fill="#152e46" font-weight="700" text-anchor="middle">reviews passed?</text>
+<path d="M2156 508V452Q2156 441 2145 441H1332Q1321 441 1321 452V455" fill="none" stroke="#a64217" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#retry)"/>
+<text x="1240" y="425" font-size="23" fill="#a64217" font-weight="700">No · Up to two retries, then one by a fresh agent.</text>
+<path d="M2156 684V782Q2156 794 2144 794H258Q246 794 246 806V820" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="2200" y="729" font-size="24" fill="#2159b7" font-weight="700" text-anchor="middle">Yes</text>
+</g>
+</g>
+<g transform="translate(0 440)">
+<g id="delivery">
+<rect x="40" y="790" width="2320" height="510" rx="28" fill="#ffffff" stroke="#c4d4e0" stroke-width="2"/>
+<text x="310" y="844" font-size="32" fill="#152e46" font-weight="700">Merge or deploy</text>
+<text x="640" y="843" font-size="23" fill="#324f65">The workflow checks merge and test deployment permissions separately.</text>
+<path d="M246 790V865" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
+<g id="destination">
+<rect x="83" y="871" width="326" height="184" rx="20" fill="#e6f7fc" stroke="#3c91ae" stroke-width="2"/>
+<g transform="translate(10 0)">
+<rect x="94" y="889" width="151" height="38" rx="10" fill="#006588"/>
+<path aria-hidden="true" transform="translate(104 893) scale(1.25)" fill="#fff" fill-rule="evenodd" d="M11 7V5a2.3 2.3 0 1 1 2 0v2h4a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4ZM7 13a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0Zm7 0a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0ZM0 12h2v6H0Zm22 0h2v6h-2Z"/>
+<text x="188" y="916" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">AI check</text>
+</g>
+<text x="104" y="968" font-size="27" fill="#152e46" font-weight="700">Check the destination</text>
+<text x="104" y="1006" font-size="23" fill="#152e46">Who could it reach?</text>
+<text x="104" y="1035" font-size="23" fill="#152e46">Which permissions apply?</text>
+<path d="M409 963H574" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="492" y="921" font-size="22" fill="#2159b7" font-weight="700" text-anchor="middle">Isolated and</text>
+<text x="492" y="948" font-size="22" fill="#2159b7" font-weight="700" text-anchor="middle">permitted</text>
+<path d="M246 1055V1114" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="267" y="1094" font-size="22" fill="#2159b7" font-weight="700">Production or real users, now or later</text>
+<rect x="75" y="1120" width="465" height="54" rx="15" fill="#f2edfe" stroke="#d4c8f0" stroke-width="2"/>
+<g aria-hidden="true" transform="translate(96 1128) scale(1.65)"><circle cx="12" cy="12" r="12" fill="#6944a6"/><path fill="#fff" d="M8 8.2a4 4 0 1 1 8 0 4 4 0 1 1-8 0ZM5 18.6c.4-3.2 3.2-5.1 7-5.1s6.6 1.9 7 5.1a10 10 0 0 1-14 0Z"/></g>
+<text x="150" y="1156" font-size="27" fill="#644696" font-weight="700">You approve this release</text>
+<path d="M307 1174V1196" fill="none" stroke="#006d60" stroke-width="3.5" marker-end="url(#feedback)"/>
+<rect x="75" y="1201" width="465" height="54" rx="15" fill="#def5ef" stroke="#87caba" stroke-width="2"/>
+<g transform="translate(88 1207) scale(0.57)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M28 70V61Q28 54 35 54H65Q72 54 72 61V70Z" fill="#77dfc8"/><path d="M50 17V8"/><circle cx="50" cy="6" r="5" fill="#ff985f"/><rect x="9" y="30" width="82" height="18" rx="6" fill="#598ce4"/><rect x="16" y="16" width="68" height="42" rx="13" fill="#e9f4ff"/><rect x="24" y="24" width="52" height="26" rx="9" fill="#203953"/><path d="M37 33v8m26-8v8" stroke-width="5" stroke="#86f4d5"/><path d="M44 65h12M92 9v11m-6-6h12" stroke="#3883d4"/></g>
+<text x="150" y="1237" font-size="27" fill="#006d60" font-weight="700">Agent starts the release</text>
+<path d="M307 1255V1264Q307 1281 324 1281H1630Q1647 1281 1647 1264V1184" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
+</g>
+<g id="merge-risk">
+<rect x="580" y="871" width="342" height="181" rx="20" fill="#e6f7fc" stroke="#3c91ae" stroke-width="2"/>
+<g transform="translate(510 0)">
+<rect x="94" y="889" width="151" height="38" rx="10" fill="#006588"/>
+<path aria-hidden="true" transform="translate(104 893) scale(1.25)" fill="#fff" fill-rule="evenodd" d="M11 7V5a2.3 2.3 0 1 1 2 0v2h4a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4ZM7 13a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0Zm7 0a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0ZM0 12h2v6H0Zm22 0h2v6h-2Z"/>
+<text x="188" y="916" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">AI check</text>
+</g>
+<text x="604" y="969" font-size="29" fill="#152e46" font-weight="700">Assess merge risk</text>
+<text x="604" y="1014" font-size="25" fill="#152e46">What could break?</text>
+<path d="M922 963H1070" fill="none" stroke="#006d60" stroke-width="4" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<text x="999" y="919" font-size="23" fill="#006d60" font-weight="700" text-anchor="middle">Minor and</text>
+<text x="999" y="947" font-size="22" fill="#006d60" font-weight="700" text-anchor="middle">low risk</text>
+<text x="999" y="997" font-size="22" fill="#006d60" font-weight="700" text-anchor="middle">Auto-merge</text>
+<path d="M751 1052V1114" fill="none" stroke="#a64217" stroke-width="4" stroke-linejoin="round" marker-end="url(#retry)"/>
+<text x="771" y="1094" font-size="22" fill="#a64217" font-weight="700">Major, risky or unsure</text>
+<rect x="580" y="1120" width="429" height="135" rx="20" fill="#f2edfe" stroke="#d4c8f0" stroke-width="2"/>
+<g aria-hidden="true" transform="translate(602 1138) scale(1.65)"><circle cx="12" cy="12" r="12" fill="#6944a6"/><path fill="#fff" d="M8 8.2a4 4 0 1 1 8 0 4 4 0 1 1-8 0ZM5 18.6c.4-3.2 3.2-5.1 7-5.1s6.6 1.9 7 5.1a10 10 0 0 1-14 0Z"/></g>
+<text x="656" y="1167" font-size="27" fill="#644696" font-weight="700">Ask for merge approval</text>
+<text x="603" y="1206" font-size="23" fill="#152e46">You review the risk and evidence.</text>
+<text x="603" y="1236" font-size="24" fill="#152e46">If you decline, stop.</text>
+<path d="M1009 1188H1233Q1250 1188 1250 1171V1061" fill="none" stroke="#006d60" stroke-width="4" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<text x="1128" y="1131" font-size="22" fill="#006d60" font-weight="700" text-anchor="middle">Risk addressed</text>
+<text x="1128" y="1161" font-size="22" fill="#006d60" font-weight="700" text-anchor="middle">and approved</text>
+<rect x="1076" y="871" width="369" height="184" rx="20" fill="#def5ef" stroke="#87caba" stroke-width="2"/>
+<g transform="translate(1100 886) scale(0.8)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M28 70V61Q28 54 35 54H65Q72 54 72 61V70Z" fill="#77dfc8"/><path d="M50 17V8"/><circle cx="50" cy="6" r="5" fill="#ff985f"/><rect x="9" y="30" width="82" height="18" rx="6" fill="#598ce4"/><rect x="16" y="16" width="68" height="42" rx="13" fill="#e9f4ff"/><rect x="24" y="24" width="52" height="26" rx="9" fill="#203953"/><path d="M37 33v8m26-8v8" stroke-width="5" stroke="#86f4d5"/><path d="M44 65h12M92 9v11m-6-6h12" stroke="#3883d4"/></g>
+<text x="1196" y="930" font-size="30" fill="#006d60" font-weight="700">Agent merges</text>
+<text x="1100" y="978" font-size="24" fill="#152e46">Recheck the target</text>
+<text x="1100" y="1008" font-size="24" fill="#152e46">and permissions before</text>
+<text x="1100" y="1038" font-size="24" fill="#152e46">merging this revision.</text>
+<path d="M1445 963H1501" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
+</g>
+<rect x="1507" y="898" width="280" height="280" rx="22" fill="#e6f7fc" stroke="#3c91ae" stroke-width="2.5"/>
+<g transform="translate(1523 918) scale(.81)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="78" height="59" rx="6" fill="#fff"/><path d="M8 22H84M15 15h1m7 0h1m7 0h1"/><path d="M18 50h8l7-17 10 25 7-15h20" stroke="#3974d6" stroke-width="4"/><circle cx="74" cy="51" r="21" fill="#74dfbf"/><path d="m64 51 7 7 14-16" stroke-width="4"/></g>
+<rect x="1615" y="920" width="151" height="38" rx="10" fill="#006588"/>
+<path aria-hidden="true" transform="translate(1625 924) scale(1.25)" fill="#fff" fill-rule="evenodd" d="M11 7V5a2.3 2.3 0 1 1 2 0v2h4a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4ZM7 13a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0Zm7 0a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0ZM0 12h2v6H0Zm22 0h2v6h-2Z"/>
+<text x="1709" y="947" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">AI check</text>
+<text x="1529" y="1028" font-size="28" fill="#152e46" font-weight="700">Verify the result</text>
+<text x="1529" y="1075" font-size="23" fill="#324f65">Did this version work</text>
+<text x="1529" y="1108" font-size="23" fill="#324f65">at the intended target?</text>
+<path d="M1787 958H1880" fill="none" stroke="#006d60" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<path d="M1787 1118H1880" fill="none" stroke="#a64217" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#retry)"/>
+<g transform="translate(1886 908)">
+<rect width="442" height="100" rx="18" fill="#def5ef"/>
+<g transform="translate(24 31)" fill="none" stroke="#006d60" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="19" r="17"/><path d="M10 19L16 25L28 13"/></g>
+<text x="84" y="41" font-size="26" fill="#006d60" font-weight="700">Passed</text>
+<text x="84" y="75" font-size="23" fill="#152e46">Save the evidence and finish.</text>
+</g>
+<g transform="translate(1886 1068)">
+<rect width="442" height="100" rx="18" fill="#fff1e5"/>
+<g transform="translate(24 31)" fill="none" stroke="#a64217" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="19" r="17"/><path d="M19 10V21M19 27v.4"/></g>
+<text x="84" y="41" font-size="26" fill="#a64217" font-weight="700">Failed</text>
+<text x="84" y="75" font-size="23" fill="#152e46">Return to intake for triage.</text>
+</g>
+</g>
+</g>
+</g>
+<path d="M2328 1678H2394Q2416 1678 2416 1656V478Q2416 456 2394 456H2334" fill="none" stroke="#a64217" stroke-width="5" stroke-linejoin="round" marker-end="url(#retry)"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="448" viewBox="0 0 520 448" role="img" aria-labelledby="title desc">
+  <title id="title">Would a new technique actually help?</title>
+  <desc id="desc">Start with a hypothesis. Compare the same tasks both ways. Do independent results support it? Supported — Propose adoption. Wait for approval. No clear benefit — Keep current policy. Record the limits.</desc>
+  <rect width="520" height="448" rx="16" fill="#f3f7fa"/>
+  <g fill="#496374">
+    <path d="M259 90h2v14h5l-6 8-6-8h5z M259 189h2v14h5l-6 8-6-8h5z"/>
+    <path d="M260 288v17 M133 323v-18h254v18" stroke="#496374" stroke-width="2" fill="none"/>
+    <path d="M127 320h12l-6 9z M381 320h12l-6 9z"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="#142e3e">
+  <rect x="16" y="16" width="488" height="74" rx="12" fill="white" stroke="#b3c5ce"/>
+  <text x="260" y="46" font-weight="700">Start with a hypothesis</text>
+  <text x="260" y="72" font-size="18" fill="#425867">Use a public lead or an original idea.</text>
+  <rect x="16" y="115" width="488" height="74" rx="12" fill="white" stroke="#b3c5ce"/>
+  <text x="260" y="145" font-weight="700">Compare the same tasks both ways</text>
+  <text x="260" y="171" font-size="18" fill="#425867">Try the factory and an unrelated project.</text>
+  <rect x="16" y="214" width="488" height="74" rx="12" fill="#e6f7fc" stroke="#3c91ae"/>
+  <rect x="30" y="225" width="106" height="26" rx="6" fill="#006588"/>
+  <path aria-hidden="true" transform="translate(37 228) scale(0.833333)" fill="#fff" fill-rule="evenodd" d="M11 7V5a2.3 2.3 0 1 1 2 0v2h4a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4ZM7 13a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0Zm7 0a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0ZM0 12h2v6H0Zm22 0h2v6h-2Z"/>
+  <text x="95" y="244" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">AI check</text>
+  <text x="148" y="245" font-weight="700" text-anchor="start">Do independent results support it?</text>
+  <text x="260" y="271" font-size="18" fill="#425867">Compare correctness before time or cost.</text>
+  <rect x="16" y="331" width="234" height="101" rx="12" fill="#d8f4ec"/>
+  <text x="133" y="360" font-weight="700" fill="#006756">Supported</text>
+  <text x="133" y="389">Propose adoption.</text>
+<g aria-hidden="true" transform="translate(38 396) scale(0.958333)"><circle cx="12" cy="12" r="12" fill="#6944a6"/><path fill="#fff" d="M8 8.2a4 4 0 1 1 8 0 4 4 0 1 1-8 0ZM5 18.6c.4-3.2 3.2-5.1 7-5.1s6.6 1.9 7 5.1a10 10 0 0 1-14 0Z"/></g>
+  <text x="149" y="414">Wait for approval.</text>
+  <rect x="270" y="331" width="234" height="101" rx="12" fill="#ffebdc"/>
+  <text x="387" y="360" font-weight="700" fill="#983b13">No clear benefit</text>
+  <text x="387" y="389">Keep current policy.</text>
+  <text x="387" y="414">Record the limits.</text>
+  </g>
+</svg>
