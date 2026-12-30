@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="448" viewBox="0 0 520 448" role="img" aria-labelledby="title desc">
   <title id="title">What happens after a merge or deployment?</title>
-  <desc id="desc">The agent uses approved checks to verify the version and outcome in the intended environment. If another step is needed after a pass, recheck its destination and permissions. Finish only when every required step has passed. Route failures back to intake.</desc>
+  <desc id="desc">The agent uses approved checks to verify the version and outcome in the intended environment. If another deployment is required, such as production after staging, recheck the destination and permissions first. Finish only when every required step has passed. Route failures back to intake.</desc>
   <rect width="520" height="448" rx="16" fill="#f3f7fa"/>
   <g font-family="Arial, sans-serif" font-size="20" fill="#142e3e">
   <g transform="translate(0 -99)" text-anchor="middle">
@@ -16,14 +16,14 @@
 <g transform="translate(60 112)">
 <rect width="442" height="94" rx="12" fill="#e1ecff"/>
 <g transform="translate(18 32) scale(.78)" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 13L12 2L23 13M12 2V23Q12 33 22 33H36"/></g>
-<text x="64" y="40" font-size="20" fill="#2159b7" font-weight="700">Passed · more steps left</text>
-<text x="64" y="66" font-size="18" fill="#152e46">Recheck risk and permissions.</text>
+<text x="64" y="40" font-size="20" fill="#2159b7" font-weight="700">Next deployment required</text>
+<text x="64" y="66" font-size="18" fill="#152e46">e.g. staging → production</text>
 </g>
 <path d="M30 272h23" fill="none" stroke="#496374" stroke-width="2"/><path d="M50 266v12l8-6z" fill="#496374"/>
 <g transform="translate(60 225)">
 <rect width="442" height="94" rx="12" fill="#def5ef"/>
 <g transform="translate(18 32) scale(.78)" fill="none" stroke="#006d60" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="19" r="17"/><path d="M10 19L16 25L28 13"/></g>
-<text x="64" y="40" font-size="20" fill="#006d60" font-weight="700">All steps passed</text>
+<text x="64" y="40" font-size="20" fill="#006d60" font-weight="700">Release verified</text>
 <text x="64" y="66" font-size="18" fill="#152e46">Save the evidence and finish.</text>
 </g>
 <path d="M30 385h23" fill="none" stroke="#496374" stroke-width="2"/><path d="M50 379v12l8-6z" fill="#496374"/>

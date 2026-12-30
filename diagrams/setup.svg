@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="448" viewBox="0 0 520 448" role="img" aria-labelledby="title desc">
   <title id="title">What can the factory safely do here?</title>
-  <desc id="desc">Learn the product. Trace merges and deployments. Could this reach production or users? No — Set merge and test deployment limits. Yes — Require release approval. Unknown — Stop and investigate.</desc>
+  <desc id="desc">Learn the product. Trace merges and deployments. Could this reach production or users? No — Set merge and test deployment limits. Yes — Require release approval. Unknown — Ask a person to clarify the destination.</desc>
   <rect width="520" height="448" rx="16" fill="#f3f7fa"/>
   <g fill="#496374">
     <path d="M259 90h2v14h5l-6 8-6-8h5z M259 189h2v14h5l-6 8-6-8h5z"/>
@@ -21,7 +21,7 @@
   <rect x="30" y="225" width="86" height="26" rx="6" fill="#2159b7"/>
   <text x="73" y="244" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Rule</text>
   <text x="128" y="245" font-weight="700" text-anchor="start">Production or real users?</text>
-  <text x="260" y="271" font-size="18" fill="#425867">If the destination is unknown, stop and investigate.</text>
+  <text x="260" y="271" font-size="18" fill="#425867">If the destination is unclear, ask a person.</text>
   <rect x="16" y="331" width="234" height="101" rx="12" fill="#d8f4ec"/>
   <text x="133" y="360" font-weight="700" fill="#006756">No</text>
   <text x="133" y="389">Set merge and test</text>
