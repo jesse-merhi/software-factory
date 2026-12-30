@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="572" viewBox="0 0 520 572" role="img" aria-labelledby="title desc">
   <title id="title">How does an agent take an issue through release?</title>
-  <desc id="desc">The triage agent hands ready, permitted work to the delivery agent. Another agent checks the evidence. Failed reviews return to the delivery agent. Major, risky or uncertain changes need a human decision. For production or any action that could reach real users, you approve the exact release. The agent rechecks permissions, executes it once and verifies the result.</desc>
+  <desc id="desc">The triage agent hands ready, permitted work to the delivery agent. Another agent checks the evidence. Failed reviews return to the delivery agent. Pause if the destination or permission is unclear. Follow the release guide for any change that cannot merge automatically. Major, risky or uncertain changes need a human decision. For production or any action that could reach real users, you approve the exact release. The agent rechecks permissions, executes it once and verifies the result.</desc>
   <rect width="520" height="572" rx="16" fill="#f3f7fa"/>
   <g font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="#142e3e">
     <rect x="16" y="16" width="406" height="74" rx="12" fill="white" stroke="#b3c5ce"/>
@@ -27,10 +27,9 @@
     <text x="133" y="508">Agent auto-merges</text>
     <text x="133" y="534">if permitted.</text>
     <rect x="270" y="447" width="234" height="109" rx="12" fill="#ffebdc"/>
-<g aria-hidden="true" transform="translate(320 458) scale(1.04167)"><circle cx="12" cy="12" r="12" fill="#6944a6"/><path fill="#fff" d="M8 8.2a4 4 0 1 1 8 0 4 4 0 1 1-8 0ZM5 18.6c.4-3.2 3.2-5.1 7-5.1s6.6 1.9 7 5.1a10 10 0 0 1-14 0Z"/></g>
-    <text x="404" y="478" font-weight="700" fill="#983b13">Otherwise</text>
-    <text x="387" y="508">You approve, then</text>
-    <text x="387" y="534">the agent ships.</text>
+    <text x="387" y="478" font-weight="700" fill="#983b13">Otherwise</text>
+    <text x="387" y="508">Pause and follow</text>
+    <text x="387" y="534">the release guide.</text>
   </g>
   <g fill="#496374">
     <path d="M218 90h2v14h5l-6 8-6-8h5z M218 189h2v14h5l-6 8-6-8h5z M218 288h2v31h5l-6 8-6-8h5z"/>

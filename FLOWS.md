@@ -15,7 +15,7 @@ With automatic pickup enabled, the triage agent checks the issue. When it is rea
 
 ![The triage agent hands ready work to the delivery agent. Another agent checks the proof. A failed check returns the work for correction. A verified change still needs permission to merge.](diagrams/autonomous.svg)
 
-Follow the details from [triaging the issue](#check-whether-an-agent-can-start) through [review](#decide-whether-the-proof-is-enough) and [release](#explain-merge-and-verify-release). The [review diagram](workflow.svg) shows exactly what a trivial change can skip.
+If the agent cannot merge automatically, follow the [release guide](#explain-merge-and-verify-release). Missing permission stops the action. A live release needs its own explicit instruction. See [triage](#check-whether-an-agent-can-start) and [review](#decide-whether-the-proof-is-enough) for earlier steps. The [review diagram](workflow.svg) shows exactly what a trivial change can skip.
 
 ## Onboard a repository
 
