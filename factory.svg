@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="2920" viewBox="0 0 1520 2920" font-family="Arial, sans-serif" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="3120" viewBox="0 0 1520 3120" font-family="Arial, sans-serif" role="img" aria-labelledby="title desc">
   <title id="title">Software Factory · How work moves from a request to a verified release</title>
-  <desc id="desc">Set merge, test deployment, repair and notification rules at setup. Independent reviews are required. Record evidence for every change. Agents may quietly merge low-risk work and deploy to isolated test environments when allowed. Only humans can start production deployments and actions that could reach real users. Stop on uncertainty. A failed build or release goes back to one agent for repair under the same rules.</desc>
+  <desc id="desc">Set merge, test deployment, repair and notification rules at setup. Independent reviews are required. Record evidence for every change. Agents may quietly merge low-risk work and deploy to isolated test environments when allowed. Only humans can start production deployments and actions that could reach real users. Stop on uncertainty. A failed build or release returns to one agent for repair under the same rules. Recheck each remaining target before closing the work.</desc>
   <defs>
     <marker id="flow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#2157be"/></marker>
     <marker id="learn" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#006d61"/></marker>
@@ -8,7 +8,7 @@
     <marker id="light" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#9cd6e6"/></marker>
     <marker id="side" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#58748a"/></marker>
   </defs>
-    <rect x="0" y="0" width="1520" height="2920" rx="24" fill="#f4f7fa"/>
+    <rect x="0" y="0" width="1520" height="3120" rx="24" fill="#f4f7fa"/>
   <g id="key">
     <text x="64" y="67" font-size="46" fill="#152e42" font-weight="700">Software Factory</text>
     <path d="M824 52h46" fill="none" stroke="#2157be" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#flow)"/>
@@ -164,38 +164,38 @@
     <rect x="540" y="1529" width="45" height="34" rx="8" fill="#2157be"/>
     <text x="562.5" y="1554" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">05</text>
     <text x="599" y="1555" font-size="26" fill="#152e42" font-weight="700">Check the release path</text>
-    <text x="540" y="1590" font-size="22" fill="#152e42">Log the change, evidence and risks.</text>
+    <text x="540" y="1590" font-size="22" fill="#152e42">Record what changed, evidence and risk.</text>
     <text x="540" y="1619" font-size="22" fill="#152e42">Trace every step that a merge or</text>
     <text x="540" y="1648" font-size="22" fill="#152e42">deployment starts, even delayed jobs.</text>
     <path d="M760 1673V1712" fill="none" stroke="#2157be" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#flow)"/>
     <path d="M760 1716L1002 1773 760 1830 518 1773Z" fill="#fff" stroke="#608bdd" stroke-width="2"/>
     <text x="760" y="1781" font-size="24" fill="#152e42" font-weight="700" text-anchor="middle">Who can start it?</text>
     <path d="M518 1773H273Q261 1773 261 1785V1886" fill="none" stroke="#a44314" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#retry)"/>
-    <text x="276" y="1756" font-size="21" fill="#a44314" font-weight="700" text-anchor="middle">Could reach users or production</text>
+    <text x="276" y="1756" font-size="21" fill="#a44314" font-weight="700" text-anchor="middle">Production, real users or high risk</text>
     <path d="M1002 1773H1247Q1259 1773 1259 1785V1886" fill="none" stroke="#a44314" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#retry)"/>
-    <text x="1240" y="1756" font-size="21" fill="#a44314" font-weight="700" text-anchor="middle">Risky, unclear or blocked</text>
+    <text x="1240" y="1756" font-size="21" fill="#a44314" font-weight="700" text-anchor="middle">Unclear or blocked</text>
     <path d="M760 1830V1886" fill="none" stroke="#2157be" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#flow)"/>
-    <text x="780" y="1867" font-size="20" fill="#2157be" font-weight="700">Low risk · No live impact</text>
+    <text x="780" y="1867" font-size="20" fill="#2157be" font-weight="700">Allowed · Low risk · Isolated</text>
     <rect x="64" y="1890" width="394" height="183" rx="18" fill="#f1ecfb" stroke="#bda6df" stroke-width="2"/>
     <text x="86" y="1930" font-size="25" fill="#63439b" font-weight="700">Only a human can start it</text>
     <text x="86" y="1967" font-size="20" fill="#152e42">Show the version, risks and proof.</text>
-    <text x="86" y="1996" font-size="20" fill="#152e42">Wait for the user to start the action,</text>
-    <text x="86" y="2025" font-size="20" fill="#152e42">even if merging would trigger it.</text>
-    <text x="86" y="2054" font-size="20" fill="#152e42">The agent only tracks the result.</text>
+    <text x="86" y="1996" font-size="20" fill="#152e42">If merging would ship it, only</text>
+    <text x="86" y="2025" font-size="20" fill="#152e42">the user can start that merge.</text>
+    <text x="86" y="2054" font-size="20" fill="#152e42">If the user declines, stop.</text>
     <rect x="518" y="1890" width="484" height="183" rx="18" fill="#e0f5ef" stroke="#72bcaa" stroke-width="2"/>
     <text x="540" y="1930" font-size="25" fill="#006d61" font-weight="700">Agent merges or deploys</text>
     <text x="540" y="1967" font-size="21" fill="#152e42">Auto-merge on allowed branches.</text>
     <text x="540" y="1996" font-size="21" fill="#152e42">Deploy only to isolated test targets.</text>
-    <text x="540" y="2025" font-size="21" fill="#152e42">Require permission for each action.</text>
+    <text x="540" y="2025" font-size="21" fill="#152e42">Check each permission first.</text>
     <text x="540" y="2054" font-size="21" fill="#152e42">Log the result. No routine message.</text>
     <rect x="1062" y="1890" width="394" height="183" rx="18" fill="#fff1e6" stroke="#e8b58b" stroke-width="2"/>
     <text x="1084" y="1930" font-size="25" fill="#a44314" font-weight="700">Pause and ask the user</text>
     <text x="1084" y="1967" font-size="20" fill="#152e42">Explain the impact, evidence and</text>
     <text x="1084" y="1996" font-size="20" fill="#152e42">decision needed. Stop if the route</text>
     <text x="1084" y="2025" font-size="20" fill="#152e42">is unclear or permission is missing.</text>
-    <text x="1084" y="2054" font-size="20" fill="#152e42">Review changed code again.</text>
+    <text x="1084" y="2054" font-size="20" fill="#152e42">Code changed? Restart at step 03.</text>
     <path d="M1456 1977H1468Q1476 1977 1476 1969V1605Q1476 1593 1464 1593H1006" fill="none" stroke="#2157be" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#flow)"/>
-    <text x="1232" y="1578" font-size="20" fill="#2157be" font-weight="700" text-anchor="middle">Recheck after a decision</text>
+    <text x="1232" y="1578" font-size="20" fill="#2157be" font-weight="700" text-anchor="middle">Same code · Recheck permissions</text>
     <path d="M261 2073V2166Q261 2178 273 2178H514" fill="none" stroke="#2157be" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#flow)"/>
     <text x="288" y="2163" font-size="20" fill="#2157be" font-weight="700">User started it</text>
     <path d="M760 2073V2096" fill="none" stroke="#2157be" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#flow)"/>
@@ -214,24 +214,30 @@
     <text x="488" y="2163" font-size="20" fill="#2157be" font-weight="700" text-anchor="middle">Yes</text>
     <text x="1032" y="2163" font-size="20" fill="#a44314" font-weight="700" text-anchor="middle">No</text>
     <path d="M518 2177H462" fill="none" stroke="#2157be" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#flow)"/>
-    <rect x="64" y="2090" width="394" height="177" rx="18" fill="#e0f5ef" stroke="#72bcaa" stroke-width="2"/>
-    <text x="86" y="2131" font-size="25" fill="#006d61" font-weight="700">Record the outcome</text>
-    <text x="86" y="2171" font-size="21" fill="#152e42">Log what worked and where.</text>
-    <text x="86" y="2200" font-size="21" fill="#152e42">Follow up on reported incidents.</text>
-    <text x="86" y="2229" font-size="21" fill="#152e42">Close the ticket when allowed.</text>
+    <path d="M261 2119L458 2177 261 2235 64 2177Z" fill="#fff" stroke="#608bdd" stroke-width="2"/>
+    <text x="261" y="2185" font-size="23" fill="#152e42" font-weight="700" text-anchor="middle">More targets?</text>
+    <path d="M261 2235V2294" fill="none" stroke="#2157be" stroke-width="3.3" marker-end="url(#flow)"/>
+    <text x="281" y="2273" font-size="20" fill="#2157be" font-weight="700">No</text>
+    <path d="M64 2177H60Q50 2177 50 2167V1395Q50 1383 62 1383H514" fill="none" stroke="#2157be" stroke-width="3.3" marker-end="url(#flow)"/>
+    <text x="80" y="1368" font-size="20" fill="#2157be" font-weight="700">Yes · Check the next target</text>
+    <rect x="64" y="2298" width="394" height="152" rx="18" fill="#e0f5ef" stroke="#72bcaa" stroke-width="2"/>
+    <text x="86" y="2334" font-size="25" fill="#006d61" font-weight="700">Record the outcome</text>
+    <text x="86" y="2367" font-size="21" fill="#152e42">Log what worked and where.</text>
+    <text x="86" y="2396" font-size="21" fill="#152e42">Follow up on reported incidents.</text>
+    <text x="86" y="2425" font-size="21" fill="#152e42">Close the ticket when allowed.</text>
     <path d="M1002 2177H1058" fill="none" stroke="#a44314" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#retry)"/>
     <rect x="1062" y="2090" width="394" height="177" rx="18" fill="#fff1e6" stroke="#e8b58b" stroke-width="2"/>
-    <text x="1084" y="2131" font-size="25" fill="#a44314" font-weight="700">Assign an agent to fix it</text>
-    <text x="1084" y="2171" font-size="21" fill="#152e42">Reuse the ticket and lead if present.</text>
-    <text x="1084" y="2200" font-size="21" fill="#152e42">Review and retest any repair.</text>
-    <text x="1084" y="2229" font-size="21" fill="#152e42">Flag user impact or blockers.</text>
+    <text x="1084" y="2131" font-size="25" fill="#a44314" font-weight="700">Repair if permitted</text>
+    <text x="1084" y="2171" font-size="21" fill="#152e42">Keep one agent and one ticket.</text>
+    <text x="1084" y="2200" font-size="21" fill="#152e42">Fix the cause. Review and retest.</text>
+    <text x="1084" y="2229" font-size="21" fill="#152e42">Alert on user impact or blockers.</text>
   </g>
   <g id="return" transform="translate(0 100)">
     <path d="M1456 2387H1480Q1494 2387 1494 2373V1518" fill="none" stroke="#a44314" stroke-width="3.3" stroke-linejoin="round"/>
     <path d="M1494 1010V663Q1494 649 1480 649H1460" fill="none" stroke="#a44314" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#retry)"/>
     <text x="1494" y="1264" transform="rotate(-90 1494 1264)" font-size="21" fill="#a44314" font-weight="700" text-anchor="middle">Failed builds and releases return to intake</text>
   </g>
-  <g id="learning" transform="translate(0 310)">
+  <g id="learning" transform="translate(0 510)">
     <rect x="48" y="2300" width="1424" height="257" rx="24" fill="#def3ed" stroke="#89c8b9" stroke-width="2"/>
     <text x="80" y="2347" font-size="30" fill="#006d61" font-weight="700">Continuous improvement</text>
     <text x="1438" y="2345" font-size="21" fill="#006d61" text-anchor="end">Runs separately on a schedule or when new evidence arrives.</text>
@@ -259,8 +265,8 @@
     <text x="1141" y="2456" font-size="21" fill="#152e42">Drop ideas that didn’t help.</text>
     <text x="1141" y="2485" font-size="21" fill="#152e42">Get approval before changing</text>
     <text x="1141" y="2514" font-size="21" fill="#152e42">rules or workflows.</text>
-    <path d="M1282 2557V2575Q1282 2587 1270 2587H36Q22 2587 22 2573V1270" fill="none" stroke="#006d61" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 7"/>
-    <text x="30" y="1010" font-size="22" fill="#006d61" font-weight="700" text-anchor="middle" transform="rotate(-90 30 1010)">Approved improvements return to the tracker</text>
-    <path d="M22 750V684Q22 671 35 671H475Q488 671 488 658V451Q488 438 501 438H514" fill="none" stroke="#006d61" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#learn)" stroke-dasharray="8 7"/>
+    <path d="M1282 2557V2575Q1282 2587 1270 2587H36Q22 2587 22 2573V1070" fill="none" stroke="#006d61" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 7"/>
+    <text x="30" y="810" font-size="22" fill="#006d61" font-weight="700" text-anchor="middle" transform="rotate(-90 30 810)">Approved improvements return to the tracker</text>
+    <path d="M22 550V484Q22 471 35 471H475Q488 471 488 458V251Q488 238 501 238H514" fill="none" stroke="#006d61" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#learn)" stroke-dasharray="8 7"/>
   </g>
 </svg>

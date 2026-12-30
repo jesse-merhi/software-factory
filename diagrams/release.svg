@@ -16,7 +16,7 @@
   <text x="260" y="171" font-size="18" fill="#425867">Check reviews, permissions and where it ends.</text>
   <rect x="16" y="214" width="488" height="74" rx="12" fill="#e5edff" stroke="#9cb8f3"/>
   <text x="260" y="244" font-weight="700">Can the agent act on its own?</text>
-  <text x="260" y="270" font-size="18" fill="#425867">Low risk, permitted and isolated from production.</text>
+  <text x="260" y="270" font-size="18" fill="#425867">Low risk, allowed, no production or user impact.</text>
   <rect x="16" y="331" width="234" height="101" rx="12" fill="#d8f4ec"/>
   <text x="133" y="360" font-weight="700" fill="#006756">Yes</text>
   <text x="133" y="389">Merge or deploy</text>

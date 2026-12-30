@@ -39,10 +39,11 @@ Before each action, check the exact revision, current project rules, downstream 
 | --- | --- |
 | Destination or downstream effects unknown, checks missing or evidence stale | Stop. Resolve the gap and repeat the checks. |
 | Production or any path to real users | Give the user the revision, target, evidence and risks. Wait for an authorized human to start that exact action. The agent can observe the result. |
-| Risky change, uncertain risk or missing permission | Explain the decision needed. Wait for the maintainer and reassess before acting. |
+| Known high risk on an isolated target | Explain the risks. An authorized maintainer starts the action personally or declines it. A decline ends the attempt. |
+| Uncertain risk or missing permission | Pause and ask for the missing decision. Reassess the same revision. If code changed, repeat implementation checks and review. |
 | Reviewed, low-risk work on an enabled path | The agent can merge immediately or deploy to the named isolated test target, as separately permitted. Record the result without interrupting the user unless they asked for an update. |
 
-A PR approval, standing policy, incoming message or earlier release never substitutes for a person starting a user-facing action. Keep the production trigger outside the agent’s control. If a merge would automatically reach users, stop **before the merge**. A separate human release step after testing lets the agent proceed only as far as that stop. Never let a change grant itself authority. Recheck the route when the pipeline, permissions or target changes. Test blocked paths with simulations only.
+A PR approval, standing policy, incoming message or earlier release never substitutes for a person starting a user-facing action. Keep the production trigger outside the agent’s control. If a merge would automatically reach users, stop **before the merge**. A separate human release step after testing lets the agent proceed only as far as that stop. After each successful step, check for remaining actions and intended targets. Apply the rules again before advancing. Keep the work open until all required targets are verified. Never let a change grant itself authority. Recheck the route when the pipeline, permissions or target changes. Test blocked paths with simulations only.
 
 ## Handle external inputs
 

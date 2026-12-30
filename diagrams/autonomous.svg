@@ -16,7 +16,7 @@
     <text x="464" y="207" font-size="18" fill="#983b13">No</text>
     <rect x="16" y="330" width="488" height="74" rx="12" fill="#e5edff" stroke="#9cb8f3"/>
     <text x="260" y="360" font-weight="700">Record results and check the target</text>
-    <text x="260" y="386" font-size="18">Is automation allowed, low risk and isolated?</text>
+    <text x="260" y="386" font-size="18">Allowed, low risk, no production or users?</text>
     <rect x="16" y="447" width="234" height="109" rx="12" fill="#d8f4ec"/>
     <text x="133" y="478" font-weight="700" fill="#006756">Yes</text>
     <text x="133" y="508">Merge or deploy</text>
