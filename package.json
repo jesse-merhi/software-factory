@@ -1,0 +1,17 @@
+{
+  "name": "software-factory",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "factory": "bun src/cli.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "effect": "4.2.1",
+    "@effect/sql-sqlite-bun": "4.2.1"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "@types/bun": "1.4.5"
+  }
+}

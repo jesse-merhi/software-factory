@@ -2,7 +2,9 @@
 
 A portable way to take a request from an issue to a verified release. A reader who missed the entire conversation should be able to decide whether to ship the change.
 
-**Design stage.** There is no installer or automated enforcement yet.
+**Local prototype.** The first working example checks whether a README change has independent evidence. It stops before merge. The rest of the workflow below describes the design.
+
+With Bun 1.5 and Git installed, run `bun install --frozen-lockfile` and `bun run factory --help`. Run `bun test` for the isolated, scripted checks. They use a local copy of issue #2 and make no model calls or GitHub writes.
 
 - [Read the product specification](SPEC.md) and see [how the workflow handles missing proof](SPEC.md#three-walkthroughs).
 - [Start with the first working increment](https://github.com/jesse-merhi/software-factory/issues/2). Even a one-line change needs an independent check of its evidence.
@@ -39,6 +41,7 @@ The agent verifies the result and records the evidence. A successful staging run
 - **An open issue** · [Let an agent take it through release](FLOWS.md#handle-an-issue-autonomously)
 - **A request to improve a feature** · [Compare the old and new behavior with an application eval](FLOWS.md#evaluate-an-application-change)
 - **A change awaiting review** · [Check the evidence](FLOWS.md#decide-whether-the-proof-is-enough)
+- **A rejected change** · [Respond to a rejected change](FLOWS.md#respond-to-a-rejected-change)
 - **A run that stopped** · [Recover without duplicating work](FLOWS.md#resume-interrupted-work)
 - **Ongoing improvement** · [Find defects](FLOWS.md#find-problems-proactively), [prevent repeat mistakes](FLOWS.md#turn-feedback-into-a-standard) or [test a new idea](FLOWS.md#test-an-idea-from-research)
 
