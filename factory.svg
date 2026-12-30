@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2460" height="1900" viewBox="0 0 2460 1900" font-family="Arial, sans-serif" role="img" aria-labelledby="title desc">
 <title id="title">Software Factory · From request to release</title>
-<desc id="desc">Intake enriches direct filings in place. One workflow connects a triage agent and a separate delivery agent. The triage agent verifies the issue and records readiness. When allowed, the workflow hands the same issue and evidence to the delivery agent for implementation and testing. After independent review, the delivery agent checks where a merge could lead and which permissions apply. The workflow rechecks permissions before proceeding. The agent merges minor, low-risk changes on authorized isolated paths. Major, risky or uncertain work requires approval and resolution of concerns first. For production or any action that could reach real users, you approve the exact release. The agent rechecks permissions, executes it once and verifies the result. Save the evidence and finish on success. Route failures back to intake.</desc>
+<desc id="desc">Intake enriches direct filings in place. One workflow connects a triage agent and a separate delivery agent. The triage agent verifies the issue and records readiness. When allowed, the workflow hands the same issue and evidence to the delivery agent for implementation and testing. After independent review, the delivery agent checks where a merge could lead and which permissions apply. The workflow rechecks permissions before proceeding. The agent merges minor, low-risk changes on authorized isolated paths. Major, risky or uncertain work requires approval and resolution of concerns first. For production or any action that could reach real users, you approve the exact release. The agent rechecks permissions, executes it once and verifies the result. Save the evidence and finish on success. Route failures back to intake. Continuous improvement evaluates models and reasoning effort by task and sends approved changes through intake. Risky or uncertain changes require additional reviewers.</desc>
 <defs>
 <marker id="flow" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#2159b7"/></marker>
 <marker id="retry" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#a64217"/></marker>
@@ -62,13 +62,13 @@
 <rect x="74" y="616" width="810" height="189" rx="22" fill="#ddf3ed" stroke="#abd9cf" stroke-width="2"/>
 <g transform="translate(95 634) scale(0.79)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M36 53C36 43 22 39 22 25a25 24 0 1 1 50 0c0 14-14 18-14 28Z" fill="#ffda80"/><path d="M35 53h24v10l-8 8h-8l-8-8Z" fill="#fff"/><path d="M36 62h22m-16-9V37l-6-9 11 6 11-6-6 9v16M6 23h9m-4-15 7 6M80 23h10M77 14l7-7M13 43l7-6m56 0 8 6"/></g>
 <text x="190" y="676" font-size="31" fill="#006d60" font-weight="700">Continuous improvement</text>
-<text x="104" y="734" font-size="24" fill="#152e46">Feedback, research</text>
-<text x="104" y="765" font-size="24" fill="#152e46">and public posts</text>
-<path d="M331 742H380" fill="none" stroke="#006d60" stroke-width="4" stroke-linejoin="round" marker-end="url(#feedback)"/>
-<text x="399" y="751" font-size="25" fill="#006d60" font-weight="700">Test the idea</text>
-<path d="M566 742H616" fill="none" stroke="#006d60" stroke-width="4" stroke-linejoin="round" marker-end="url(#feedback)"/>
-<g aria-hidden="true" transform="translate(636 724) scale(1.5)"><circle cx="12" cy="12" r="12" fill="#6944a6"/><path fill="#fff" d="M8 8.2a4 4 0 1 1 8 0 4 4 0 1 1-8 0ZM5 18.6c.4-3.2 3.2-5.1 7-5.1s6.6 1.9 7 5.1a10 10 0 0 1-14 0Z"/></g>
-<text x="681" y="751" font-size="25" fill="#006d60" font-weight="700">Get approval</text>
+<text x="104" y="712" font-size="24" fill="#152e46">Feedback, research</text>
+<text x="104" y="743" font-size="24" fill="#152e46">and public posts</text>
+<path d="M331 720H380" fill="none" stroke="#006d60" stroke-width="4" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<text x="414" y="729" font-size="25" fill="#006d60" font-weight="700">Run evals</text>
+<path d="M566 720H616" fill="none" stroke="#006d60" stroke-width="4" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<g aria-hidden="true" transform="translate(636 702) scale(1.5)"><circle cx="12" cy="12" r="12" fill="#6944a6"/><path fill="#fff" d="M8 8.2a4 4 0 1 1 8 0 4 4 0 1 1-8 0ZM5 18.6c.4-3.2 3.2-5.1 7-5.1s6.6 1.9 7 5.1a10 10 0 0 1-14 0Z"/></g>
+<text x="681" y="729" font-size="25" fill="#006d60" font-weight="700">Get approval</text><text x="104" y="783" font-size="23" fill="#324f65">Use evals to choose the model and reasoning effort for each task.</text>
 <path d="M884 711H956Q972 711 972 695V560Q972 544 988 544H1068" fill="none" stroke="#006d60" stroke-width="4" stroke-linejoin="round" marker-end="url(#feedback)"/>
 </g>
 <g id="repair">
@@ -168,9 +168,9 @@
 <path aria-hidden="true" transform="translate(1778 486) scale(1.25)" fill="#fff" fill-rule="evenodd" d="M11 7V5a2.3 2.3 0 1 1 2 0v2h4a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4ZM7 13a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0Zm7 0a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0ZM0 12h2v6H0Zm22 0h2v6h-2Z"/>
 <text x="1862" y="509" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">AI check</text>
 <text x="1560" y="600" font-size="28" fill="#152e46" font-weight="700">Independent review</text>
-<text x="1560" y="646" font-size="23" fill="#324f65">One agent retests bugs on</text>
-<text x="1560" y="678" font-size="23" fill="#324f65">both versions. Another checks</text>
-<text x="1560" y="707" font-size="23" fill="#324f65">the evidence.</text>
+<text x="1560" y="646" font-size="23" fill="#324f65">Check evidence and retest bugs</text>
+<text x="1560" y="678" font-size="23" fill="#324f65">on both versions. Add reviewers</text>
+<text x="1560" y="707" font-size="23" fill="#324f65">if the change is risky or unclear.</text>
 <path d="M1490 596h43" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#flow)"/>
 <path d="M1942 596h43" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#flow)"/>
 <path d="M2156 508 L2322 596 2156 684 1990 596Z" stroke="#6593d5" stroke-width="2.5" fill="#ffffff"/>

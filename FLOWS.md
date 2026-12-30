@@ -119,7 +119,7 @@ Next, [review the evidence](#decide-whether-the-proof-is-enough). [All scenarios
 
 ![AI check — Assess risk and review the evidence. Rule — Did all required reviews pass? Accepted — Explain the result to a fresh reader. Rejected — Return findings or gaps to the author.](diagrams/proof.svg)
 
-A blocking review finding stops the change even if all stated claims are true. Only a trivial change allowed by policy may skip independent code review. A loaded page cannot prove a link reached the right section. Show the destination. Use screenshots for visible differences, video for a sequence, or requests and stored results for a service.
+Major, risky or uncertain changes need at least two independent code reviewers. A blocking review finding stops the change even if all stated claims are true. Only a trivial change allowed by policy may skip independent code review. A loaded page cannot prove a link reached the right section. Show the destination. Use screenshots for visible differences, video for a sequence, or requests and stored results for a service.
 
 If accepted, [prepare the handoff](#explain-merge-and-verify-release). Otherwise, [return the finding](#respond-to-a-rejected-change). [All scenarios](#how-the-factory-handles-work)
 
@@ -129,7 +129,7 @@ If accepted, [prepare the handoff](#explain-merge-and-verify-release). Otherwise
 
 ![Name the unresolved problem. Give the author up to two attempts. Is the finding resolved? Yes — Review the current revision and proof. Still blocked — A new agent tries once. Escalate if it fails.](diagrams/repair.svg)
 
-Stop on the first successful correction. Escalate only if the fresh attempt also fails. A provider outage leaves the task pending. A changed revision needs a current verdict, even when earlier observations are still relevant.
+Stop on the first successful correction. Escalate only if the fresh attempt also fails. If an agent goes offline, transfer its work to an approved replacement once ownership is clear. Resume from confirmed progress without consuming a correction attempt. If no replacement is available, keep the task pending and report the blocker. A changed revision needs a current verdict, even when earlier observations are still relevant.
 
 After a correction, [assess the new evidence](#decide-whether-the-proof-is-enough). [All scenarios](#how-the-factory-handles-work)
 
@@ -185,7 +185,7 @@ Once approved, [file or update an issue](#file-or-reuse-an-issue) for [agent pic
 
 ![Start with a hypothesis. Compare the same tasks both ways. Do independent results support it? Supported — Propose adoption. Wait for approval. No clear benefit — Keep current policy. Record the limits.](diagrams/research.svg)
 
-An opt-in sweep might find an idea on X or in a repository. Treat posts as leads. Test repeated runs with hidden faults, interruptions and cases that need no changes. A faster model that misses a defect fails the comparison. Keep watchlist and policy changes subject to approval.
+An opt-in sweep might find an idea on X or in a repository. Treat posts as leads. Test repeated runs with hidden faults, interruptions and cases that need no changes. Continuous improvement compares models and reasoning effort on the same tasks before recommending settings for each kind of work. A faster model that misses a defect fails the comparison. Keep watchlist and policy changes subject to approval.
 
 After approval, [file or update an issue](#file-or-reuse-an-issue) for [agent pickup](#check-whether-an-agent-can-start). [All scenarios](#how-the-factory-handles-work)
 
