@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2460" height="1900" viewBox="0 0 2460 1900" font-family="Arial, sans-serif" role="img" aria-labelledby="title desc">
 <title id="title">Software Factory · From request to release</title>
-<desc id="desc">Intake enriches direct filings in place. One workflow connects a triage agent and a separate delivery agent. The triage agent verifies the issue and records readiness. When allowed, the workflow hands the same issue and evidence to the delivery agent for implementation and testing. After independent review, the delivery agent checks where a merge could lead and which permissions apply. The workflow enforces actual permissions. The agent merges minor, low-risk changes on authorized isolated paths. Major, risky or uncertain work requires approval and resolution of concerns first. For production or any action that could reach real users, you approve the exact release. The agent rechecks permissions, executes it once and verifies the result. Verify the result and return failures to intake.</desc>
+<desc id="desc">Intake enriches direct filings in place. One workflow connects a triage agent and a separate delivery agent. The triage agent verifies the issue and records readiness. When allowed, the workflow hands the same issue and evidence to the delivery agent for implementation and testing. After independent review, the delivery agent checks where a merge could lead and which permissions apply. The workflow enforces actual permissions. The agent merges minor, low-risk changes on authorized isolated paths. Major, risky or uncertain work requires approval and resolution of concerns first. For production or any action that could reach real users, you approve the exact release. The agent rechecks permissions, executes it once and verifies the result. Keep watching pending runs. If another step is needed after a pass, recheck its destination and permissions. Finish only when every required step has passed. Route failures back to intake.</desc>
 <defs>
 <marker id="flow" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#2159b7"/></marker>
 <marker id="retry" markerWidth="6" markerHeight="6" refX="5.2" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#a64217"/></marker>
@@ -255,25 +255,39 @@
 <path aria-hidden="true" transform="translate(1625 924) scale(1.25)" fill="#fff" fill-rule="evenodd" d="M11 7V5a2.3 2.3 0 1 1 2 0v2h4a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4ZM7 13a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0Zm7 0a1.5 1.5 0 0 1 3 0v3a1.5 1.5 0 0 1-3 0ZM0 12h2v6H0Zm22 0h2v6h-2Z"/>
 <text x="1709" y="947" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">AI check</text>
 <text x="1529" y="1028" font-size="28" fill="#152e46" font-weight="700">Verify the result</text>
-<text x="1529" y="1075" font-size="23" fill="#324f65">Did this version</text>
-<text x="1529" y="1108" font-size="23" fill="#324f65">work on this target?</text>
-<path d="M1787 1038H1824" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#flow)"/>
-<path d="M1930 964 L2031 1038 1930 1112 1829 1038Z" stroke="#6593d5" stroke-width="2.5" fill="#ffffff"/>
-<text x="1930" y="1046" font-size="24" fill="#152e46" font-weight="700" text-anchor="middle">Status?</text>
-<rect x="2076" y="816" width="252" height="133" rx="18" fill="#e1ecff"/>
-<text x="2202" y="854" font-size="25" fill="#2159b7" font-weight="700" text-anchor="middle">More to verify</text>
-<text x="2202" y="891" font-size="22" fill="#152e46" text-anchor="middle">Recheck risk for</text>
-<text x="2202" y="919" font-size="22" fill="#152e46" text-anchor="middle">the next target.</text>
-<rect x="2076" y="972" width="252" height="133" rx="18" fill="#def5ef"/>
-<text x="2202" y="1010" font-size="25" fill="#006d60" font-weight="700" text-anchor="middle">All targets passed</text>
-<text x="2202" y="1063" font-size="22" fill="#152e46" text-anchor="middle">Log the outcome.</text>
-<rect x="2076" y="1128" width="252" height="133" rx="18" fill="#fff1e5"/>
-<text x="2202" y="1203" font-size="25" fill="#a64217" font-weight="700" text-anchor="middle">Failed</text>
-<path d="M1930 964V894Q1930 882 1942 882H2071" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#flow)"/>
-<path d="M2031 1038H2071" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#flow)"/>
-<path d="M1930 1112V1182Q1930 1194 1942 1194H2071" fill="none" stroke="#a64217" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#retry)"/>
+<text x="1529" y="1075" font-size="23" fill="#324f65">Did the change work</text>
+<text x="1529" y="1108" font-size="23" fill="#324f65">as expected here?</text>
+<path d="M1787 946H1821Q1837 946 1837 930V881Q1837 865 1853 865H1880" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M1787 985H1880" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#flow)"/>
+<path d="M1787 1105H1880" fill="none" stroke="#006d60" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<path d="M1787 1144H1821Q1837 1144 1837 1160V1209Q1837 1225 1853 1225H1880" fill="none" stroke="#a64217" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#retry)"/>
+<g transform="translate(1886 815)">
+<rect width="442" height="100" rx="18" fill="#e1ecff"/>
+<g transform="translate(24 31)" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 13L12 2L23 13M12 2V23Q12 33 22 33H36"/></g>
+<text x="84" y="41" font-size="26" fill="#2159b7" font-weight="700">Passed · more steps left</text>
+<text x="84" y="75" font-size="23" fill="#152e46">Recheck risk and permissions.</text>
+</g>
+<g transform="translate(1886 935)">
+<rect width="442" height="100" rx="18" fill="#edf2f7"/>
+<g transform="translate(24 31)" fill="none" stroke="#475e78" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="19" r="17"/><path d="M19 9V20L26 24"/></g>
+<text x="84" y="41" font-size="26" fill="#475e78" font-weight="700">Still running</text>
+<text x="84" y="75" font-size="23" fill="#152e46">Keep watching the same run.</text>
+</g>
+<g transform="translate(1886 1055)">
+<rect width="442" height="100" rx="18" fill="#def5ef"/>
+<g transform="translate(24 31)" fill="none" stroke="#006d60" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="19" r="17"/><path d="M10 19L16 25L28 13"/></g>
+<text x="84" y="41" font-size="26" fill="#006d60" font-weight="700">All steps passed</text>
+<text x="84" y="75" font-size="23" fill="#152e46">Save the evidence and finish.</text>
+</g>
+<g transform="translate(1886 1175)">
+<rect width="442" height="100" rx="18" fill="#fff1e5"/>
+<g transform="translate(24 31)" fill="none" stroke="#a64217" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="19" r="17"/><path d="M19 10V21M19 27v.4"/></g>
+<text x="84" y="41" font-size="26" fill="#a64217" font-weight="700">Failed</text>
+<text x="84" y="75" font-size="23" fill="#152e46">Return to intake for triage.</text>
+</g>
+<path d="M2080 815V780Q2080 764 2064 764H2012" fill="none" stroke="#2159b7" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#flow)"/>
 </g>
 </g>
 </g>
-<path d="M2328 1754H2394Q2416 1754 2416 1732V478Q2416 456 2394 456H2334" fill="none" stroke="#a64217" stroke-width="5" stroke-linejoin="round" marker-end="url(#retry)"/>
+<path d="M2328 1785H2394Q2416 1785 2416 1763V478Q2416 456 2394 456H2334" fill="none" stroke="#a64217" stroke-width="5" stroke-linejoin="round" marker-end="url(#retry)"/>
 </svg>

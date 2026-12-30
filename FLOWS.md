@@ -191,11 +191,13 @@ After approval, [file or update an issue](#file-or-reuse-an-issue) for [agent pi
 
 ## Check a release
 
-**What if the change merged but users still see the problem?**
+**What happens after a merge or deployment?**
 
-![Find the build or deployment. Verify the intended outcome. Did it work at the intended target? Verified — Record the result. Link the evidence. Failed or pending — Track pending runs. Report failed runs.](diagrams/delivery.svg)
+![The agent uses approved checks to verify the version and outcome in the intended environment. Keep watching pending runs. If another step is needed after a pass, recheck its destination and permissions. Finish only when every required step has passed. Route failures back to intake.](diagrams/delivery.svg)
 
-A pending deployment stays under observation. A failed default-branch build or deployment goes through [intake](SPEC.md#shared-issue-tracker). The triage agent checks the failure and hands [authorized repairs](SPEC.md#repair-a-failed-build-or-deployment) to the delivery agent. For example, if the latest main build fails after a rename, the agent can fix the reference and repeat the build. Duplicate alerts reuse the same investigation. The fix goes through normal review and delivery checks. For a production retry or rollback, the agent needs a new instruction from you. It then runs the approved action and verifies recovery.
+The agent uses approved checks and links the evidence for each step to the ticket or PR. Suppose the change passes in staging and the plan also calls for production. The agent keeps the issue open, checks the production risks and permissions, and asks you to approve that release. Once you confirm, the agent deploys and verifies the change in production. If staging is the final required step, the agent finishes there.
+
+While a deployment runs, the agent watches it without starting another one. A failed default-branch build or deployment goes through [intake](SPEC.md#shared-issue-tracker). The triage agent checks the failure and hands [authorized repairs](SPEC.md#repair-a-failed-build-or-deployment) to the delivery agent. For example, if the latest main build fails after a rename, the agent can fix the reference and repeat the build. Duplicate alerts reuse the same investigation. The fix goes through normal review and delivery checks. For a production retry or rollback, the agent needs a new instruction from you. It then runs the approved action and verifies recovery.
 
 Log quiet recoveries on the ticket. Alert the user promptly about possible impact or a blocker. Follow up with the verified outcome.
 
