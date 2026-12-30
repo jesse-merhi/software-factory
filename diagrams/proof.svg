@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="448" viewBox="0 0 520 448" role="img" aria-labelledby="title desc">
   <title id="title">Can this change go to the maintainer?</title>
-  <desc id="desc">Reassess risk on the final change. Complete the required reviews. Did all required reviews pass? Accepted — Explain the result to a fresh reader. Rejected — Return findings or gaps to the author.</desc>
+  <desc id="desc">Reassess risk on the final change. Complete the required reviews. Did all required reviews pass? Accepted — Explain the result to a fresh reader. Rejected — Return findings or gaps to the owner.</desc>
   <rect width="520" height="448" rx="16" fill="#f3f7fa"/>
   <g fill="#496374">
     <path d="M259 90h2v14h5l-6 8-6-8h5z M259 189h2v14h5l-6 8-6-8h5z"/>
@@ -32,6 +32,6 @@
   <rect x="270" y="331" width="234" height="101" rx="12" fill="#ffebdc"/>
   <text x="387" y="360" font-weight="700" fill="#983b13">Rejected</text>
   <text x="387" y="389">Return findings or</text>
-  <text x="387" y="414">gaps to the author.</text>
+  <text x="387" y="414">gaps to the owner.</text>
   </g>
 </svg>
