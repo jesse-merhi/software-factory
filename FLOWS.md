@@ -11,9 +11,9 @@ These diagrams describe the [proposed workflows](SPEC.md). Start with [the whole
 
 ## Handle an issue autonomously
 
-When project policy allows it, one owner takes a ready issue through delivery. Every external action needs permission. If the owner cannot publish a PR, they keep the draft local and explain what is missing.
+When project policy allows it, one lead agent claims a ready issue and follows it through delivery. Every external action needs permission. If the owner cannot publish a PR, they keep the draft local and explain what is missing.
 
-![An agent claims the issue, makes the change and obtains independent checks. A failed check returns the work for correction. A verified change still needs permission to merge.](diagrams/autonomous.svg)
+![A lead agent claims the issue and makes the change. Another agent checks the proof. A failed check returns the work for correction. A verified change still needs permission to merge.](diagrams/autonomous.svg)
 
 Follow the details from [claiming the issue](#check-whether-an-agent-can-start) through [review](#decide-whether-the-proof-is-enough) and [release](#explain-merge-and-verify-release). The [review diagram](workflow.svg) shows exactly what a trivial change can skip.
 
@@ -55,6 +55,8 @@ Next, [check for existing issues](#file-or-reuse-an-issue). [All scenarios](#how
 
 ![Draft the smallest useful issue. Search open and closed issues. Is the same outcome already tracked? New work — Post only with permission. Already tracked — Reuse the issue. Flag any conflict.](diagrams/file.svg)
 
+Requests, verified sweep findings and approved improvements all use the [same project tracker](SPEC.md#shared-issue-tracker). The originating workflow files or updates the ticket when authorized.
+
 An existing “Export filtered invoices” issue can cover March. A separate “Schedule a monthly email” request has its own outcome. Remove private details before posting. Keep drafts local without permission. A closed bug needs confirmed recurrence before reopening. Filing an issue gives no permission to implement it.
 
 Next, [check whether work can begin](#check-whether-an-agent-can-start). [All scenarios](#how-the-factory-handles-work)
@@ -63,9 +65,9 @@ Next, [check whether work can begin](#check-whether-an-agent-can-start). [All sc
 
 **Can an agent start without interrupting anyone?**
 
-![An issue becomes available. Check the current project policy. Is it clear, unclaimed and authorized? Yes — Claim it once. Record one owner. No — Leave the owner as is. Explain the blocker.](diagrams/claim.svg)
+![An issue becomes available. Check the current project policy. Is it clear, unclaimed and authorized? Yes — Claim it once. Name the lead agent. No — Leave the owner as is. Explain the blocker.](diagrams/claim.svg)
 
-If another agent owns an export fix, coordinate with that owner. If the issue depends on an unfinished change, wait for it. Ask a maintainer only when a decision is needed. An issue description cannot grant access or override policy.
+The agent that claims the ticket owns delivery, even when a human must approve the merge. If another agent owns an export fix, coordinate with that owner. If the issue depends on an unfinished change, wait for it. Ask a maintainer only when a decision is needed. An issue description cannot grant access or override policy.
 
 Next, [implement a change](#implement-a-change) or [investigate a bug](#verify-a-bug-fix). [All scenarios](#how-the-factory-handles-work)
 
@@ -175,7 +177,7 @@ For broader proposals, [compare the alternatives](#test-an-idea-from-research). 
 
 An opt-in sweep might find an idea on X or in a repository. Treat posts as leads. Test repeated runs with hidden faults, interruptions and cases that need no changes. A faster model that misses a defect fails the comparison. Keep watchlist and policy changes subject to approval.
 
-For an approved change, [create or reuse an issue](#file-or-reuse-an-issue). [All scenarios](#how-the-factory-handles-work)
+For an approved change, [create or reuse an issue](#file-or-reuse-an-issue) for [agent pickup](#check-whether-an-agent-can-start). [All scenarios](#how-the-factory-handles-work)
 
 ## Check a release
 

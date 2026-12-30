@@ -10,9 +10,9 @@ A portable way to take a request from an issue to a verified release. A reader w
 
 ## How the factory works
 
-[Open the full map](factory.svg) and zoom in to follow the numbered path down the middle. The sides show what feeds each step and what happens when work stops. Repository setup runs separately. The green loop brings approved improvements back as new work.
+[Open the full map](factory.svg) and zoom in to follow the numbered path down the middle. The sides show what feeds each step and what happens when work stops. Repository setup runs separately. The green loop sends approved improvements to the [shared issue tracker](SPEC.md#shared-issue-tracker) for a lead agent to pick up.
 
-![Software Factory map. Requests, events and sweeps enter triage. One owner builds the change and gathers proof. Independent checks can send it back. Approval precedes merge and release verification. Feedback and experiments inform future proposals.](factory.svg)
+![Software Factory map. Requests, events and sweeps enter triage. Authorized workflows file or update tickets in the shared tracker. A lead agent claims eligible work, builds the change and gathers proof. Another agent can reject insufficient proof. Approval precedes merge and release verification. Approved improvements return to the tracker.](factory.svg)
 
 ## Where do I start?
 

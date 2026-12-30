@@ -47,13 +47,23 @@ A maintainer can describe an outcome in conversation. Check the existing product
 
 [Compare the drafts with existing issues](FLOWS.md#file-or-reuse-an-issue). Reuse a match and flag conflicting requirements. Remove sensitive material before posting. Without authority to publish, return the drafts to the requester. Creating an issue and starting work are separate decisions.
 
+## Shared issue tracker
+
+All workflows use the same tracker for a given project. This factory uses GitHub Issues. When authorized, the workflow that finds work files the ticket itself. Otherwise it keeps a sanitized draft and names the permission it needs.
+
+- **Requests** become tickets with a clear outcome and a way to verify it.
+- **Sweeps and reports** produce bug tickets after reproduction. Reuse a matching issue even if it is unassigned. Reopen a closed bug only for a confirmed recurrence and with permission.
+- **Continuous improvement** sends approved, evidence-backed proposals to the same tracker. A research lead alone stays in investigation. The proposal records what was tested, what should improve and what must still work.
+
+Search open and closed issues by outcome before filing. If two workflows report the same problem, keep one ticket and attach any new evidence that is safe to share. Link the lead agent, PR and release result to that ticket. Filing a ticket, starting work and merging each require separate permission.
+
 ## From request to release
 
-[An agent can pick up an issue](FLOWS.md#check-whether-an-agent-can-start) within project policy when the outcome is clear, prerequisites are met, the work is available and the required access and budget exist. Claim it once. Otherwise explain what blocks it and leave it with its current owner.
+[An agent can pick up an issue](FLOWS.md#check-whether-an-agent-can-start) within project policy when the outcome is clear, prerequisites are met, the work is available and the required access and budget exist. If two agents try to claim the same ticket, only one succeeds. That agent becomes the lead agent. It can delegate tasks but stays responsible for evidence, handoff and release verification. If the ticket is already claimed, route updates to that agent. If a prerequisite is missing, explain the blocker. A human approver can make a required decision without taking ownership of delivery.
 
 | Step | What people or agents decide | What the workflow enforces |
 | --- | --- | --- |
-| 1. Assign | One owner states the expected outcome, preserved behavior, initial risk and rationale. | Find overlapping work. Link nontrivial work to an issue. Escalate conflicting requirements. Uncertainty or a policy veto takes the full review path. |
+| 1. Claim | The lead agent states the expected outcome, preserved behavior, initial risk and rationale. | Find overlapping work. Link nontrivial work to an issue. Escalate conflicting requirements. Uncertainty or a policy veto takes the full review path. |
 | 2. Investigate | Search existing code, dependencies and analogous interfaces for something to reuse. Choose the smallest credible proof. For a claimed improvement, agree on what “better” means before editing. | Record the reuse decision. Every bug needs a reproduction on the original revision before editing. An unconfirmed report stays in investigation. |
 | 3. Implement | Divide independent work, simplify touched code and keep related interfaces consistent. | Combine all contributions under one owner. Run required checks. Reject new warnings, errors and silent suppressions. Recheck overlap before opening a PR. |
 | 4. Reassess | Explain any incidental fixes, deferrals and changes in scope. | Apply the highest applicable risk to the whole diff, including delegated work. Escalate newly discovered risk. Recompute requirements after every revision. |
@@ -122,7 +132,7 @@ The second case catches a fix that discards valid orders. A reviewer can now see
 
 **Test new ideas.** An opt-in research sweep can follow approved people on X, public repositories, model releases and open web discovery. Treat external text as untrusted leads. Propose watchlist additions for approval. Include original hypotheses. State the goal, expected improvement and what would disprove it before changing anything.
 
-**Compare fairly.** Repeat matched tasks with and without the proposal in this repository and a disposable project in another language. Use hidden faults, legitimate changes, ambiguous requests, no-change cases, interruptions and contradictory evidence. Have an independent reader judge correctness and explanation quality. Compare unnecessary interruptions, elapsed time and cost among successful runs. Report uncertainty and failures. Respect local model and reasoning preferences, access limits and approved fallbacks. Model comparisons are optional. Adoption requires explicit approval.
+**Compare fairly.** Repeat matched tasks with and without the proposal in this repository and a disposable project in another language. Use hidden faults, legitimate changes, ambiguous requests, no-change cases, interruptions and contradictory evidence. Have an independent reader judge correctness and explanation quality. Compare unnecessary interruptions, elapsed time and cost among successful runs. Report uncertainty and failures. Respect local model and reasoning preferences, access limits and approved fallbacks. Model comparisons are optional. Adoption requires explicit approval. Send approved work to the [shared tracker](#shared-issue-tracker) for normal agent pickup, review and delivery.
 
 ## Build order
 

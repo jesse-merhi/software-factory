@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1520" height="2112" viewBox="0 0 1520 2112" font-family="Arial, sans-serif" role="img" aria-labelledby="title desc">
   <title id="title">Software Factory · How work moves from a request to a verified release</title>
-  <desc id="desc">Set up each repository once. Requests, issues, reports and system events enter triage. One owner takes authorized work through measurement, implementation, independent review and a decision. Rejected work returns for correction. Missing permission pauses delivery. Verify release and investigate failures. Durable workflows reconcile interruptions. Research, feedback and measured experiments can propose improvements through the same process.</desc>
+  <desc id="desc">Set up each repository once. Requests, reports and system events enter triage. Authorized workflows create or update tickets in the shared project tracker. A lead agent claims eligible work and takes it through measurement, implementation and review. Another agent checks the evidence for every change. Bug fixes also need independent replay and nontrivial changes need code review. Rejected work returns for correction. Missing permission pauses delivery. Verify release and investigate failures. Approved improvements return to the tracker for agent pickup.</desc>
   <defs>
     <marker id="flow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#2157be"/></marker>
     <marker id="learn" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#006d61"/></marker>
@@ -57,14 +57,14 @@
     <text x="126" y="555" font-size="23" fill="#152e42" font-weight="700">People and their agents</text>
     <text x="126" y="584" font-size="21" fill="#355269">Clarify the intended result.</text>
     <path transform="translate(88 623)" d="M2 12a10 10 0 1 0 20 0 10 10 0 0 0-20 0M10 12a2 2 0 1 0 4 0 2 2 0 0 0-4 0" fill="none" stroke="#355269" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="126" y="642" font-size="23" fill="#152e42" font-weight="700">Open issues and proposals</text>
+    <text x="126" y="642" font-size="23" fill="#152e42" font-weight="700">Open issues</text>
     <text x="126" y="671" font-size="21" fill="#355269">Find dependencies and owners.</text>
     <path transform="translate(88 710)" d="M3 16V9a9 9 0 0 1 18 0v7m-18-6h4v7H3Zm18 0h-4v7h4Zm0 7q0 5-9 5" fill="none" stroke="#355269" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="126" y="729" font-size="23" fill="#152e42" font-weight="700">Customer reports</text>
     <text x="126" y="758" font-size="21" fill="#355269">Keep private details local.</text>
     <path d="M88 787H433" fill="none" stroke="#bccedb" stroke-width="1.5" stroke-linejoin="round"/>
     <text x="88" y="827" font-size="21" fill="#2157be" font-weight="700">One issue per usable outcome.</text>
-    <path d="M458 539H514" fill="none" stroke="#58748a" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#side)"/>
+    <path d="M458 501H514" fill="none" stroke="#58748a" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#side)"/>
     <rect x="1062" y="447" width="394" height="407" rx="18" fill="#ffffff"/>
     <text x="1086" y="491" font-size="27" fill="#152e42" font-weight="700">Events and sweeps</text>
     <path d="M1086 513H1431" fill="none" stroke="#bccedb" stroke-width="1.5" stroke-linejoin="round"/>
@@ -75,27 +75,30 @@
     <text x="1124" y="642" font-size="23" fill="#152e42" font-weight="700">Alerts and deployments</text>
     <text x="1124" y="671" font-size="21" fill="#355269">Check the service and monitor.</text>
     <path transform="translate(1086 710)" d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M2 12h20" fill="none" stroke="#355269" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="1124" y="729" font-size="23" fill="#152e42" font-weight="700">Scheduled investigations</text>
+    <text x="1124" y="729" font-size="23" fill="#152e42" font-weight="700">Scheduled sweeps</text>
     <text x="1124" y="758" font-size="21" fill="#355269">Reproduce suspected defects.</text>
     <path d="M1086 787H1431" fill="none" stroke="#bccedb" stroke-width="1.5" stroke-linejoin="round"/>
     <text x="1086" y="827" font-size="21" fill="#2157be" font-weight="700">Filter stale or repeated events.</text>
-    <path d="M1062 539H1006" fill="none" stroke="#58748a" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#side)"/>
-    <rect x="518" y="447" width="484" height="175" rx="18" fill="#edf3ff" stroke="#90b1ef" stroke-width="2"/>
-    <rect x="540" y="465" width="45" height="34" rx="8" fill="#2157be"/>
-    <text x="562.5" y="490" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">01</text>
-    <text x="599" y="491" font-size="26" fill="#152e42" font-weight="700">Triage the input</text>
-    <text x="540" y="531" font-size="22" fill="#152e42">Check the source and look for a match.</text>
-    <text x="540" y="561" font-size="22" fill="#152e42">Reuse a match or draft a new issue.</text>
-    <text x="540" y="591" font-size="22" fill="#152e42">Reproduce bugs before filing.</text>
-    <path d="M760 622V676" fill="none" stroke="#2157be" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#flow)"/>
-    <text x="780" y="656" font-size="20" fill="#2157be" font-weight="700">Ready to start</text>
-    <rect x="518" y="680" width="484" height="174" rx="18" fill="#edf3ff" stroke="#90b1ef" stroke-width="2"/>
-    <rect x="540" y="698" width="45" height="34" rx="8" fill="#2157be"/>
-    <text x="562.5" y="723" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">02</text>
-    <text x="599" y="724" font-size="26" fill="#152e42" font-weight="700">Assign one owner</text>
-    <text x="540" y="764" font-size="22" fill="#152e42">Confirm scope, access and budget.</text>
-    <text x="540" y="794" font-size="22" fill="#152e42">Check for overlap, then claim once.</text>
-    <text x="540" y="824" font-size="22" fill="#152e42">Agree on what success looks like.</text>
+    <path d="M1062 501H1006" fill="none" stroke="#58748a" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#side)"/>
+    <rect x="518" y="447" width="484" height="108" rx="18" fill="#edf3ff" stroke="#90b1ef" stroke-width="2"/>
+    <rect x="540" y="458" width="45" height="34" rx="8" fill="#2157be"/>
+    <text x="562.5" y="483" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">01</text>
+    <text x="599" y="484" font-size="26" fill="#152e42" font-weight="700">Triage the input</text>
+    <text x="540" y="515" font-size="22" fill="#152e42">Check the source and clarify the goal.</text>
+    <text x="540" y="542" font-size="22" fill="#152e42">Reproduce bugs before filing.</text>
+    <path d="M760 555V583" fill="none" stroke="#2157be" stroke-width="3.3" marker-end="url(#flow)"/>
+    <rect x="518" y="587" width="484" height="121" rx="18" fill="#102d42"/>
+    <text x="760" y="622" font-size="27" fill="#a7ede1" font-weight="700" text-anchor="middle">Shared issue tracker</text>
+    <text x="760" y="656" font-size="22" fill="#ffffff" text-anchor="middle">Authorized workflows create tickets</text>
+    <text x="760" y="685" font-size="22" fill="#ffffff" text-anchor="middle">or update matching ones.</text>
+    <path d="M760 708V741" fill="none" stroke="#2157be" stroke-width="3.3" marker-end="url(#flow)"/>
+    <text x="780" y="733" font-size="19" fill="#2157be" font-weight="700">Ready for pickup</text>
+    <rect x="518" y="745" width="484" height="109" rx="18" fill="#edf3ff" stroke="#90b1ef" stroke-width="2"/>
+    <rect x="540" y="756" width="45" height="34" rx="8" fill="#2157be"/>
+    <text x="562.5" y="781" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">02</text>
+    <text x="599" y="782" font-size="26" fill="#152e42" font-weight="700">One agent claims the ticket</text>
+    <text x="540" y="813" font-size="22" fill="#152e42">Check access, budget and overlap first.</text>
+    <text x="540" y="840" font-size="22" fill="#152e42">That agent leads delivery through release.</text>
     <path d="M760 854V907" fill="none" stroke="#2157be" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#flow)"/>
   </g>
   <g id="delivery">
@@ -120,16 +123,19 @@
     <text x="599" y="1192" font-size="26" fill="#152e42" font-weight="700">Does the proof hold up?</text>
     <text x="540" y="1232" font-size="22" fill="#152e42">Reassess risk across the full change.</text>
     <text x="540" y="1262" font-size="22" fill="#152e42">Require all applicable reviews to pass.</text>
-    <text x="540" y="1292" font-size="22" fill="#152e42">Another agent checks every claim.</text>
-    <rect x="64" y="1148" width="394" height="272" rx="18" fill="#ffffff"/>
+    <text x="540" y="1292" font-size="22" fill="#152e42">Resolve disputes before proceeding.</text>
+    <rect x="64" y="1148" width="394" height="397" rx="18" fill="#ffffff"/>
     <path transform="translate(88 1170)" d="M4 12l5 5L20 6" fill="none" stroke="#2157be" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="126" y="1190" font-size="25" fill="#2157be" font-weight="700">Independent checks</text>
-    <text x="88" y="1231" font-size="22" fill="#152e42" font-weight="700">Every bug</text>
-    <text x="88" y="1262" font-size="21" fill="#355269">Replay both versions. Resolve</text>
-    <text x="88" y="1292" font-size="21" fill="#355269">disagreements before proceeding.</text>
-    <text x="88" y="1340" font-size="22" fill="#152e42" font-weight="700">Nontrivial changes</text>
-    <text x="88" y="1371" font-size="21" fill="#355269">Review correctness and simplicity.</text>
-    <text x="88" y="1401" font-size="21" fill="#355269">Trivial work still needs proof.</text>
+    <text x="126" y="1190" font-size="25" fill="#2157be" font-weight="700">Who checks the work?</text>
+    <text x="88" y="1236" font-size="22" fill="#152e42" font-weight="700">Every change, even a trivial one</text>
+    <text x="88" y="1267" font-size="21" fill="#355269">A different agent checks whether</text>
+    <text x="88" y="1297" font-size="21" fill="#355269">the evidence proves each claim.</text>
+    <text x="88" y="1348" font-size="22" fill="#152e42" font-weight="700">Every bug fix</text>
+    <text x="88" y="1379" font-size="21" fill="#355269">A second agent tries the reported</text>
+    <text x="88" y="1409" font-size="21" fill="#355269">steps before and after the fix.</text>
+    <text x="88" y="1460" font-size="22" fill="#152e42" font-weight="700">Nontrivial changes</text>
+    <text x="88" y="1491" font-size="21" fill="#355269">A separate reviewer checks the</text>
+    <text x="88" y="1521" font-size="21" fill="#355269">code for correctness and simplicity.</text>
     <path d="M458 1237H514" fill="none" stroke="#58748a" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#side)"/>
     <rect x="1062" y="911" width="394" height="259" rx="18" fill="#fff1e6" stroke="#e8b58b" stroke-width="2"/>
     <path transform="translate(1086 933)" d="M3 11a9 9 0 1 1 2 7M3 4v7h7" fill="none" stroke="#a44314" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -173,19 +179,9 @@
     <rect x="1062" y="1590" width="394" height="150" rx="18" fill="#fff1e6" stroke="#e8b58b" stroke-width="2"/>
     <path transform="translate(1086 1611)" d="M5 22V3h15l-3 5 3 5H5" fill="none" stroke="#a44314" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="1124" y="1631" font-size="25" fill="#a44314" font-weight="700">Release failed</text>
-    <text x="1086" y="1673" font-size="21" fill="#152e42">Keep the owner assigned through</text>
-    <text x="1086" y="1703" font-size="21" fill="#152e42">authorized recovery or escalation.</text>
+    <text x="1086" y="1673" font-size="21" fill="#152e42">The lead agent stays responsible for</text>
+    <text x="1086" y="1703" font-size="21" fill="#152e42">recovery or escalation within policy.</text>
     <path d="M1002 1664H1058" fill="none" stroke="#a44314" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#retry)"/>
-  </g>
-  <g id="recovery">
-    <rect x="64" y="1473" width="394" height="267" rx="18" fill="#ebeff5" stroke="#c9d6e3" stroke-width="2"/>
-    <path transform="translate(88 1495)" d="M6 8a3 3 0 1 1 0-6 3 3 0 1 1 0 6M6 8v8m0 6a3 3 0 1 1 0-6 3 3 0 1 1 0 6m12-14a3 3 0 1 1 0 6 3 3 0 1 1 0-6m0 6q0 6-12 6" fill="none" stroke="#152e42" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="126" y="1515" font-size="25" fill="#152e42" font-weight="700">Across every step</text>
-    <text x="88" y="1556" font-size="22" fill="#152e42" font-weight="700">Durable Effect Workflow</text>
-    <text x="88" y="1594" font-size="21" fill="#355269">Save decisions and pending work.</text>
-    <text x="88" y="1625" font-size="21" fill="#355269">After a restart, check what already</text>
-    <text x="88" y="1656" font-size="21" fill="#355269">happened before retrying. Resume</text>
-    <text x="88" y="1687" font-size="21" fill="#355269">without duplicate issues or PRs.</text>
   </g>
   <g id="learning">
     <rect x="48" y="1802" width="1424" height="257" rx="24" fill="#def3ed" stroke="#89c8b9" stroke-width="2"/>
@@ -217,7 +213,7 @@
     <text x="1141" y="1987" font-size="21" fill="#152e42">Seek approval for changes</text>
     <text x="1141" y="2016" font-size="21" fill="#152e42">to rules and workflows.</text>
     <path d="M1282 2059V2077Q1282 2089 1270 2089H36Q22 2089 22 2075V1480" fill="none" stroke="#006d61" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 7"/>
-    <text x="30" y="1220" font-size="22" fill="#006d61" font-weight="700" text-anchor="middle" transform="rotate(-90 30 1220)">Approved proposals return as work</text>
-    <path d="M22 960V663Q22 650 35 650H60" fill="none" stroke="#006d61" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#learn)" stroke-dasharray="8 7"/>
+    <text x="30" y="1220" font-size="22" fill="#006d61" font-weight="700" text-anchor="middle" transform="rotate(-90 30 1220)">Approved improvements return to the tracker</text>
+    <path d="M22 960V894Q22 881 35 881H475Q488 881 488 868V661Q488 648 501 648H514" fill="none" stroke="#006d61" stroke-width="3.3" stroke-linejoin="round" marker-end="url(#learn)" stroke-dasharray="8 7"/>
   </g>
 </svg>
