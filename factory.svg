@@ -246,8 +246,8 @@
 <g transform="translate(1100 886) scale(0.8)" fill="none" stroke="#182f47" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M28 70V61Q28 54 35 54H65Q72 54 72 61V70Z" fill="#77dfc8"/><path d="M50 17V8"/><circle cx="50" cy="6" r="5" fill="#ff985f"/><rect x="9" y="30" width="82" height="18" rx="6" fill="#598ce4"/><rect x="16" y="16" width="68" height="42" rx="13" fill="#e9f4ff"/><rect x="24" y="24" width="52" height="26" rx="9" fill="#203953"/><path d="M37 33v8m26-8v8" stroke-width="5" stroke="#86f4d5"/><path d="M44 65h12M92 9v11m-6-6h12" stroke="#3883d4"/></g>
 <text x="1196" y="930" font-size="30" fill="#006d60" font-weight="700">Agent merges</text>
 <text x="1100" y="978" font-size="24" fill="#152e46">Recheck the target</text>
-<text x="1100" y="1008" font-size="24" fill="#152e46">and permissions. Stop if</text>
-<text x="1100" y="1038" font-size="24" fill="#152e46">either changed.</text>
+<text x="1100" y="1008" font-size="24" fill="#152e46">and permissions. Ask</text>
+<text x="1100" y="1038" font-size="24" fill="#152e46">a person if either changed.</text>
 <path d="M1445 963H1501" fill="none" stroke="#2159b7" stroke-width="4" stroke-linejoin="round" marker-end="url(#flow)"/>
 </g>
 <rect x="1507" y="898" width="280" height="280" rx="22" fill="#e6f7fc" stroke="#3c91ae" stroke-width="2.5"/>
