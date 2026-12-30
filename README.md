@@ -10,7 +10,9 @@ A portable way to take a request from an issue to a verified release. A reader w
 
 ## How the factory works
 
-[Open the full map](factory.svg) to follow one change. During [setup](SPEC.md#delivery-permissions), choose which low-risk changes agents can merge and which isolated test environments they can deploy to. The agent records the evidence without sending routine messages.
+[Open the full map](factory.svg) and read each row from left to right. Steps 01–04 take a ticket through review. Steps 05–06 cover release and verification. The bottom row shows where repairs and approved improvements return.
+
+During [setup](SPEC.md#delivery-permissions), choose which low-risk changes agents can merge and which isolated test environments they can deploy to. The agent records the evidence without sending routine messages.
 
 **A person must start every production deployment and any action that could reach real users.** This includes a merge that would automatically ship. Unknown destinations block automation.
 
