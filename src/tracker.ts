@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto"
 import { Effect, Schema } from "effect"
 import { SqlClient } from "effect/sql/SqlClient"
 
@@ -38,6 +37,7 @@ export const Submission = Schema.TaggedStruct("Submission", {
   claim: Schema.NonEmptyString,
   proof: Proof,
 })
+const sameSubmission = Schema.toEquivalence(Submission)
 
 export const Verdict = Schema.TaggedStruct("Verdict", {
   requestId: Schema.String,
@@ -176,32 +176,23 @@ export const applyEvent = (run: Run, event: Event, inspection: Inspection, at: s
   const veto = policyVeto(inspection.files, event.risk)
   if (veto) return record("vetoed", `${veto} Owner's risk judgment: ${event.risk}. ${event.riskReason}`, superseded)
 
-  // Identical submissions share an ID, so retries reuse the review already requested.
-  const id = `review-${
-    createHash("sha256").update(JSON.stringify([
-      run.binding.runId,
-      inspection.revision,
-      event.proof,
-      event.claim,
-      event.risk,
-      event.riskReason,
-    ])).digest("hex").slice(0, 16)
-  }`
-  const existing = run.requests.find((request) => request.id === id)
+  const existing = run.requests.find((request) =>
+    request.status !== "superseded" && request.revision === inspection.revision &&
+    sameSubmission(request.submission, event)
+  )
   if (existing?.status === "rejected") {
-    return record("already-rejected", "This exact submission was already rejected. Correct the proof first.", superseded, id)
+    return record("already-rejected", "This exact submission was already rejected.", run.requests, existing.id)
   }
-  if (existing && existing.status !== "superseded") {
-    return record("unchanged", `This submission already has a review: ${existing.status}.`, run.requests, id)
+  if (existing) {
+    return record("unchanged", `This submission already has a review: ${existing.status}.`, run.requests, existing.id)
   }
+  // A verdict belongs to one attempt, even if the same files are submitted again.
+  const id = `review-${run.binding.runId}-${run.version + 1}`
   const { _tag: _, ...inspected } = inspection
   return record(
     "review-requested",
     `Risk ${event.risk}: ${event.riskReason}`,
-    [
-      ...superseded.filter((request) => request.id !== id),
-      { id, submission: event, ...inspected, status: "pending", verdict: null },
-    ],
+    [...superseded, { id, submission: event, ...inspected, status: "pending", verdict: null }],
     id,
   )
 }

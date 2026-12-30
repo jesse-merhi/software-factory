@@ -134,9 +134,16 @@ test("weak proof is rejected, corrected proof is accepted, and an edit blocks re
   const corrected = (await run(root, submission("link"), owner)).json()
   expect(corrected.revision).toBe(weak.revision)
   expect(corrected.requestId).not.toBe(weak.requestId)
+  // A delayed retry of the rejected proof must not cancel its correction.
+  expect((await run(root, submission("document"), owner)).code).toBe(1)
+  expect((await recorded(root)).run.requests[1]).toMatchObject({ id: corrected.requestId, status: "pending" })
   expect((await run(root, verdict(weak, "accept"), reviewer)).code).toBe(1)
   expect((await run(root, verdict(corrected, "accept"), reviewer)).code).toBe(0)
+  expect((await run(root, submission("document"), owner)).code).toBe(1)
   expect((await run(root, ["ready"])).code).toBe(0)
+  expect((await run(root, submission("link"), owner)).json()).toMatchObject({
+    outcome: "unchanged", requestId: corrected.requestId, ready: true,
+  })
 
   const record = await recorded(root)
   expect(record.run.requests.map((request: { status: string }) => request.status)).toEqual(["rejected", "accepted"])
@@ -163,6 +170,16 @@ test("a verdict cannot accept files edited during review", async () => {
   // Restoring the old files must not bring the refused verdict back.
   writeFileSync(readme, reviewed)
   expect((await run(root, ["ready"])).code).toBe(1)
+  const replacement = (await run(root, submission("link"), owner)).json()
+  expect(replacement.revision).toBe(request.revision)
+  expect(replacement.requestId).not.toBe(request.requestId)
+  expect((await run(root, verdict(request, "accept"), reviewer)).code).toBe(1)
+  expect((await run(root, ["ready"])).code).toBe(1)
+  expect((await run(root, verdict(replacement, "accept"), reviewer)).code).toBe(0)
+  expect((await recorded(root)).run.requests).toMatchObject([
+    { id: request.requestId, status: "superseded" },
+    { id: replacement.requestId, status: "accepted" },
+  ])
 })
 
 test("policy blocks other files and high risk before any review is requested", async () => {
